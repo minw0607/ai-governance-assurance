@@ -6,6 +6,7 @@ Testing artifacts answer: **How should the AI system be evaluated?**
 
 - [Enterprise GenAI Testing Framework](testing-framework/enterprise-genai-testing.md)
 - [Use-Case-Driven Test Design](test-design/use-case-driven-test-design.md)
+- [Validating GenAI with a Traditional Model-Validation Toolkit](testing-framework/genai-vs-traditional-validation.md): each familiar validation step, where it breaks for GenAI, and what replaces it
 
 ## Test dimensions
 

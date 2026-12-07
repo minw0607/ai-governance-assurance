@@ -6,7 +6,7 @@
 
 [![License: CC BY 4.0](https://img.shields.io/badge/License-CC%20BY%204.0-lightgrey.svg)](LICENSE)
 [![Release: 0.3.0](https://img.shields.io/badge/Release-0.3.0%20curated%20draft-blue.svg)](CHANGELOG.md)
-[![Artifacts: 77](https://img.shields.io/badge/Artifacts-77%20documents-1baf7a.svg)](#library)
+[![Artifacts: 78](https://img.shields.io/badge/Artifacts-78%20documents-1baf7a.svg)](#library)
 [![Frameworks](https://img.shields.io/badge/mapped-EU%20AI%20Act%20·%20NIST%20AI%20RMF%20·%20ISO%2042001%20·%20OWASP%20LLM%20%2B%20Agentic%20·%20SR%2026--2-378add.svg)](mappings/crosswalk.md)
 [![Project: Independent & Personal](https://img.shields.io/badge/Project-Independent%20%26%20Personal-lightgrey)](#disclaimer)
 
@@ -136,6 +136,7 @@ Overlays identify additional requirements that span artifact classes. They do no
 |---|---|---:|---|
 | [Enterprise GenAI Testing](testing/testing-framework/enterprise-genai-testing.md) | Risk-based, modality-aware testing lifecycle | 0.1.0 | Draft |
 | [Use-Case-Driven Test Design](testing/test-design/use-case-driven-test-design.md) | Test formats, query taxonomy, and coverage design | 0.1.0 | Draft |
+| [GenAI vs Traditional Model Validation](testing/testing-framework/genai-vs-traditional-validation.md) | Each familiar model-validation step, where it breaks for GenAI, and the practice that replaces it, with worked evidence | 0.1.0 | Draft |
 | [Security Red Teaming](testing/security-red-teaming/testing-guide.md) | Adversarial testing for LLM and RAG applications | 0.1.0 | Draft |
 | [Agentic AI Testing](testing/agentic-ai/testing-guide.md) | Tool-use, autonomy, memory, and multi-agent assurance | 0.2.0 | Draft |
 | [Agentic AI Scenario Library](testing/agentic-ai/scenario-library.md) | Reusable intended, adversarial, failure, recovery, and audit-evidence scenarios | 0.1.0 | Draft |

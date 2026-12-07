@@ -4,6 +4,10 @@ All notable library-level changes are recorded here. Individual artifacts retain
 
 ## [Unreleased]
 
+### Added
+
+- Testing methodology mapping each traditional model-validation activity (conceptual soundness, test data, outcomes analysis, sensitivity, benchmarking, verdict, monitoring) to its GenAI replacement, with worked evidence from the companion `genai_alignment` methods demo and a validator checklist.
+
 ## [0.3.0] - 2026-09-05
 
 ### Added
