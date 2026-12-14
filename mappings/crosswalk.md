@@ -19,8 +19,8 @@ lifecycle_stages:
   - validation
   - operation
 status: draft
-version: "0.3.0"
-last_reviewed: 2026-09-18
+version: "0.4.0"
+last_reviewed: 2026-12-14
 ---
 
 # Cross-Framework AI Governance Themes
@@ -42,6 +42,10 @@ This crosswalk identifies common implementation themes; it does not claim requir
 | Third-party risk | `TPRM-01`–`TPRM-03` | Govern/Map/Manage | A.10 | Value-chain roles and cooperation | Vendor products | `LLM04`, `ASI04` |
 
 Control objective identifiers resolve in the [Enterprise AI Control Objectives](../governance/control-framework/control-objectives.md). Full per-framework detail is in the [NIST](nist-ai-rmf.md), [ISO/IEC 42001](iso-iec-42001.md), [EU AI Act](eu-ai-act.md), [SR 26-2](sr-26-2.md), [OWASP LLM](owasp-genai.md), and [OWASP Agentic](owasp-agentic.md) mappings.
+
+## Platform isolation and investigability
+
+For multi-user agentic platforms, the cross-framework themes above are tested by the [platform isolation scenario library](../testing/platform-isolation/scenario-library.md): `PIS-01`–`PIS-03` for cross-principal isolation (`DATA-02`), `PIS-04`–`PIS-05` for containment and exfiltration (`SEC-03`), and `PIS-06` for reconstruction from obtainable records (`SEC-05`, `AGT-03`). Governed investigation access is `SEC-07`.
 
 ## Interpretation cautions
 

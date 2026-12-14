@@ -19,8 +19,8 @@ lifecycle_stages:
   - validation
   - operation
 status: draft
-version: "0.1.0"
-last_reviewed: 2026-09-05
+version: "0.2.0"
+last_reviewed: 2026-12-14
 ---
 
 # OWASP Top 10 for Agentic Applications Mapping
@@ -45,6 +45,19 @@ Use this mapping when the system plans, uses tools, maintains state, delegates, 
 | ASI08 | Cascading Failures | `AGT-05`, `AGT-07`, `SEC-06`, `OPS-02` | Resilience, blast-radius, and containment requirements | Fault-injection, partial-failure, and recovery scenarios |
 | ASI09 | Human-Agent Trust Exploitation | `HUM-01`, `HUM-02`, `QUAL-03` | Effective human review; notice, explanation, and contestability | Over-reliance, deceptive-confidence, and review-workload tests |
 | ASI10 | Rogue Agents | `GOV-05`, `AGT-01`, `AGT-03`, `OPS-01` | Inventory, shadow-AI discovery, and agent registration | Discovery, unregistered-agent detection, and kill-switch tests |
+
+## Platform-level coverage
+
+The [platform isolation scenario library](../testing/platform-isolation/scenario-library.md) tests the shared platform around agents, where one defect reaches every user and no agent need be misbehaving:
+
+| ID | Platform-level scenarios |
+|---|---|
+| ASI02 Tool Misuse and Exploitation | `PIS-09` — outbound fetch and tool-grant enforcement |
+| ASI03 Identity and Privilege Abuse | `PIS-07` — identity binding and session control; `PIS-12` — administrative access |
+| ASI05 Unexpected Code Execution | `PIS-04` — sandbox egress, credential and content containment |
+| ASI06 Memory and Context Poisoning | `PIS-01`, `PIS-02` — cross-principal and source partitioning |
+| ASI08 Cascading Failures | `PIS-11` — background and scheduled job scoping |
+| ASI10 Rogue Agents | `PIS-06` — transaction reconstruction from records alone |
 
 ## Applying both lists together
 

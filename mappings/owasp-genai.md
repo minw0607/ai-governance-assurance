@@ -20,8 +20,8 @@ lifecycle_stages:
   - validation
   - operation
 status: draft
-version: "0.2.0"
-last_reviewed: 2026-08-18
+version: "0.3.0"
+last_reviewed: 2026-12-14
 ---
 
 # OWASP GenAI Security Mapping
@@ -42,6 +42,19 @@ OWASP published the Top 10 for LLM Applications 2026 on August 3, 2026:
 | LLM08:2026 | Hidden Context Exposure | `DATA-03`, `SEC-03`, `SEC-05` | [Prompt/instruction protection](../governance/policies/prompt-management.md), minimization, access and leakage tests |
 | LLM09:2026 | Vector and Embedding Weaknesses | `QUAL-04`, `DATA-02`, `DATA-04` | [RAG, vector, and agent data security](../governance/data-security-governance/rag-vector-agent-data-security.md); permission, retrieval, poisoning, deletion, and segmentation tests |
 | LLM10:2026 | Improper Output Handling | `SEC-03`, `AGT-07` | Schema validation, encoding, downstream sanitization, transaction controls |
+
+## Platform-level coverage
+
+Several of these risks are properties of the **platform around the model** rather than of the model, and are tested as such in the [platform isolation scenario library](../testing/platform-isolation/scenario-library.md):
+
+| ID | Platform-level scenarios |
+|---|---|
+| LLM01:2026 Prompt Injection | `PIS-05` — injection to exfiltration channel |
+| LLM02:2026 Sensitive Information Disclosure | `PIS-01`, `PIS-02`, `PIS-03` — cross-principal access, source partitioning, published-artifact reduction |
+| LLM05:2026 Data and Model Poisoning | `PIS-02` — deletion removes access, with residual-context handling |
+| LLM06:2026 Unbounded Consumption | `PIS-09`, `PIS-11` — grant enforcement, background job limits |
+| LLM09:2026 Vector and Embedding Weaknesses | `PIS-02` — retrieval-source partitioning |
+| LLM10:2026 Improper Output Handling | `PIS-08`, `PIS-10` — file path safeguards, browser-rendered content |
 
 ## Agentic systems
 

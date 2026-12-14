@@ -22,6 +22,15 @@ New artifacts that answer a question a reader would actually arrive with should 
 - Where a stage grows past roughly five rows, route through an overlay or catalog page instead of adding a seventh row — the table is for finding the entry point, not for listing the library.
 - Add a new stage only when a question genuinely fits none of the six; the catalog tables below the taxonomy exist for completeness.
 
+## Confidentiality
+
+This library is public and generic. It must not name any client, employer, platform, product, individual, host, tenant, or engagement, and it must not carry results, findings, or dates observed on a real engagement — even anonymised. A control question can be generalized; a finding about a named organization cannot.
+
+- Write from the generic method. Do not adapt, paraphrase, or restructure a client-provided document.
+- Use a coined fictional name wherever an example needs a platform, and say that it is fictional.
+- Keep a private list of terms to exclude in `.denylist.local`, which is git-ignored and must never be committed, and run `python3 scripts/check_denylist.py` before pushing. Install it as a pre-commit hook so a work-in-progress branch is also checked; everything pushed is public immediately.
+- Planning documents belong under `docs/`, which is git-ignored.
+
 ## Metadata
 
 Every substantive artifact must use the fields defined in [schema/metadata.md](schema/metadata.md). Use stable `artifact_id` values; do not recycle identifiers from retired artifacts.

@@ -23,8 +23,8 @@ lifecycle_stages:
   - operation
   - retirement
 status: draft
-version: "0.12.0"
-last_reviewed: 2026-11-17
+version: "0.13.0"
+last_reviewed: 2026-12-13
 source_artifacts:
   - SRC-AGT-01
   - SRC-AUD-01
@@ -239,6 +239,16 @@ Record which effectiveness level the evidence actually supports. A design descri
 **Evidence:** rate/size/token limits set per agent or workflow with attributable usage, budgets, alerts paired with automatic containment, degraded mode, backup endpoint, recovery and failover tests.
 
 **Assurance procedure:** exercise throttling, provider failure, rollback, and recovery; compare results with service objectives. Confirm limits bind at the agent or workflow level rather than only at the provider account, that usage is attributable per agent, and that a runaway or recursively delegating execution is stopped automatically rather than by a human responding to an alert. Where a gateway, policy decision point, or control plane enforces controls for other systems, make it unavailable and observe whether dependent systems stop or continue unenforced — a governing layer that fails open converts an availability incident into an ungoverned estate.
+
+### SEC-07 — Governed investigation access
+
+**Objective:** Access to another principal's content, conversations, or activity for investigation, support, or administration is justified, bounded, recorded, and reviewable — and an audited path exists, rather than administrators reading freely or nobody being able to investigate at all.
+
+**Evidence:** enumerated roles able to read principal content; justification and approval records; time-bounding and scope of each grant; notification design where applicable; access logs available to an investigator and, where appropriate, to the affected principal; post-use review records; the emergency-access procedure and its test.
+
+**Assurance procedure:** enumerate the roles that can read another principal's content and reconcile them against who holds them; exercise the emergency path and confirm it produces a justification record, a time bound, and a reviewable log entry; then test the opposite failure — establish whether a legitimate investigation can obtain what it needs, since per-principal privacy implemented without an audited exception makes misuse undetectable *and* unexaminable.
+
+> **The tension is the control.** Strong per-principal privacy and effective investigation pull against each other. A platform that permits unrestricted administrative reading has no privacy; one that permits none cannot investigate its own incidents. Test both directions and record which the design chose.
 
 ## 4. Model and system quality
 

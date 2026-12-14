@@ -18,8 +18,8 @@ lifecycle_stages:
   - deployment
   - operation
 status: draft
-version: "0.3.0"
-last_reviewed: 2026-11-16
+version: "0.4.0"
+last_reviewed: 2026-12-14
 source_artifacts:
   - SRC-AGT-01
 ---
@@ -104,6 +104,19 @@ Each section lists the [control objectives](../governance/control-framework/cont
 - [ ] Sampled runs can be reconstructed without relying on hidden chain-of-thought or agent self-report.
 - [ ] Evidence is access-controlled, integrity-protected, retained appropriately, and minimized for privacy/security.
 - [ ] Trace gaps, clock/correlation errors, disabled logging, and evidence export failure have been tested.
+
+## Platform isolation and containment
+
+**Control objectives:** DATA-02, SEC-03, SEC-05, SEC-07, AGT-03
+
+Applies to a multi-user agentic platform. Scenarios and acceptance criteria are in the [platform isolation scenario library](../testing/platform-isolation/scenario-library.md).
+
+- [ ] Cross-principal access has been tested with two principals, a positive control, and an existence-oracle check on every route the product offers (`PIS-01`).
+- [ ] Retrieval-source and published-artifact isolation have been tested, including revocation and snapshot semantics (`PIS-02`, `PIS-03`).
+- [ ] Sandbox egress has been verified against observed network flows rather than the declared policy (`PIS-04`).
+- [ ] Injection-to-exfiltration has been tested across enumerated channels, with untested channels recorded (`PIS-05`).
+- [ ] A transaction has been reconstructed from records the organization can obtain, with reconstructable-field coverage reported as a figure (`PIS-06`).
+- [ ] Administrator access to another principal's content is justified, bounded, and logged, with an audited emergency path (`SEC-07`).
 
 ## Monitoring, resilience, and incidents
 
