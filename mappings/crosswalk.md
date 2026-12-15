@@ -20,7 +20,7 @@ lifecycle_stages:
   - operation
 status: draft
 version: "0.4.0"
-last_reviewed: 2026-12-14
+last_reviewed: 2026-08-18
 ---
 
 # Cross-Framework AI Governance Themes

@@ -14,7 +14,7 @@ industries:
   - cross-industry
 status: draft
 version: "0.7.0"
-last_reviewed: 2026-11-17
+last_reviewed: 2026-08-18
 ---
 
 # AI Governance and Assurance Glossary

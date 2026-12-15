@@ -27,7 +27,7 @@ lifecycle_stages:
   - retirement
 status: draft
 version: "0.2.0"
-last_reviewed: 2026-11-24
+last_reviewed: 2026-08-17
 source_artifacts:
   - SRC-VEND-01
 ---

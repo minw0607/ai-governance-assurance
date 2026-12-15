@@ -18,7 +18,7 @@ lifecycle_stages:
   - operation
 status: draft
 version: "0.4.0"
-last_reviewed: 2026-11-10
+last_reviewed: 2026-08-17
 source_artifacts:
   - SRC-TEST-01
   - SRC-VEND-01

@@ -68,6 +68,8 @@ Use semantic versions for artifacts:
 
 A material regulatory or standards update normally requires at least a minor version and an entry in the root changelog.
 
+Versioning and review are separate. A version bump records that an artifact **changed**; `last_reviewed` records that someone **re-read the whole of it** and found it current. Editing a section does not advance `last_reviewed`. See [`schema/metadata.md`](schema/metadata.md#what-last_reviewed-records).
+
 ## Review expectations
 
 Before requesting review:

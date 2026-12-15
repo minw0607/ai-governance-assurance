@@ -52,6 +52,13 @@ All notable library-level changes are recorded here. Individual artifacts retain
 - Root README "Start here" table restructured into six lifecycle stages — getting oriented, intake and approval, design and build, test and release, operate and change and respond, prove and comply — so a reader navigates by where they are rather than scanning eighteen ungrouped rows. All rows retained; none added or removed. Security questions are distributed across the stages at which they arise rather than grouped, because AI security is an overlay across the library rather than a stage of it.
 - Each "Start here" stage carries an icon (🔭 🚦 🏗️ 🚀 ⚙️ 🧾), chosen to stay distinct from the section-header icons used elsewhere in the README.
 - `CONTRIBUTING.md` records how to extend the table: add to the stage where the question arises rather than where the artifact sits, phrase the row as the reader's question rather than the artifact's title, and route through an overlay once a stage grows past roughly five rows instead of listing the library.
+- `schema/metadata.md` and `CONTRIBUTING.md` now state what `last_reviewed` records and what does not advance it: editing records a change, which `version` already does, while the review date claims the whole artifact was re-read against current practice.
+
+### Fixed
+
+- `last_reviewed` had been advanced on 30 existing artifacts whenever a section was added to them, though none was re-read in full, so the date overstated what had been reviewed and understated how many artifacts were due. Each date is restored to its value at the `0.3.0` release; the `version` bumps stay, since they record that the content changed. The README review-date column, which had also drifted from the artifacts' front matter in four rows, now matches it.
+
+## [0.4.0]
 
 ## [0.4.0] - 2026-11-01
 

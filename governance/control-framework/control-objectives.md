@@ -24,7 +24,7 @@ lifecycle_stages:
   - retirement
 status: draft
 version: "0.13.0"
-last_reviewed: 2026-12-13
+last_reviewed: 2026-08-18
 source_artifacts:
   - SRC-AGT-01
   - SRC-AUD-01

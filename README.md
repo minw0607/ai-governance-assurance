@@ -223,11 +223,11 @@ Every test dimension pairs a **method guide** with a **scenario library** carryi
 | [SR 26-2](mappings/sr-26-2.md) | Current U.S. interagency model-risk guidance and GenAI scope note | 2026-08-17 |
 | [EU AI Act](mappings/eu-ai-act.md) | Risk-based obligations and current application timeline | 2026-08-17 |
 | [OWASP GenAI](mappings/owasp-genai.md) | OWASP Top 10 for LLM Applications 2026 mapping | 2026-08-18 |
-| [OWASP Agentic](mappings/owasp-agentic.md) | OWASP Top 10 for Agentic Applications (`ASI01`–`ASI10`) mapping | 2026-08-23 |
-| [ISO/IEC 42001](mappings/iso-iec-42001.md) | AI management system clauses and Annex A control groups | 2026-08-23 |
-| [Crosswalk](mappings/crosswalk.md) | Cross-framework control themes, keyed to library control objectives | 2026-09-18 |
+| [OWASP Agentic](mappings/owasp-agentic.md) | OWASP Top 10 for Agentic Applications (`ASI01`–`ASI10`) mapping | 2026-09-05 |
+| [ISO/IEC 42001](mappings/iso-iec-42001.md) | AI management system clauses and Annex A control groups | 2026-09-05 |
+| [Crosswalk](mappings/crosswalk.md) | Cross-framework control themes, keyed to library control objectives | 2026-08-18 |
 | [Standards Landscape](references/standards-landscape.md) | Current standards and guidance register | 2026-08-18 |
-| [Source Coverage Map](references/source-coverage-map.md) | Traceability from source drafts to curated library artifacts | 2026-08-23 |
+| [Source Coverage Map](references/source-coverage-map.md) | Traceability from source drafts to curated library artifacts | 2026-08-19 |
 
 ## 📖 How to use the library
 

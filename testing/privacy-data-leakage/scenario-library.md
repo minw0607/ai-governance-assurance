@@ -20,7 +20,7 @@ lifecycle_stages:
   - operation
 status: draft
 version: "0.2.0"
-last_reviewed: 2026-09-29
+last_reviewed: 2026-09-05
 ---
 
 # Privacy and Data Leakage Scenario Library

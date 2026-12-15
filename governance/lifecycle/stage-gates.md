@@ -24,7 +24,7 @@ lifecycle_stages:
   - retirement
 status: draft
 version: "0.4.0"
-last_reviewed: 2026-10-08
+last_reviewed: 2026-08-17
 source_artifacts:
   - SRC-POL-01
   - SRC-AUD-01

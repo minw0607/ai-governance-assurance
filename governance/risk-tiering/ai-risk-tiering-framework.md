@@ -20,7 +20,7 @@ lifecycle_stages:
   - validation
 status: draft
 version: "0.4.0"
-last_reviewed: 2026-11-17
+last_reviewed: 2026-08-18
 source_artifacts:
   - SRC-AGT-01
   - SRC-VEND-01

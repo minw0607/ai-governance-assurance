@@ -20,7 +20,7 @@ lifecycle_stages:
   - operation
 status: draft
 version: "0.2.0"
-last_reviewed: 2026-12-14
+last_reviewed: 2026-09-05
 ---
 
 # OWASP Top 10 for Agentic Applications Mapping

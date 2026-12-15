@@ -20,7 +20,7 @@ lifecycle_stages:
   - operation
 status: draft
 version: "0.2.0"
-last_reviewed: 2026-11-10
+last_reviewed: 2026-09-05
 ---
 
 # Security Red Teaming Scenario Library

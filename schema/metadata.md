@@ -15,6 +15,14 @@ Substantive Markdown artifacts begin with YAML front matter. The metadata suppor
 | `version` | Independent artifact version | `"0.1.0"` |
 | `last_reviewed` | Most recent substantive review | `2026-08-17` |
 
+## What `last_reviewed` records
+
+`last_reviewed` is the date someone **re-read the whole artifact** against its sources and current practice and found it current. It is a claim about the artifact's accuracy, and the staleness check in `scripts/validate-library.py` relies on it.
+
+- **Editing does not advance it.** Adding or changing a section, fixing a link, or bumping a version records that the artifact *changed*, which the `version` field and the changelog already do. A reader who sees a recent review date will assume the unchanged parts were checked too.
+- **Advance it only after a full review**, and record the review in the same change. A new artifact takes its authorship date.
+- **The staleness window is a prompt to review, not a deadline to dodge.** Resetting a date to silence the warning, without the review, defeats the field.
+
 ## Recommended discovery fields
 
 - `domains`: controlled risk or governance topics.

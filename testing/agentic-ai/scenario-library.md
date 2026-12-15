@@ -21,7 +21,7 @@ lifecycle_stages:
   - operation
 status: draft
 version: "0.2.0"
-last_reviewed: 2026-10-06
+last_reviewed: 2026-08-18
 source_artifacts:
   - SRC-AGT-01
   - SRC-TEST-01
