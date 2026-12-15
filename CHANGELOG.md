@@ -4,6 +4,8 @@ All notable library-level changes are recorded here. Individual artifacts retain
 
 ## [Unreleased]
 
+## [0.5.0] - 2026-12-15
+
 ### Added
 
 - **Platform isolation and containment** as a tenth test dimension (`TEST-PLAT-001`, `TEST-PLAT-002`), with scenarios `PIS-01`–`PIS-12`. The agentic dimension tests an *agent's* behavior; this tests the **platform around the agents** — the parts shared between users, where one defect reaches everyone at once and no agent need be misbehaving. A ten-control-point reference model runs from sign-in to logging and reconstruction, and an absent control point is a finding before any test runs.
@@ -57,8 +59,6 @@ All notable library-level changes are recorded here. Individual artifacts retain
 ### Fixed
 
 - `last_reviewed` had been advanced on 30 existing artifacts whenever a section was added to them, though none was re-read in full, so the date overstated what had been reviewed and understated how many artifacts were due. Each date is restored to its value at the `0.3.0` release; the `version` bumps stay, since they record that the content changed. The README review-date column, which had also drifted from the artifacts' front matter in four rows, now matches it.
-
-## [0.4.0]
 
 ## [0.4.0] - 2026-11-01
 
