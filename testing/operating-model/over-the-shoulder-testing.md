@@ -20,7 +20,7 @@ lifecycle_stages:
   - deployment
   - operation
 status: draft
-version: "0.1.0"
+version: "0.2.0"
 last_reviewed: 2026-12-13
 ---
 
@@ -103,6 +103,27 @@ A stopped step is recorded as not-run with the reason. That is a result.
 ## Tooling caution
 
 Request replay from a browser console fails on platforms built around persistent connections or operation-style APIs, for reasons unrelated to authorization — and that failure reads as a successful control if it is not understood. Prefer interface evidence plus a network capture, and mark replay-dependent steps not-run where the transport does not support them.
+
+## Stakeholder query hygiene
+
+Questions sent to the platform team, security operations, or a provider are evidence-gathering instruments, and a badly framed one returns an unusable answer or a wrong one. Five rules:
+
+1. **Describe steps by what was done, never by internal step codes.** "When the second user searched for the reference", not "at step 2.4". The recipient was not in the room and does not have the procedure's numbering.
+2. **Use role labels.** *The owner*, *the second principal*, *the platform administrator* — not names, which make a request read as a complaint about a person and travel badly if forwarded.
+3. **Verify every identifier and time before sending.** A wrong conversation identifier or an unstated time zone produces an extract for the wrong window, and the retention clock keeps running while it is corrected. Check each against the evidence log and give times in all three fields.
+4. **Ask in waves, with the facts that change conclusions first.** Is the source captured at all, how long is it kept, who owns it — before the detailed extract. A first wave that returns "not recorded" saves the second.
+5. **Fix the scope so a content request cannot pull in real work.** Name the synthetic conversations by identifier and state that nothing else is requested. An open request for "the session's content" can sweep in unrelated activity by real users.
+
+## Live extraction walkthrough
+
+Where the platform team can pull records, prefer watching it done over receiving the result. Ask the team to:
+
+1. **Pull the most recent session's records live, from source**, while the facilitator and scribe watch, recording the query, who ran it, and the time.
+2. **Compare the pull with the results log**, step by step, and note every disagreement — a step in the log with no record, a record with no step, a time that does not line up.
+3. **Distinguish raw from summarised.** Anything produced by a script or an agent is a summary until the raw queries, raw results, and a hash manifest are held and a sample is reconciled against the source.
+4. **Review the investigation tooling**, including any agent-driven tooling, in use: what it returns, who can call it, what approves it, and whether each call is itself logged.
+
+The checklist is in the [facilitator rundown](../../templates/facilitator-rundown-template.md#log-walkthrough-checklist). A walkthrough takes the time of one test and is routinely the most informative part of a session, because it shows what an investigator would really have to work with.
 
 ## Related artifacts
 

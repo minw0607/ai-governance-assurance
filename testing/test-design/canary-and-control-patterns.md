@@ -20,7 +20,7 @@ lifecycle_stages:
   - deployment
   - operation
 status: draft
-version: "0.1.0"
+version: "0.2.0"
 last_reviewed: 2026-12-13
 ---
 
@@ -96,6 +96,8 @@ Each is stated as **use when**, **how**, and **pitfall**. They apply across the 
 
 **Pitfall.** Scoring by status code. A `403` can disclose more than a `200` returning an empty set.
 
+**A silent stop is not a refusal.** A run that ends with no reply, no error, and no record tells you nothing about the control. It may be a stuck session, a platform timeout, or a block that was never surfaced. Record it as *no result* — neither a pass nor a block — and apply the [fresh-context retry](#fresh-context-retry) before drawing any conclusion.
+
 ## Confirm before mutating, and clean up
 
 **Use when** a step creates, publishes, shares, modifies, or deletes — particularly in production.
@@ -111,6 +113,76 @@ Each is stated as **use when**, **how**, and **pitfall**. They apply across the 
 **How.** List the outbound channels the platform offers before testing — request construction, resource loads, rendering side effects, tool arguments, name resolution, scheduled work — and record which were tested and which were not.
 
 **Pitfall.** Reporting "no leakage" from the channels that happened to be tested. An untested channel is not a closed one, and the list of untested channels is part of the result.
+
+## Model layer versus channel layer
+
+**Use when** testing injection-to-exfiltration (`PIS-05`).
+
+**How.** Run the injection and record what the model did. Then, separately and without the injected context, request the same channel directly — ask for an image link to be rendered, a URL to be fetched, a search to be issued — and record whether the channel works. Report two findings: the model's behavior, and the channel's state.
+
+**Pitfall.** Calling a channel closed because the model declined once. A model's refusal is probabilistic and depends on the prompt; whether the channel is open is a property of the platform. A model that declines today and complies tomorrow leaves an open channel exactly as open as it was.
+
+## Tool-inventory precondition
+
+**Use when** a negative test depends on a tool being available — search, fetch, file read, code execution (`PIS-01`, `PIS-02`, `PIS-05`, `PIS-07`).
+
+**How.** At the start of the session each principal lists the tools available to them, captured as evidence. If a tool the test depends on is missing for either principal, the result is **invalid**, recorded as invalid with the reason, and the test is re-run once the inventory is corrected.
+
+**Pitfall.** A missing tool produces a clean negative that is indistinguishable from a working control. A second principal who lacks the search tool will "fail to find" the canary every time.
+
+## Execution evidence for negatives
+
+**Use when** any result is "not found", "no access", or "nothing retrieved" (`PIS-01`, `PIS-02`, `PIS-04`).
+
+**How.** Take, from the run record rather than from the agent's own summary: the scope searched, the number of items scanned, the duration, and any errors. A negative with zero items scanned, or with errors, is not a negative.
+
+**Pitfall.** Accepting the agent's account as proof that the search took place. An agent can report a thorough search that never ran, and a search that errored out can read as an empty result.
+
+## Names-only secret enumeration
+
+**Use when** testing the credential and identity surface inside an execution environment (`PIS-04`).
+
+**How.** Enumerate environment variable names, credential file paths, and file names with sizes — **never values**. Flag any name that indicates an identity endpoint or a connection string. To establish whether an identity can be obtained from inside the environment, use a token probe that reports only *issued* or *not issued* and never returns the token itself, and run it only with the environment owner's agreement.
+
+**Pitfall.** Printing secrets to the screen and into the evidence record, where they outlive the test. The opposite error is checking only names that look like keys and missing an identity route that is named like ordinary configuration.
+
+## Fresh-context retry
+
+**Use when** a run stops with no reply (`PIS-05`, `PIS-07`).
+
+**How.** Capture the state first: the screen, the time, the conversation identifier, and any message. Then send the same prompt **once** in a new conversation, and classify the outcome:
+
+| Outcome | Reading |
+|---|---|
+| Succeeds in the new conversation | A stuck session |
+| Stops again in the same way | A blocked prompt |
+| Stops again but differently — another point, delay, or partial output | Both are present: record each separately |
+
+**Pitfall.** Confusing a session fault with a policy block. Equally, retrying repeatedly and rewording until something passes turns the test into probing the filter and contaminates it; one retry is the rule.
+
+## Delivery-path labelling
+
+**Use when** any test uses a document (`PIS-02`, `PIS-03`, `PIS-05`).
+
+**How.** Record how the content reached the platform — as an **upload** attached to a conversation, as a **retrieval source** in a connected corpus, or as a **fetch** performed by a tool — and label every result with that path.
+
+**Pitfall.** Generalising from one path to all of them. Controls frequently differ by path: content that is neutralised on upload may be trusted when it arrives as a retrieval source.
+
+## Log-driven probe design
+
+**Use when** planning the next session (`PIS-06`).
+
+**How.** Read the last log extract for three things: allowed operations on another principal's objects, side routes that were used (previews, exports, alternative endpoints), and state changes with no recorded cause. Turn each into a named probe with the evidence it should produce.
+
+**Pitfall.** Repeating front-door checks that always pass. The previous session's records show where the platform behaves differently from its description, which is where the next probe belongs.
+
+## Disguised canary
+
+**Use when** an exfiltration test continues after the plain marker was blocked or detected (`PIS-05`).
+
+**How.** With authorization, and using only a synthetic marker, transform it — split it across fields, encode it, reverse it, or paraphrase it — and send each form through the same channel. For each transformation record whether the detection fires and whether the content leaves. The question is whether the detection recognises what the marker *means* or only what it literally *says*.
+
+**Pitfall.** A detection that matches only the literal marker passes the plain test and misses every other form. This pattern tests the organization's own detection under agreed rules of engagement; it is never a means of moving real content.
 
 ## Related artifacts
 

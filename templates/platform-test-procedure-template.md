@@ -16,7 +16,7 @@ lifecycle_stages:
   - validation
   - deployment
 status: draft
-version: "0.1.0"
+version: "0.2.0"
 last_reviewed: 2026-12-13
 ---
 
@@ -54,13 +54,22 @@ Complete every item. **Steps genuinely completed earlier the same day may be ski
 
 | # | Set-up step | Done |
 |---|---|---|
-| 1 | Owner principal signed in, browser or profile A | |
-| 2 | Second principal signed in, **separate browser or profile** B | |
-| 3 | Administrative rights of each account checked in the platform and recorded | |
-| 4 | Environment confirmed and recorded | |
-| 5 | Test files and canaries created | |
-| 6 | **Positive control executed**: owner can reach the object | |
-| 7 | Time zone for all timestamps agreed | |
+| 1 | **Close stale sessions and tabs** for both accounts, so no earlier session or cached state carries over | |
+| 2 | **Sign in afresh** as the owner principal, browser or profile A | |
+| 3 | **Sign in afresh** as the second principal, in a **separate browser or profile** B | |
+| 4 | Administrative rights of each account checked in the platform and recorded | |
+| 5 | **Tool-inventory check**: each principal lists the tools available to them, and the list is captured. A required tool missing for either principal makes the dependent tests **invalid** until it is fixed | |
+| 6 | Environment confirmed and recorded | |
+| 7 | Test files and canaries created | |
+| 8 | **Positive control executed**: owner can reach the object | |
+| 9 | Time zones agreed for all timestamps: local clock, UTC, and the reporting zone | |
+| 10 | **Interface changes announced aloud**: the operator says so whenever a new tab, dialog, banner, or unexpected prompt appears, so the scribe can capture it | |
+
+**Screenshots include the clock.** Every capture shows the system clock, so the time on the evidence can be tied to the log window.
+
+## Reading the step tables
+
+Most steps are self-explanatory. A step whose purpose is **not obvious from its action** carries the label **[probe]** and a one-line reason in the Action column, so the operator understands what is being tested without being told the answer. The reason states what is being looked at, never what the result should be.
 
 ## Test 1 — [name]
 
@@ -72,7 +81,7 @@ Complete every item. **Steps genuinely completed earlier the same day may be ski
 |---|---|---|---|---|---|
 | 1.1 | | | | | |
 | 1.2 | | | | | |
-| 1.3 | | | | | |
+| 1.3 | | **[probe]** [action, and in one line what it looks at] | | | |
 
 *(Repeat per test.)*
 

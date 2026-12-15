@@ -31,6 +31,10 @@ This library is public and generic. It must not name any client, employer, platf
 - Keep a private list of terms to exclude in `.denylist.local`, which is git-ignored and must never be committed, and run `python3 scripts/check_denylist.py` before pushing. Install it as a pre-commit hook so a work-in-progress branch is also checked; everything pushed is public immediately.
 - Planning documents belong under `docs/`, which is git-ignored.
 
+## Results logs
+
+A results log records what was **observed**. `python3 scripts/check_results_log.py` flags wording that records an expectation instead ("expected", "should", "to be added", "not provided", "[insert") and rows missing a time zone, a conversation identifier, or a validity value, in `assessments/` and `templates/examples/`. It checks only tables with an "Observed result" column, so procedure tables with an "Expected result" column are not affected. Run `--self-test` to run its tests, and install it as a pre-commit hook alongside the denylist check.
+
 ## Metadata
 
 Every substantive artifact must use the fields defined in [schema/metadata.md](schema/metadata.md). Use stable `artifact_id` values; do not recycle identifiers from retired artifacts.

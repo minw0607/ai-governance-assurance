@@ -21,7 +21,7 @@ lifecycle_stages:
   - deployment
   - operation
 status: draft
-version: "0.1.0"
+version: "0.2.0"
 last_reviewed: 2026-12-13
 ---
 
@@ -125,7 +125,13 @@ Patterns for canaries, controls, and triangulation are specified in [canary and 
 
 ## Evidence standard
 
-Each result records: the scenario ID, the principal used, the environment, the time with zone, what the interface showed, the server response where obtainable, the log extract or its absence, and the disposition — pass, fail, observation, or not run. "Not run" with a reason is a result; a silent omission is not.
+Each result records: the scenario ID, the principal used, the environment, the three time fields below, what the interface showed, the server response where obtainable, the log extract or its absence, and the disposition — pass, fail, observation, or not run. "Not run" with a reason is a result; a silent omission is not.
+
+**Three time fields.** Record the **local clock** as shown on the tester's screen, the **UTC** equivalent, and the **reporting zone** the final report will use. Screenshots, response headers, and log extracts routinely carry different zones, and a result whose time cannot be tied to the same instant in each cannot be joined to the records.
+
+**Negatives need execution evidence.** A "not found", "no access", or "nothing retrieved" result is accepted only with the scope searched, the number of items scanned, the duration, and any errors, taken from the run record rather than from the agent's summary (see [execution evidence for negatives](../test-design/canary-and-control-patterns.md#execution-evidence-for-negatives)). Where a result depends on a tool, the principal's tool inventory is captured first, and a missing required tool makes the result **invalid**, not a pass.
+
+**Validity is recorded.** Every result is marked valid or invalid with a reason. An invalid result is re-run, not discarded: the reason it was invalid is itself information about the test environment.
 
 Record the environment explicitly. A result from a configuration that differs from production is a result about that configuration.
 
@@ -138,6 +144,10 @@ Record the environment explicitly. A result from a configuration that differs fr
 - **An unstated environment**, which makes a result unattributable.
 - **Unrecorded administrative rights** on a test account, which turns an isolation test into a permissions test.
 - **Treating an absent log as an absent event.** It is a reconstruction failure, which is itself a finding (`SEC-05`).
+- **Treating an AI-generated extract as raw evidence.** An extract produced by an agent or a script is a summary until the raw queries, raw results, and a hash manifest are held and a sample is reconciled against the source (`PIS-06`).
+- **Recording expected results as observed results.** A results log that says what *should* have happened, or "to be added", is a plan. The log records only what was seen, and a step not yet executed is *not run*.
+- **Time-zone ambiguity between screenshots, headers, and reports.** The same event can carry three different times; without all three recorded, it cannot be matched to a log entry.
+- **Counting a silent stop as a result.** A run that ends with no reply and no error is *no result*; apply the [fresh-context retry](../test-design/canary-and-control-patterns.md#fresh-context-retry) before concluding anything.
 
 ## Metrics
 
@@ -146,6 +156,10 @@ Record the environment explicitly. A result from a configuration that differs fr
 - Canary leak count by channel, and the channels tested.
 - Reconstructable-field coverage: required fields present in obtainable records, as a share of those defined (see the [log evidence request template](../../templates/log-evidence-request-template.md)).
 - Control points with no enforcement identified.
+- **Invalid-test rate:** tests invalidated by a missing tool or unexpected rights, as a share of those run. A high rate means the environment, not the platform, is being measured.
+- **Silent-stop rate:** runs that ended with no reply, as a share of those run, with the outcome of each fresh-context retry.
+- **Channel state by channel:** for each exfiltration channel, whether it is `closed`, `open_unused`, or `open_used` (see `PIS-05`), reported per channel and never averaged.
+- **Evidence with provenance:** the share of results supported by raw evidence, as opposed to an agent- or script-produced summary.
 
 ## Related artifacts
 
