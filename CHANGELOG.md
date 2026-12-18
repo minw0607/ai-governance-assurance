@@ -4,6 +4,10 @@ All notable library-level changes are recorded here. Individual artifacts retain
 
 ## [Unreleased]
 
+### Added
+
+- **Pre-release readiness testing vs. in-production testing** (`TEST-OPS-002`). Separates *when* testing happens from *where* it runs, because a readiness assessment run in the production environment answers the first question one way and the second the other, and most disputes about what a result means trace back to the parties assuming different cells. Compares the two kinds of testing across question, scope, method, data, evidence, output, timing and main limit; sets out what running pre-release testing in production does to its results (a moving build, code that may not match the runtime, tests that reach the live estate, evidence produced by the platform team); maps eight control areas to what is verified once before rollout and what keeps being verified after; gives ground rules for testing in production; places red teaming after controls are fixed and logged; and states how to label and scope the work in a report, which is not a penetration test or a red team.
+
 ## [0.5.0] - 2026-12-15
 
 ### Added
