@@ -6,7 +6,7 @@
 
 [![License: CC BY 4.0](https://img.shields.io/badge/License-CC%20BY%204.0-lightgrey.svg)](LICENSE)
 [![Release: 0.5.0](https://img.shields.io/badge/Release-0.5.0%20curated%20draft-blue.svg)](CHANGELOG.md)
-[![Artifacts: 95](https://img.shields.io/badge/Artifacts-95%20documents-1baf7a.svg)](#library)
+[![Artifacts: 96](https://img.shields.io/badge/Artifacts-96%20documents-1baf7a.svg)](#library)
 [![AI Security](https://img.shields.io/badge/AI%20security-threat%20modeling%20·%20detection%20·%20IR%20·%20supply%20chain-c3423f.svg)](governance/ai-security/README.md)
 [![Frameworks](https://img.shields.io/badge/mapped-EU%20AI%20Act%20·%20NIST%20AI%20RMF%20·%20ISO%2042001%20·%20OWASP%20LLM%20%2B%20Agentic%20·%20SR%2026--2-378add.svg)](mappings/crosswalk.md)
 [![Project: Independent & Personal](https://img.shields.io/badge/Project-Independent%20%26%20Personal-lightgrey)](#disclaimer)
@@ -194,6 +194,7 @@ Overlays identify additional requirements that span artifact classes. They do no
 | [Platform Isolation Scenario Library](testing/platform-isolation/scenario-library.md) | `PIS-01`–`PIS-12`: cross-principal access, source partitioning, containment, exfiltration, reconstruction | 0.1.0 | Draft |
 | [Canary and Control Patterns](testing/test-design/canary-and-control-patterns.md) | Split canary, positive control, two-principal, existence oracle, triangulation | 0.1.0 | Draft |
 | [Over-the-Shoulder Testing](testing/operating-model/over-the-shoulder-testing.md) | Operating model for testing through another party's access | 0.1.0 | Draft |
+| [Pre-Release vs. In-Production Testing](testing/operating-model/pre-release-vs-in-production-testing.md) | When and where testing runs, testing in production before release, and where red teaming fits | 0.1.0 | Draft |
 | [Regression Testing](testing/regression-testing/testing-guide.md) | Change detection for provider, platform, and application updates | 0.2.0 | Draft |
 
 Every test dimension pairs a **method guide** with a **scenario library** carrying stable scenario IDs, acceptance criteria, and control-objective references. Functional correctness, hallucination and factuality, safety, bias and fairness, privacy, and workflow integration are catalogued in the [testing catalog](testing/README.md).

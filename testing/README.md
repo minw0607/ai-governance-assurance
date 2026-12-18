@@ -8,6 +8,7 @@ Testing artifacts answer: **How should the AI system be evaluated?**
 - [Use-Case-Driven Test Design](test-design/use-case-driven-test-design.md)
 - [Canary and Control Patterns](test-design/canary-and-control-patterns.md)
 - [Over-the-Shoulder Testing](operating-model/over-the-shoulder-testing.md)
+- [Pre-Release Readiness Testing vs. In-Production Testing](operating-model/pre-release-vs-in-production-testing.md): when and where testing runs, what changes when readiness testing has to run in production, and where red teaming fits
 - [Validating GenAI with a Traditional Model-Validation Toolkit](testing-framework/genai-vs-traditional-validation.md): each familiar validation step, where it breaks for GenAI, and what replaces it
 
 ## Test dimensions
