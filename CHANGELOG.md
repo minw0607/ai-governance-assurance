@@ -4,6 +4,8 @@ All notable library-level changes are recorded here. Individual artifacts retain
 
 ## [Unreleased]
 
+## [0.6.0] - 2026-12-19
+
 ### Added
 
 - **Eight test-design patterns** in the canary and control patterns, each in the existing *use when / how / pitfall* form. *Model layer versus channel layer*: run the injection, then request the same channel directly, and report model behavior and channel state separately, so a channel is never called closed because the model declined once. *Tool-inventory precondition*: each principal lists their tools first, and a missing required tool makes the result **invalid** rather than a false pass. *Execution evidence for negatives*: scope, items scanned, duration and errors from the run record, since an agent can report a search that never ran. *Names-only secret enumeration*, with a token probe that reports only *issued* or *not issued*. *Fresh-context retry*, classifying a silent stop as a stuck session, a blocked prompt, or both. *Delivery-path labelling* (upload, retrieval source, fetch). *Log-driven probe design*. *Disguised canary*, for testing whether a detection recognises a marker's meaning or only its literal text, under agreed rules of engagement and with synthetic markers only.
