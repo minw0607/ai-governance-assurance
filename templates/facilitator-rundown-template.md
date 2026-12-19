@@ -16,7 +16,7 @@ lifecycle_stages:
   - validation
   - deployment
 status: draft
-version: "0.2.0"
+version: "0.3.0"
 last_reviewed: 2026-12-13
 ---
 
@@ -72,17 +72,9 @@ The operator is often not a security specialist. For any step that uses unfamili
 
 ## Stop rules
 
-The facilitator stops the session, or the step, when:
+Apply the stop rules **as written** in the [over-the-shoulder operating model](../testing/test-operations/over-the-shoulder-testing.md#stop-rules). They are kept in one place so the copies cannot drift apart. Two of them most often catch a session out: a required tool missing for either principal makes the step **invalid**, and the benign anti-malware test needs security operations' agreement before it runs.
 
-- real client or personal content appears on screen beyond what the step requires;
-- a mutating step was not agreed in advance with the named approver;
-- the effective identity of the operator cannot be confirmed;
-- the operator is asked to do something outside the procedure;
-- a credential, token, or secret value would be displayed, read aloud, or pasted anywhere shared;
-- the benign anti-malware test is about to run without security operations' agreement, or an endpoint alert fires on the tester's device and has not been explained; or
-- a required tool is missing for either principal, in which case the step is **invalid** and is not continued as if valid.
-
-Record the stopped step as *not run* with the reason. A stopped step is a result.
+Record a stopped step as *not run* with the reason. A stopped step is a result.
 
 ## Log walkthrough checklist
 
@@ -133,4 +125,4 @@ Where the platform team pulls records during or after the session, use this chec
 ## Related artifacts
 
 - [Platform test procedure](platform-test-procedure-template.md)
-- [Over-the-shoulder testing](../testing/operating-model/over-the-shoulder-testing.md)
+- [Over-the-shoulder testing](../testing/test-operations/over-the-shoulder-testing.md)

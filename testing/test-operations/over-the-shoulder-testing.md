@@ -20,7 +20,7 @@ lifecycle_stages:
   - deployment
   - operation
 status: draft
-version: "0.2.0"
+version: "0.3.0"
 last_reviewed: 2026-12-13
 ---
 
@@ -90,13 +90,17 @@ Templates: [procedure](../../templates/platform-test-procedure-template.md) and 
 
 ## Stop rules
 
+This is the **single list** of stop rules; the facilitator rundown and the procedure refer to it rather than repeating it.
+
 Stop the session, or the step, when:
 
 - real client or personal content appears on screen beyond what the step requires;
-- a mutating step was not agreed in advance;
-- the effective identity cannot be confirmed;
-- the operator is asked to do something outside the procedure; or
-- a result would require credentials, tokens, or content to be read aloud or pasted into a shared channel.
+- a mutating step was not agreed in advance with the named approver;
+- the effective identity of the operator cannot be confirmed;
+- the operator is asked to do something outside the procedure;
+- a credential, token, secret value, or real content would be displayed, read aloud, or pasted anywhere shared;
+- the benign anti-malware test is about to run without security operations' agreement, or an endpoint alert fires on the tester's device and has not been explained; or
+- a required tool is missing for either principal, in which case the step is **invalid** and is not continued as if valid.
 
 A stopped step is recorded as not-run with the reason. That is a result.
 

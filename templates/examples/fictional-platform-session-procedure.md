@@ -135,4 +135,4 @@ Session: 2027-01-19, staging tenant, reporting zone ET (UTC−5). Principals: ow
 
 - [Platform Test Procedure Template](../platform-test-procedure-template.md)
 - [Platform isolation scenario library](../../testing/platform-isolation/scenario-library.md)
-- [Over-the-shoulder testing](../../testing/operating-model/over-the-shoulder-testing.md)
+- [Over-the-shoulder testing](../../testing/test-operations/over-the-shoulder-testing.md)

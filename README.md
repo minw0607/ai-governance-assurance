@@ -96,14 +96,21 @@ flowchart TD
     LIB --> CHECK["Checklists<br/>What must be verified?"]
     LIB --> TEMP["Templates<br/>How should evidence be recorded?"]
 
-    GOV --> GF["Framework and operating model"]
+    GOV --> GF["Framework, operating model, and control objectives"]
     GOV --> POL["Policies and standards"]
     GOV --> DATA["Data security and governance"]
-    GOV --> RISK["Risk tiering and lifecycle controls"]
+    GOV --> RISK["Risk tiering, lifecycle gates, and development environments"]
     ASS --> VA["Vendor, use-case, and readiness"]
-    TEST --> TF["Testing framework and methods"]
+    TEST --> TF["Framework, test design, and test operations"]
+    TEST --> TD["Ten test dimensions, including platform isolation"]
     CHECK --> CG["Release, monitoring, and examination gates"]
-    TEMP --> EV["Risk, test, findings, vendor, and monitoring records"]
+    TEMP --> EV["Risk, test, findings, vendor, and monitoring records,<br/>and the platform test session kit"]
+
+    SEC["AI security overlay<br/>Threat modeling · Detection · Incident response · Supply chain · Identity"]
+    SEC -.-> GOV
+    SEC -.-> ASS
+    SEC -.-> TEST
+    SEC -.-> CHECK
 
     AGT["Agentic AI overlay<br/>Autonomy · Tools · Memory · Identity · A2A/MCP"]
     AGT -.-> GOV
@@ -112,7 +119,7 @@ flowchart TD
     AGT -.-> CHECK
     AGT -.-> TEMP
 
-    MAP["Mappings<br/>NIST · EU AI Act · OWASP · SR 26-2"]
+    MAP["Mappings<br/>NIST · EU AI Act · ISO/IEC 42001 · OWASP LLM and Agentic · SR 26-2"]
     REF["References and schema<br/>Glossary · standards · sources · metadata"]
     MAP -.-> GOV
     MAP -.-> ASS
@@ -160,9 +167,9 @@ Overlays identify additional requirements that span artifact classes. They do no
 | [AI Inventory Minimum Data Standard](governance/ai-inventory/minimum-data-standard.md) | Required system/use-case fields, ownership, reconciliation, and quality rules | 0.4.0 | Draft |
 | [AI Data Security & Governance](governance/data-security-governance/README.md) | Integrated data lifecycle, classification, RAG/vector/agent security, and training/evaluation data standards | 0.1.0 | Draft |
 | [Agentic AI Governance and Assurance](governance/agentic-ai/README.md) | Agentic system governance, autonomy, delegated authority, A2A/MCP, and auditability | 0.1.0 | Draft |
-| [AI Security Overlay](governance/ai-security/README.md) | Security view across the library, routing to objectives, standards, and testing by security question | 0.2.0 | Draft |
+| [AI Security Overlay](governance/ai-security/README.md) | Security view across the library, routing to objectives, standards, and testing by security question | 0.2.1 | Draft |
 | [AI Threat Modeling Method](governance/ai-security/threat-modeling-method.md) | Trust-boundary procedure producing tested controls and recorded residual exposure | 0.2.0 | Draft |
-| [AI Security Detection Catalog](governance/ai-security/detection-catalog.md) | Thirty AI-specific detections with signal, response, and named-responder requirement | 0.3.0 | Draft |
+| [AI Security Detection Catalog](governance/ai-security/detection-catalog.md) | AI-specific detections, each with signal, response, and a named-responder requirement | 0.3.0 | Draft |
 | [AI Security Incident Response](governance/ai-security/incident-response.md) | What differs for AI incidents: evidence preservation, containment scope, propagation, attribution | 0.2.0 | Draft |
 | [Model and AI Supply Chain Security](governance/ai-security/model-supply-chain.md) | Provenance and integrity for models, weights, adapters, datasets, tools, and harnesses | 0.1.0 | Draft |
 | [Identity and Access for AI Capabilities](governance/ai-security/identity-and-access.md) | The interface to enterprise identity: attribute authority, entitlement provenance, session termination, boundary privileges, consent | 0.1.0 | Draft |
@@ -184,21 +191,30 @@ Overlays identify additional requirements that span artifact classes. They do no
 
 ### 🧪 Testing & Assurance
 
+**Method** — how testing is designed, run, and evidenced, across every dimension.
+
 | Resource | Description | Version | Status |
 |---|---|---:|---|
 | [Enterprise GenAI Testing](testing/testing-framework/enterprise-genai-testing.md) | Risk-based, modality-aware testing lifecycle | 0.1.0 | Draft |
-| [Use-Case-Driven Test Design](testing/test-design/use-case-driven-test-design.md) | Test formats, query taxonomy, and coverage design | 0.1.0 | Draft |
 | [GenAI vs Traditional Model Validation](testing/testing-framework/genai-vs-traditional-validation.md) | Each familiar model-validation step, where it breaks for GenAI, and the practice that replaces it, with worked evidence | 0.1.0 | Draft |
-| [Security Red Teaming](testing/security-red-teaming/testing-guide.md) | Adversarial testing for LLM and RAG applications | 0.1.0 | Draft |
-| [Agentic AI Testing](testing/agentic-ai/testing-guide.md) | Tool-use, autonomy, memory, and multi-agent assurance | 0.2.0 | Draft |
-| [Agentic AI Scenario Library](testing/agentic-ai/scenario-library.md) | Reusable intended, adversarial, failure, recovery, and audit-evidence scenarios | 0.2.0 | Draft |
-| [Platform Isolation and Containment](testing/platform-isolation/testing-guide.md) | Control-point model and method for testing the shared platform around agents | 0.2.0 | Draft |
-| [Platform Isolation Scenario Library](testing/platform-isolation/scenario-library.md) | `PIS-01`–`PIS-12`: cross-principal access, source partitioning, containment, exfiltration, reconstruction | 0.2.0 | Draft |
-| [Canary and Control Patterns](testing/test-design/canary-and-control-patterns.md) | Split canary, positive control, two-principal, existence oracle, triangulation | 0.2.0 | Draft |
-| [Over-the-Shoulder Testing](testing/operating-model/over-the-shoulder-testing.md) | Operating model for testing through another party's access | 0.2.0 | Draft |
-| [Regression Testing](testing/regression-testing/testing-guide.md) | Change detection for provider, platform, and application updates | 0.2.0 | Draft |
+| [Use-Case-Driven Test Design](testing/test-design/use-case-driven-test-design.md) | Test formats, query taxonomy, and coverage design | 0.1.0 | Draft |
+| [Canary and Control Patterns](testing/test-design/canary-and-control-patterns.md) | Split canary, positive control, two-principal, existence oracle, triangulation, and more | 0.2.0 | Draft |
+| [Over-the-Shoulder Testing](testing/test-operations/over-the-shoulder-testing.md) | Operating model for testing through another party's access, and the single list of stop rules | 0.3.0 | Draft |
 
-Every test dimension pairs a **method guide** with a **scenario library** carrying stable scenario IDs, acceptance criteria, and control-objective references. Functional correctness, hallucination and factuality, safety, bias and fairness, privacy, and workflow integration are catalogued in the [testing catalog](testing/README.md).
+**Test dimensions** — each method guide links its own scenario library, with stable scenario IDs, acceptance criteria, and control-objective references. Scenario ranges are kept in the [testing catalog](testing/README.md).
+
+| Resource | Description | Version | Status |
+|---|---|---:|---|
+| [Functional Correctness](testing/functional-correctness/testing-guide.md) | Task success, format conformance, and requirement coverage | 0.1.0 | Draft |
+| [Hallucination and Factuality](testing/hallucination-factuality/testing-guide.md) | Grounding, citation support, and abstention | 0.1.0 | Draft |
+| [Security Red Teaming](testing/security-red-teaming/testing-guide.md) | Adversarial testing for LLM and RAG applications | 0.1.0 | Draft |
+| [Safety and Policy Alignment](testing/safety-alignment/testing-guide.md) | Harmful-content, policy, and escalation behavior | 0.1.0 | Draft |
+| [Bias and Fairness](testing/bias-fairness/testing-guide.md) | Outcome and error differences across groups and contexts | 0.1.0 | Draft |
+| [Privacy and Data Leakage](testing/privacy-data-leakage/testing-guide.md) | Permission preservation, information barriers, and leakage | 0.2.0 | Draft |
+| [Integration and Workflow](testing/integration-workflow/testing-guide.md) | End-to-end behavior in the surrounding process and systems | 0.1.0 | Draft |
+| [Agentic AI](testing/agentic-ai/testing-guide.md) | Tool-use, autonomy, memory, and multi-agent assurance | 0.2.0 | Draft |
+| [Regression Testing](testing/regression-testing/testing-guide.md) | Change detection for provider, platform, and application updates | 0.2.0 | Draft |
+| [Platform Isolation and Containment](testing/platform-isolation/testing-guide.md) | The shared platform around agents: cross-principal access, containment, exfiltration, reconstruction | 0.2.0 | Draft |
 
 ### ✅ Checklists & Templates
 
@@ -209,13 +225,13 @@ Every test dimension pairs a **method guide** with a **scenario library** carryi
 | [Ongoing Monitoring](checklists/ongoing-monitoring.md) | Recurring quality, security, risk, and vendor checks | 0.4.0 | Draft |
 | [Agentic AI Audit Readiness](checklists/agentic-ai-audit-readiness.md) | Scope, control, evidence, testing, resilience, and reporting readiness | 0.4.0 | Draft |
 | [Agentic AI Audit Workpaper](templates/agentic-ai-audit-workpaper-template.md) | Reusable control-design, testing, evidence, finding, and retest record | 0.2.0 | Draft |
-| [Platform Test Procedure](templates/platform-test-procedure-template.md) | Client-facing session procedure with set-up block and step tables | 0.2.0 | Draft |
-| [Facilitator Rundown](templates/facilitator-rundown-template.md) | Internal agenda, contingencies, and scribe checklist | 0.2.0 | Draft |
+| [Platform Test Procedure](templates/platform-test-procedure-template.md) | Client-facing session procedure with set-up block and step tables | 0.3.0 | Draft |
+| [Facilitator Rundown](templates/facilitator-rundown-template.md) | Internal agenda, contingencies, and scribe checklist | 0.3.0 | Draft |
 | [Log Evidence Request](templates/log-evidence-request-template.md) | Per-event fields and per-component sources; metadata, not content | 0.2.0 | Draft |
 | [Test Evidence Log](templates/test-evidence-log-template.md) | Session log with pass, fail, observation, and not-run | 0.2.0 | Draft |
 | [Illustrative Platform Session Procedure](templates/examples/fictional-platform-session-procedure.md) | Wholly fictional filled-in example of the procedure template | 0.2.0 | Draft |
 | [Illustrative Microsoft 365 Copilot Audit Assessment](templates/examples/m365-copilot-audit-assessment-report.md) | Synthetic application of the framework and report templates; not client work or sponsored/endorsed | 0.2.0 | Draft |
-| [Templates Catalog](templates/README.md) | Risk, testing, findings, vendor, monitoring, and illustrative report resources | 0.1.0 | Draft |
+| [Templates Catalog](templates/README.md) | Risk, testing, findings, vendor, monitoring, and illustrative report resources | 0.1.1 | Draft |
 
 ### 🗺️ Mappings & References
 

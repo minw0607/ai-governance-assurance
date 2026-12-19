@@ -11,6 +11,10 @@ Checks performed:
 6. The README artifact-count badge matches the real count.
 7. last_reviewed dates are not older than the staleness window (warning only).
 8. The generated control coverage matrix is current.
+9. CHANGELOG.md is well-formed: one [Unreleased] section first, then dated
+   [x.y.z] - YYYY-MM-DD releases in descending order, and no repeated
+   sub-heading inside [Unreleased]. Released notes are history and are not
+   rewritten, so repeated sub-headings there are not flagged.
 
 Usage:
     python3 scripts/validate-library.py [--stale-days N] [--no-staleness]
@@ -213,6 +217,55 @@ def check_coverage_matrix(errors: list[str]) -> None:
         errors.append(f"control coverage matrix: {result.stdout.strip() or 'stale'}")
 
 
+RELEASE_HEADING_RE = re.compile(r"^\[(\d+)\.(\d+)\.(\d+)\] - (\d{4}-\d{2}-\d{2})$")
+
+
+def changelog_problems(text: str) -> list[str]:
+    """Structural problems in a Keep-a-Changelog style file."""
+    problems: list[str] = []
+    headings = re.findall(r"^## (.+?)\s*$", text, re.M)
+    if not headings:
+        return ["CHANGELOG.md: no release headings found"]
+    if headings.count("[Unreleased]") != 1:
+        problems.append(f"CHANGELOG.md: expected one '[Unreleased]' heading, found {headings.count('[Unreleased]')}")
+    elif headings[0] != "[Unreleased]":
+        problems.append("CHANGELOG.md: '[Unreleased]' must be the first release heading")
+
+    releases = []
+    for heading in headings:
+        if heading == "[Unreleased]":
+            continue
+        match = RELEASE_HEADING_RE.match(heading)
+        if not match:
+            problems.append(f"CHANGELOG.md: malformed or undated release heading '## {heading}'")
+            continue
+        version = tuple(int(x) for x in match.group(1, 2, 3))
+        releases.append((version, dt.date.fromisoformat(match.group(4)), heading))
+
+    versions = [r[0] for r in releases]
+    for duplicate in sorted({v for v in versions if versions.count(v) > 1}):
+        problems.append(f"CHANGELOG.md: version {'.'.join(map(str, duplicate))} appears more than once")
+    for (newer, newer_date, a), (older, older_date, b) in zip(releases, releases[1:]):
+        if newer <= older:
+            problems.append(f"CHANGELOG.md: releases out of order: '{a}' is listed above '{b}'")
+        if newer_date < older_date:
+            problems.append(f"CHANGELOG.md: release dates out of order: '{a}' is dated before '{b}'")
+
+    unreleased = re.split(r"^## ", text, flags=re.M)
+    for section in unreleased:
+        if section.startswith("[Unreleased]"):
+            subs = re.findall(r"^### (.+?)\s*$", section, re.M)
+            for repeated in sorted({s for s in subs if subs.count(s) > 1}):
+                problems.append(f"CHANGELOG.md: sub-heading '### {repeated}' repeats inside [Unreleased]")
+    return problems
+
+
+def check_changelog(errors: list[str]) -> None:
+    path = ROOT / "CHANGELOG.md"
+    if path.exists():
+        errors.extend(changelog_problems(path.read_text(encoding="utf-8")))
+
+
 def main() -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument("--stale-days", type=int, default=DEFAULT_STALE_DAYS)
@@ -260,6 +313,7 @@ def main() -> int:
 
     check_readme_catalog(artifacts, errors)
     check_coverage_matrix(errors)
+    check_changelog(errors)
 
     for warning in warnings:
         print(f"warning: {warning}")

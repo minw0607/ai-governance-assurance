@@ -20,5 +20,9 @@ jobs:
         run: pip install pyyaml jsonschema
       - name: Check control coverage matrix is current
         run: python3 scripts/build-coverage-matrix.py --check
-      - name: Validate metadata, links, and catalog consistency
+      - name: Validate metadata, links, catalog consistency, and changelog structure
         run: python3 scripts/validate-library.py
+      - name: Results-log linter self-test
+        run: python3 scripts/check_results_log.py --self-test
+      - name: Check results logs record observations
+        run: python3 scripts/check_results_log.py

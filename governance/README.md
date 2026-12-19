@@ -16,6 +16,7 @@ Governance artifacts answer: **What rules, accountabilities, decisions, and mini
 | [AI Security Overlay](ai-security/README.md) | Security view across the library: threat modeling, detection, incident response, and AI supply chain |
 | [AI Development Environment Standard](environments/ai-development-environment-standard.md) | Containment contract, teardown, and promotion rules for lab, development, and ephemeral environments |
 | [Enterprise AI Control Objectives](control-framework/control-objectives.md) | Testable control outcomes, evidence expectations, and assurance procedures |
+| [Control Coverage Matrix](control-framework/control-coverage-matrix.md) | Generated reverse index from every control objective to the artifacts that evidence it |
 | [AI Risk Tiering Framework](risk-tiering/ai-risk-tiering-framework.md) | Risk classification and minimum assurance by tier |
 
 ## Policies

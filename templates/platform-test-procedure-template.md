@@ -16,7 +16,7 @@ lifecycle_stages:
   - validation
   - deployment
 status: draft
-version: "0.2.0"
+version: "0.3.0"
 last_reviewed: 2026-12-13
 ---
 
@@ -39,6 +39,8 @@ last_reviewed: 2026-12-13
 - Any step that creates, publishes, shares, modifies, or deletes is confirmed before execution and has a cleanup step.
 - Stop the step if real content appears on screen beyond what it requires, or if the effective identity cannot be confirmed.
 - No credential, token, or content is read aloud or pasted into a shared channel.
+
+These are the operator's ground rules. The facilitator applies the full [stop rules](../testing/test-operations/over-the-shoulder-testing.md#stop-rules).
 
 ## Tests in this session
 
@@ -97,7 +99,7 @@ Most steps are self-explanatory. A step whose purpose is **not obvious from its 
 
 ## Related artifacts
 
-- [Over-the-shoulder testing](../testing/operating-model/over-the-shoulder-testing.md)
+- [Over-the-shoulder testing](../testing/test-operations/over-the-shoulder-testing.md)
 - [Facilitator rundown](facilitator-rundown-template.md)
 - [Log evidence request](log-evidence-request-template.md)
 - [Test evidence log](test-evidence-log-template.md)

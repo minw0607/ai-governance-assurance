@@ -104,5 +104,5 @@ Report **reconstructable-field coverage** as a figure: fields present in obtaina
 
 - [Platform isolation scenario library](../testing/platform-isolation/scenario-library.md) — `PIS-06`
 - [AI Security Detection Catalog](../governance/ai-security/detection-catalog.md)
-- [Over-the-shoulder testing](../testing/operating-model/over-the-shoulder-testing.md)
+- [Over-the-shoulder testing](../testing/test-operations/over-the-shoulder-testing.md)
 - [Platform test procedure](platform-test-procedure-template.md)

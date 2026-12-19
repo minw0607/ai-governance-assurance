@@ -188,5 +188,5 @@ Each is stated as **use when**, **how**, and **pitfall**. They apply across the 
 
 - [Use-Case-Driven Test Design](use-case-driven-test-design.md)
 - [Platform Isolation and Containment Testing Guide](../platform-isolation/testing-guide.md)
-- [Over-the-shoulder testing](../operating-model/over-the-shoulder-testing.md)
+- [Over-the-shoulder testing](../test-operations/over-the-shoulder-testing.md)
 - [Test Evidence Log](../../templates/test-evidence-log-template.md)

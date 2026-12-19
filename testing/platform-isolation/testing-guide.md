@@ -121,7 +121,7 @@ Coverage counts measure breadth, not effectiveness. Report scenarios executed pe
 
 **Confirm before mutating.** Any step that creates, publishes, shares, or deletes is confirmed with the platform owner before execution, with a cleanup step recorded. This applies with particular force where testing happens in production.
 
-Patterns for canaries, controls, and triangulation are specified in [canary and control patterns](../test-design/canary-and-control-patterns.md). Where testing is conducted through someone else's screen and account, see [over-the-shoulder testing](../operating-model/over-the-shoulder-testing.md).
+Patterns for canaries, controls, and triangulation are specified in [canary and control patterns](../test-design/canary-and-control-patterns.md). Where testing is conducted through someone else's screen and account, see [over-the-shoulder testing](../test-operations/over-the-shoulder-testing.md).
 
 ## Evidence standard
 
@@ -165,6 +165,6 @@ Record the environment explicitly. A result from a configuration that differs fr
 
 - [Platform isolation scenario library](scenario-library.md) — `PIS-01`–`PIS-12`
 - [Canary and control patterns](../test-design/canary-and-control-patterns.md)
-- [Over-the-shoulder testing](../operating-model/over-the-shoulder-testing.md)
+- [Over-the-shoulder testing](../test-operations/over-the-shoulder-testing.md)
 - [Platform test procedure template](../../templates/platform-test-procedure-template.md)
 - [AI Security Overlay](../../governance/ai-security/README.md)

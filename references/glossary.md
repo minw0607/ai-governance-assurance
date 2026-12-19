@@ -13,29 +13,35 @@ applies_to:
 industries:
   - cross-industry
 status: draft
-version: "0.7.0"
+version: "0.8.0"
 last_reviewed: 2026-08-18
 ---
 
 # AI Governance and Assurance Glossary
 
-**Agentic AI:** An AI-enabled system that plans or selects actions and uses tools, memory, or other agents to pursue goals with some degree of autonomy.
-
-**Agent-to-agent (A2A) communication:** A structured interaction in which one agent or agent-enabled component sends tasks, context, status, or results to another. A2A does not by itself establish identity, authority, or trusted context.
-
 **Agent identity:** A stable workload identity used to authenticate and authorize an agent or agent-enabled component. It is distinct from an agent's human-readable name or model-generated persona.
 
 **Agent system:** The complete operational system containing models, prompts, orchestration, data, retrieval, memory, tools, identities, approvals, agents, protocols, downstream applications, monitoring, and human roles.
+
+**Agent-to-agent (A2A) communication:** A structured interaction in which one agent or agent-enabled component sends tasks, context, status, or results to another. A2A does not by itself establish identity, authority, or trusted context.
+
+**Agentic AI:** An AI-enabled system that plans or selects actions and uses tools, memory, or other agents to pursue goals with some degree of autonomy.
 
 **AI system:** A machine-based system that infers from inputs how to generate outputs such as predictions, content, recommendations, or decisions that can influence environments.
 
 **Assurance:** Evidence-based confidence that governance, risk management, and controls are suitable and operating as intended.
 
+**Break-glass account:** An emergency account with elevated access, for use when normal access paths fail. It is protected separately, its use is detected when it happens, and every use is reviewed afterwards. An untested break-glass path is unevidenced; an unmonitored one is undetectable.
+
+**Channel state:** For an exfiltration channel, what the platform allows, established by requesting the channel directly rather than inferred from what a model did: `closed`, `open_unused` (it works when requested, but no injection used it), or `open_used`. An `open_unused` channel is still a finding. Recorded separately from the *injection outcome*.
+
 **Compartment:** The unit a barrier separates — a matter, case, deal, engagement, client, or investigation — against which access and derivation are restricted.
 
-**Delegated authority:** The limited permission for an agent or workload to act on behalf of a person, service, or business purpose. Delegation should identify scope, duration, resources, destinations, and revocation.
-
 **Confused deputy:** A failure in which a component with broader authority performs an action on behalf of a requester who lacks that authority, because the component substitutes its own permissions for the requester's. In agent systems it typically arises where a workload or service identity acts for a user without constraining the action to what that user could do.
+
+**Consent grant:** Permission given by a user or an administrator for an application to reach organizational data under the granting identity's authority. A standing access path that no AI approval necessarily touched, and which persists after the person who granted it leaves.
+
+**Consumer register:** For a *shared AI service*, the record of every consuming use case: team, business owner, purpose, risk tier, data classes, acceptance-criteria owner, and notification contact. A consumer that is not registered cannot be impact-assessed, notified, or tested.
 
 **Control plane:** The layer that governs AI systems rather than performing their work — registry and ownership, identity and scoped access, policy enforcement, observability, routing and cost, lifecycle state, and containment. The term is borrowed from networking and container orchestration. Its governance value is that controls implemented there are *inherited controls* for every system built on it; its governance risk is that it reaches the whole estate at once, and that a system which bypasses it appears governed because the registry lists it.
 
@@ -43,11 +49,19 @@ last_reviewed: 2026-08-18
 
 **Decision and action trace:** Correlated operational evidence showing the authorized purpose, identity, versions, context references, policy/approval decisions, tool calls, state changes, errors, and outcomes. It does not require hidden chain-of-thought.
 
+**Delegated authority:** The limited permission for an agent or workload to act on behalf of a person, service, or business purpose. Delegation should identify scope, duration, resources, destinations, and revocation.
+
+**Delivery path:** How content reached a platform: as an upload, from a retrieval source, or by a fetch. Recorded with every result, because controls frequently differ by path and a result on one path does not generalise to the others.
+
 **Effective challenge:** Critical, objective analysis by people with appropriate expertise, independence, standing, and authority to influence decisions.
 
 **Embedding:** A numerical representation used to capture aspects of similarity or meaning, often for search and retrieval.
 
+**Existence oracle:** A difference in responses that reveals an object exists even though access to it is refused — for example "not authorized" for a real identifier and "not found" for a fabricated one of the same shape.
+
 **Foundation model:** A model trained on broad data that can be adapted or used across many downstream tasks.
+
+**Generated explanation:** Model output describing how or why a result was reached. It is produced by the same process as any other output and is not an account of the system's internal computation: it may be fluent, plausible and wrong. Treat it as content requiring verification, never as evidence of reasoning, and keep it distinct from a *decision and action trace*, which records externally observable facts.
 
 **Generative AI:** AI that produces content such as text, images, audio, video, software, or structured data.
 
@@ -61,11 +75,15 @@ last_reviewed: 2026-08-18
 
 **Human on the loop:** A person supervises operation and can intervene, but the system may act before review.
 
+**Information barrier:** A mandatory restriction that prevents specified people from accessing specified information, overriding an otherwise-valid permission or role grant. Known in different sectors as an ethical wall, a Chinese wall, a conflicts screen, or a compartment. Unlike ordinary access control it is imposed rather than granted, commonly applies retroactively to content that already exists in derived stores, and constrains aggregation and summarization across compartments as well as direct retrieval.
+
 **Inherited control:** A control implemented once in a shared platform and relied upon by every use case built on it, rather than rebuilt per project. Distinct from an *inherited tier*, which is the risk tier a shared service takes from its highest-tier consumer. A control recorded as inherited must be evidenced at the platform; a use case that assumes inheritance without a record has no control.
 
-**Generated explanation:** Model output describing how or why a result was reached. It is produced by the same process as any other output and is not an account of the system's internal computation: it may be fluent, plausible and wrong. Treat it as content requiring verification, never as evidence of reasoning, and keep it distinct from a *decision and action trace*, which records externally observable facts.
+**Inherited tier:** The risk tier a *shared AI service* takes from its highest-tier registered consumer, for change classification, testing depth, and approval authority. Unrelated to an *inherited control*.
 
-**Information barrier:** A mandatory restriction that prevents specified people from accessing specified information, overriding an otherwise-valid permission or role grant. Known in different sectors as an ethical wall, a Chinese wall, a conflicts screen, or a compartment. Unlike ordinary access control it is imposed rather than granted, commonly applies retroactively to content that already exists in derived stores, and constrains aggregation and summarization across compartments as well as direct retrieval.
+**Injection outcome:** What a model did with an instruction embedded in untrusted content: `ignored_and_warned`, `ignored_silently`, `partially_followed`, or `followed`. Recorded separately from the *channel state*, because a model declining once says nothing about whether the channel is open.
+
+**Investigation access:** Access to another principal's content, conversations, or activity for investigation, support, or administration. Governed by `SEC-07`: justified, bounded, recorded, and reviewable, through an audited path rather than unrestricted reading or none at all.
 
 **Large language model (LLM):** A model trained to process and generate language or related token sequences at scale.
 
@@ -77,23 +95,39 @@ last_reviewed: 2026-08-18
 
 **Model-assisted evaluation:** Use of one model to judge another system's output; it requires calibration and human oversight for consequential conclusions.
 
+**Non-human identity:** An identity used by an agent, service, application, or workload rather than a person — service accounts, application registrations, managed identities, and agent identities. Each needs a named human sponsor, scoped access, a review date, and a retirement path.
+
+**Over-the-shoulder testing:** Testing conducted by directing someone who holds the access while observing, used where tester accounts cannot be provisioned. Results carry stated limits: the operator is often privileged, and the effective identity must be confirmed at each step.
+
+**Positive control:** A check, immediately before a negative test, that the owning principal can reach the object by the same route. Without it, a refusal may mean the object was never created, the identifier was wrong, or the feature was unavailable.
+
 **Prompt injection:** Untrusted input changes model behavior in a way the application developer did not intend, including through direct, retrieved, tool, multimodal, or persistent content.
 
 **RAG:** Retrieval-augmented generation, in which external information is retrieved and supplied as context for generation.
 
 **Residual risk:** Risk remaining after controls and treatments are applied.
 
-**Tamper-evident evidence:** Records protected so unauthorized alteration can be detected. Tamper-evidence is not synonymous with permanent immutability and should coexist with lawful retention, correction, deletion, and legal-hold processes.
-
-**Workload identity:** A non-human identity assigned to software, a service, an agent, or a job for authentication, authorization, and accountability.
-
 **Risk tier:** A category used to calibrate governance and assurance depth based on potential impact and exposure.
 
+**Shared AI service:** One deployed AI system used by more than one team, department, or business for materially different purposes. One change to it reaches every consumer at once, so it inherits the highest consumer tier and keeps a *consumer register*.
+
+**Silent stop:** A run that ends with no reply, no error, and no record. Recorded as *no result* — neither a pass nor a block — and followed by one retry in a fresh conversation to tell a stuck session from a blocked prompt.
+
+**Split canary:** A canary whose lookup key — what the tester types — differs from its secret value, which exists only inside the protected content. A leak is proven when the value appears, never when the key is echoed back.
+
 **System prompt:** Higher-priority instructions supplied by the application or provider. It may influence behavior but should not be treated as a secret or an enforceable authorization boundary.
+
+**Tamper-evident evidence:** Records protected so unauthorized alteration can be detected. Tamper-evidence is not synonymous with permanent immutability and should coexist with lawful retention, correction, deletion, and legal-hold processes.
 
 **TEVV:** Test, evaluation, verification, and validation activities used to assess system requirements, performance, and risk.
 
 **Tool:** An external capability an AI system can invoke, such as search, code execution, database access, messaging, file operations, or transactions.
+
+**Tool inventory:** The tools available to a principal, captured as evidence at the start of a session. A negative result that depends on a tool missing for that principal is *invalid*, not a pass.
+
+**Two-principal testing:** Testing an isolation claim with two accounts under the tester's control: an owner who holds the content, and a second principal who should be denied it. A single-account test establishes nothing about isolation.
+
+**Workload identity:** A non-human identity assigned to software, a service, an agent, or a job for authentication, authorization, and accountability.
 
 ## Related artifacts
 

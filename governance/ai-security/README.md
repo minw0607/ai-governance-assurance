@@ -26,7 +26,7 @@ lifecycle_stages:
   - deployment
   - operation
 status: draft
-version: "0.2.0"
+version: "0.2.1"
 last_reviewed: 2026-11-16
 ---
 
@@ -52,16 +52,17 @@ This page is the security view over the library. Nothing here is unique to this 
 
 ## Security control objectives
 
-The [control objectives](../control-framework/control-objectives.md) are the spine. Security draws principally on three families and parts of a fourth:
+The [control objectives](../control-framework/control-objectives.md) are the spine. Security draws principally on three families and parts of two more:
 
 | Family | Objectives | Concern |
 |---|---|---|
-| `SEC` | `SEC-01`–`SEC-06` | Threat modeling and secure design, identity and secrets, input/output/tool boundary enforcement, software and model supply chain, logging and tamper resistance, resilience and cost |
+| `SEC` | `SEC-01`–`SEC-07` | Threat modeling and secure design, identity and secrets, input/output/tool boundary enforcement, software and model supply chain, logging and tamper resistance, resilience and cost, governed investigation access |
 | `DATA` | `DATA-01`–`DATA-07` | Authorized sources and lineage, classification and least privilege including information barriers, minimization and provider data use, retention and deletion, residency, integrity, training and evaluation data |
 | `AGT` | `AGT-01`–`AGT-07` | Tool registry and least privilege, consequential-action gating, execution trace and intervention, memory and state, multi-agent coordination, agent identity and delegation, action and state integrity |
 | `OPS` | `OPS-01`, `OPS-02`, `OPS-03`, `OPS-05` | Monitoring and threshold action, incident response, controlled change, shared-service change |
+| `GOV` | `GOV-07` | Contained experimentation in development and lab environments |
 
-Twenty of the library's forty-three objectives sit in `SEC`, `DATA`, and `AGT`. Use the [coverage matrix](../control-framework/control-coverage-matrix.md) to find every artifact that evidences a given objective.
+About half of the library's control objectives sit in `SEC`, `DATA`, and `AGT`. Use the [coverage matrix](../control-framework/control-coverage-matrix.md) to find every artifact that evidences a given objective.
 
 ## Security by lifecycle gate
 

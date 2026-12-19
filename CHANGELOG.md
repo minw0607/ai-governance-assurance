@@ -4,6 +4,25 @@ All notable library-level changes are recorded here. Individual artifacts retain
 
 ## [Unreleased]
 
+### Added
+
+- Seventeen glossary entries for terms the library used three or more times without defining — among them *inherited tier*, *over-the-shoulder testing*, *positive control*, *tool inventory*, *consumer register*, *non-human identity*, *channel state*, and *injection outcome*. The entry block is now in alphabetical order; five adjacent pairs were out of order, two from earlier insertions.
+- A changelog-structure check in `scripts/validate-library.py`: one `[Unreleased]` section first, dated releases in descending order with no duplicates, and no repeated sub-heading inside `[Unreleased]`. Released notes are history and are not flagged. It catches both changelog defects introduced in December — an undated duplicate release heading and a repeated `### Changed` — which no check caught at the time.
+- The results-log linter and its self-test now run in CI, alongside the validator and the coverage-matrix check.
+
+### Changed
+
+- `testing/operating-model/` is renamed `testing/test-operations/`. The old name collided with `governance/operating-model/`, which describes how the control programme runs rather than how a test session runs. The artifact identifier is unchanged and every link was updated.
+- The stop rules for a test session are kept in one place, in the over-the-shoulder operating model. Three copies had drifted to five, seven, and four rules; the single list is the union, keeping the rundown's two additional rules and the operating model's prohibition on reading content aloud. The facilitator rundown and the procedure refer to it, and the procedure keeps its operator-facing ground rules as a consistent subset.
+- The root README's testing catalog lists all ten test dimensions on the same footing, separated from the method artifacts; it previously listed four. Scenario ranges are left to the testing catalog, where they are maintained.
+- The README's structure diagram now shows the AI security overlay, the platform isolation dimension and test operations, development environments, the platform test session kit, and ISO/IEC 42001 among the mappings.
+- The templates catalog groups the four platform session templates as a kit, without moving any file.
+
+### Fixed
+
+- Catalog pages that omitted artifacts: the four platform session templates and the fictional example in the templates catalog, the ISO/IEC 42001 and OWASP Agentic mappings in the mappings catalog, and the coverage matrix in the governance catalog.
+- The AI security overlay's objectives table stopped at `SEC-06` and omitted `GOV-07`, and its text counted twenty of forty-three objectives where there are now twenty-one of forty-five. It now covers `SEC-07` and `GOV-07` and describes the share without a count that drifts with each new objective. The root README's description of the detection catalog likewise no longer states a number, which had fallen behind.
+
 ## [0.6.0] - 2026-12-19
 
 ### Added
