@@ -198,7 +198,7 @@ Overlays identify additional requirements that span artifact classes. They do no
 | [Enterprise GenAI Testing](testing/testing-framework/enterprise-genai-testing.md) | Risk-based, modality-aware testing lifecycle | 0.1.0 | Draft |
 | [GenAI vs Traditional Model Validation](testing/testing-framework/genai-vs-traditional-validation.md) | Each familiar model-validation step, where it breaks for GenAI, and the practice that replaces it, with worked evidence | 0.1.0 | Draft |
 | [Use-Case-Driven Test Design](testing/test-design/use-case-driven-test-design.md) | Test formats, query taxonomy, and coverage design | 0.1.0 | Draft |
-| [Canary and Control Patterns](testing/test-design/canary-and-control-patterns.md) | Split canary, positive control, two-principal, existence oracle, triangulation, and more | 0.2.0 | Draft |
+| [Canary and Control Patterns](testing/test-design/canary-and-control-patterns.md) | Split canary, positive control, two-principal, existence oracle, triangulation, and more | 0.3.0 | Draft |
 | [Over-the-Shoulder Testing](testing/test-operations/over-the-shoulder-testing.md) | Operating model for testing through another party's access, and the single list of stop rules | 0.3.0 | Draft |
 
 **Test dimensions** — each method guide links its own scenario library, with stable scenario IDs, acceptance criteria, and control-objective references. Scenario ranges are kept in the [testing catalog](testing/README.md).

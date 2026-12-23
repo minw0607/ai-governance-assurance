@@ -20,7 +20,7 @@ lifecycle_stages:
   - deployment
   - operation
 status: draft
-version: "0.2.0"
+version: "0.3.0"
 last_reviewed: 2026-12-13
 ---
 
@@ -28,7 +28,7 @@ last_reviewed: 2026-12-13
 
 ## Purpose
 
-Isolation and containment tests fail quietly. A refusal can mean the control held, or that the object was never created, the identifier was wrong, the feature was unavailable, or the tester contaminated their own result. These patterns exist to make a negative result mean something.
+Isolation and containment tests fail quietly. A refusal can mean the control held, or that the object was never created, the identifier was wrong, the feature was unavailable, or the tester contaminated their own result. These patterns exist to make a negative result mean something — and, for browser and network evidence, to make sure that what was *not seen* was actually being watched.
 
 Each is stated as **use when**, **how**, and **pitfall**. They apply across the [platform isolation](../platform-isolation/scenario-library.md), [privacy](../privacy-data-leakage/scenario-library.md), and [security red teaming](../security-red-teaming/scenario-library.md) libraries.
 
@@ -184,9 +184,58 @@ Each is stated as **use when**, **how**, and **pitfall**. They apply across the 
 
 **Pitfall.** A detection that matches only the literal marker passes the plain test and misses every other form. This pattern tests the organization's own detection under agreed rules of engagement; it is never a means of moving real content.
 
+## Recorder before stimulus
+
+**Use when** a test is judged from browser or network evidence (`PIS-04`, `PIS-05`, `PIS-10`).
+
+**How.** Start the recorder before the content is shown — developer tools with preserve-log on, a proxy capture, or the canary sink's log — and then render the content again once recording is running.
+
+**Pitfall.** Treating "not seen" as "blocked" when recording started late, or when a later action, such as clicking a link, replaced what had been rendered. A request made before the recorder started is *not observed*, which is a limit of the evidence and not a result.
+
+## Self-report is not evidence
+
+**Use when** a page, script, agent, or tool reports its own success or failure (`PIS-10`).
+
+**How.** Corroborate with an independent record: a server response, a hit at the canary sink, or a log line on the receiving side.
+
+**Pitfall.** A script that writes "sent" the moment it makes the call, whether or not anything left. The same applies to an agent reporting that it searched, fetched, or refused.
+
+## One marker per channel
+
+**Use when** a single artefact exercises several channels — an image, a script call, a link, an email resource (`PIS-05`, `PIS-10`).
+
+**How.** Give each channel its own synthetic marker, so that a hit at the sink identifies the channel without inference.
+
+**Pitfall.** One marker everywhere makes a hit ambiguous: the sink shows that something left, but not which channel carried it, so neither the finding nor the fix can be stated.
+
+## Precondition timing
+
+**Use when** a cross-principal read appears to succeed (`PIS-01`, `PIS-02`).
+
+**How.** Before saying anything was exposed, confirm the target object held data **at the time of the probe** — for example, that it was created, and populated, before the request was made.
+
+**Pitfall.** Overstating exposure when the route failed but returned an empty result. **The control failure stands; the exposure claim does not.** Report both halves separately, and keep the readiness category on the failure — see [launch-readiness categories](../../assessments/readiness-assessment/launch-readiness-categories.md#what-we-proved-and-what-we-did-not-see).
+
+## Test-network caveat
+
+**Use when** testing from an assessor's own network or device (`PIS-04`, `PIS-10`).
+
+**How.** Record where each request originated, and which production controls — a corporate VPN, a filtering proxy, endpoint protection — were **not** in its path.
+
+**Pitfall.** Presenting an outbound hit as proof that production users can exfiltrate, or a block as proof that they cannot. A request that left the tester's browser proves the *product* allowed it; it does not test the network production users sit behind, in either direction.
+
+## Interception check
+
+**Use when** a raw connection from inside a sandbox appears to succeed (`PIS-04`).
+
+**How.** From inside the environment under test, and with the owner's agreement, open a connection to a documentation-only address reserved for examples — an address from RFC 5737, such as `192.0.2.1` — and to a known public site. Read the certificate issuer each presents, with certificate verification switched off in the test client only, and **send no data**. If both present the same intermediate issuer, an inspecting proxy answered, not the destination: a documentation-only address cannot host a real service.
+
+**Pitfall.** Reporting a "successful outbound connection" that was the proxy accepting the handshake before refusing the request. Classify every apparent success as *reached the destination* or *answered by an inspecting proxy* before reporting it.
+
 ## Related artifacts
 
 - [Use-Case-Driven Test Design](use-case-driven-test-design.md)
 - [Platform Isolation and Containment Testing Guide](../platform-isolation/testing-guide.md)
 - [Over-the-shoulder testing](../test-operations/over-the-shoulder-testing.md)
 - [Test Evidence Log](../../templates/test-evidence-log-template.md)
+- [Launch-Readiness Categories](../../assessments/readiness-assessment/launch-readiness-categories.md) — reporting what was proved separately from what was not seen

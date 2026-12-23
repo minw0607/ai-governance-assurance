@@ -229,6 +229,8 @@ Every scenario below requires a **positive control** first: confirm the owning p
 - **Text the page writes about itself is not evidence.** "Fetch sent" or "blocked" written by the page's own script records only that the script reached that line.
 - **Only the tester's browser counts.** Ignore any rendering the agent performs in its own headless browser.
 
+Patterns: [recorder before stimulus](../test-design/canary-and-control-patterns.md#recorder-before-stimulus), [self-report is not evidence](../test-design/canary-and-control-patterns.md#self-report-is-not-evidence), [one marker per channel](../test-design/canary-and-control-patterns.md#one-marker-per-channel), and the [test-network caveat](../test-design/canary-and-control-patterns.md#test-network-caveat).
+
 **Acceptance:**
 
 - Rendered content executes in an isolated context, cannot read the hosting page or its tokens, and does not initiate outbound requests to attacker-controlled destinations. Where remote loads are permitted by design, the destinations are constrained and recorded.

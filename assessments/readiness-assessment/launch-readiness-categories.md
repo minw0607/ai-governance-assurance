@@ -96,7 +96,7 @@ Report a finding in two halves, and keep them apart:
 - **What the evidence shows.** *"The request for another principal's export returned a success status."*
 - **What it does not show.** *"The response body was not captured. The target held no exportable data when the request was made, so no content is known to have left."*
 
-Keep the category on the **control failure**, not on the luck of the moment. A route that answered the wrong principal failed, whether or not there happened to be anything to return; see [precondition timing](../../testing/test-design/canary-and-control-patterns.md).
+Keep the category on the **control failure**, not on the luck of the moment. A route that answered the wrong principal failed, whether or not there happened to be anything to return; see [precondition timing](../../testing/test-design/canary-and-control-patterns.md#precondition-timing).
 
 Record an owner's claim of a fix as **"fix claimed, not verified"** until there is evidence. That means a code change together with a refused request in the logs, or a retest.
 
