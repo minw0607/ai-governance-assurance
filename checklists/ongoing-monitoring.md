@@ -17,8 +17,8 @@ industries:
 lifecycle_stages:
   - operation
 status: draft
-version: "0.4.0"
-last_reviewed: 2026-08-17
+version: "0.5.0"
+last_reviewed: 2026-12-23
 source_artifacts:
   - SRC-TEST-01
   - SRC-VEND-01
@@ -45,9 +45,10 @@ At the cadence defined in the monitoring plan:
 
 ## Security, privacy, and safety
 
-**Control objectives:** SEC-03, SEC-05, DATA-02, DATA-04, QUAL-05, OPS-02
+**Control objectives:** SEC-03, SEC-05, SEC-07, DATA-02, DATA-04, QUAL-05, OPS-02
 
-- [ ] Prompt-injection, leakage, policy, identity, and tool-use events are reviewed.
+- [ ] Prompt-injection, leakage, policy, identity, and tool-use events are reviewed against the [detection catalog](../governance/ai-security/detection-catalog.md); events that only log, with no alert, are known and accepted.
+- [ ] Administrator reads of user content are reviewed by someone independent of the reader, and the review is recorded (`SEC-07`).
 - [ ] Permission and data-source changes have propagated correctly.
 - [ ] Sensitive data, retention, deletion, and cross-border controls remain effective.
 - [ ] New threat intelligence and known attacks are added to regression coverage.
@@ -100,3 +101,4 @@ Oversight indicators are measures with sources, thresholds, and responses — no
 - [ ] Inventory, tier, owners, approvals, and documentation remain current.
 - [ ] Threshold breaches have documented decisions and follow-up.
 - [ ] The next monitoring period and reassessment triggers are recorded.
+- [ ] Launch conditions from the release decision are closed by their fix dates, or re-approved; an expired condition is a finding.

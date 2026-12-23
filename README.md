@@ -222,10 +222,10 @@ Overlays identify additional requirements that span artifact classes. They do no
 
 | Resource | Description | Version | Status |
 |---|---|---:|---|
-| [Examination Readiness](checklists/examination-readiness.md) | Control and evidence readiness for audit or examination | 0.2.0 | Draft |
-| [Production Readiness](checklists/production-readiness.md) | Release gate for production AI systems | 0.1.0 | Draft |
-| [Ongoing Monitoring](checklists/ongoing-monitoring.md) | Recurring quality, security, risk, and vendor checks | 0.4.0 | Draft |
-| [Agentic AI Audit Readiness](checklists/agentic-ai-audit-readiness.md) | Scope, control, evidence, testing, resilience, and reporting readiness | 0.4.0 | Draft |
+| [Examination Readiness](checklists/examination-readiness.md) | Control and evidence readiness for audit or examination | 0.3.0 | Draft |
+| [Production Readiness](checklists/production-readiness.md) | Release gate for production AI systems | 0.2.0 | Draft |
+| [Ongoing Monitoring](checklists/ongoing-monitoring.md) | Recurring quality, security, risk, and vendor checks | 0.5.0 | Draft |
+| [Agentic AI Audit Readiness](checklists/agentic-ai-audit-readiness.md) | Scope, control, evidence, testing, resilience, and reporting readiness | 0.5.0 | Draft |
 | [Agentic AI Audit Workpaper](templates/agentic-ai-audit-workpaper-template.md) | Reusable control-design, testing, evidence, finding, and retest record | 0.2.0 | Draft |
 | [Platform Test Procedure](templates/platform-test-procedure-template.md) | Client-facing session procedure with set-up block and step tables | 0.3.0 | Draft |
 | [Facilitator Rundown](templates/facilitator-rundown-template.md) | Internal agenda, contingencies, and scribe checklist | 0.3.0 | Draft |

@@ -12,6 +12,11 @@ All notable library-level changes are recorded here. Individual artifacts retain
   - The use-case assessment adds shared-service consumer registration, threat modeling by the library's method, contained prototyping, and isolation testing for shared systems.
   - The vendor framework cites `TPRM-01`–`TPRM-03`, and explains that an AI management-system certification such as ISO/IEC 42001 evidences governance for its certified scope, not the service's controls; the questionnaire asks for that scope. The vendor scoring bands now map to the framework's decision outcomes, and a blocker overrides the score.
   - Related-artifact lists were added where missing.
+- **Review pass, `checklists/`** (six artifacts re-read in full and found current, with these corrections; `last_reviewed` advanced to 2026-12-23). The gates predated three later additions, and now reflect them:
+  - **Launch-readiness categories.** Pre-deployment sorts findings by category; production readiness requires every before-launch item resolved with evidence, not a claimed fix, or formally accepted, and every launch condition to carry an interim measure, owner, fix date, and expiry; ongoing monitoring treats an expired launch condition as a finding.
+  - **Governed investigation access (`SEC-07`).** Added at pre-deployment, production readiness, monitoring, and examination, with independent review of administrator reads.
+  - **Platform isolation.** Pre-deployment requires isolation tests for shared platforms. The agentic audit checklist extends its isolation section from `PIS-01`–`PIS-06` to session and grant revocation, rendering viewers, background jobs, and the separation-of-duties map. The agentic control checklist records injection outcome separately from channel state.
+  - Examination readiness also reconciles shared-service consumer registers and asks for a provenance block on any script- or agent-produced extract; pre-deployment confirms prototypes came from a contained environment (`GOV-07`).
 
 ## [0.7.0] - 2026-12-23
 

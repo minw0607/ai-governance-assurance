@@ -18,8 +18,8 @@ industries:
 lifecycle_stages:
   - operation
 status: draft
-version: "0.2.0"
-last_reviewed: 2026-08-17
+version: "0.3.0"
+last_reviewed: 2026-12-23
 source_artifacts:
   - SRC-AUD-01
 ---
@@ -36,12 +36,13 @@ Use this checklist to assess both **design** and **operating effectiveness**. Fo
 
 ## Governance and lifecycle
 
-**Control objectives:** GOV-01, GOV-02, GOV-03, GOV-04, GOV-05, GOV-06
+**Control objectives:** GOV-01, GOV-02, GOV-03, GOV-04, GOV-05, GOV-06, OPS-05
 
 - [ ] Demonstrate a recent use case from request through risk review, approval, deployment, and monitoring.
 - [ ] Reperform risk classification and compare it with the recorded tier.
 - [ ] Show approved policies, training, attestations, prohibited uses, and exception records.
 - [ ] Reconcile the AI inventory to deployed systems, vendors, connectors, and discovered shadow AI.
+- [ ] For each shared AI service, reconcile the consumer register to actual usage and confirm the inherited tier.
 - [ ] Trace model/provider, prompt, retrieval, tool, and configuration changes to testing, approval, and rollback readiness.
 - [ ] Show governance roles, committee decisions, issue aging, and escalation.
 
@@ -67,11 +68,12 @@ Use this checklist to assess both **design** and **operating effectiveness**. Fo
 
 ## Runtime security and monitoring
 
-**Control objectives:** SEC-01, SEC-02, SEC-03, SEC-04, SEC-05, SEC-06, OPS-01
+**Control objectives:** SEC-01, SEC-02, SEC-03, SEC-04, SEC-05, SEC-06, SEC-07, OPS-01
 
 - [ ] Execute a controlled prompt-injection scenario and trace prevention, containment, detection, and response.
 - [ ] Inspect output validation, DLP, logging, correlation, alert thresholds, and incident tickets.
 - [ ] Review rate limits, cost controls, continuity, fallback, recovery tests, and service-level results.
+- [ ] Sample administrator reads of user content, and show each read's justification, its log entry, and its independent review (`SEC-07`).
 - [ ] Sample user training, in-product warnings, and high-impact review workflows.
 
 ## Agentic AI
@@ -95,6 +97,7 @@ Evidence requests should name the artifact, not the topic. "Describe how access 
 - [ ] Every control conclusion cites an artifact and a date, not an interview alone.
 - [ ] Access and restriction controls are evidenced by paired allowed and denied results, with revocation tested separately from never-granted.
 - [ ] The effectiveness level each piece of evidence supports is recorded, and design descriptions are not reported as operating effectiveness.
+- [ ] Any extract produced by a script or agent carries a [provenance block](../templates/log-evidence-request-template.md#provenance-block) — the raw query, run time, counts, and hash — so the examiner can re-derive it.
 
 ## Rating
 

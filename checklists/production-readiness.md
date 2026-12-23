@@ -16,8 +16,8 @@ industries:
 lifecycle_stages:
   - deployment
 status: draft
-version: "0.1.0"
-last_reviewed: 2026-08-17
+version: "0.2.0"
+last_reviewed: 2026-12-23
 source_artifacts:
   - SRC-TEST-01
 ---
@@ -44,12 +44,13 @@ Each section lists the [control objectives](../governance/control-framework/cont
 
 ## Operational controls
 
-**Control objectives:** SEC-02, SEC-05, SEC-06, OPS-01
+**Control objectives:** SEC-02, SEC-05, SEC-06, SEC-07, OPS-01
 
 - [ ] Identity, permissions, network, secrets, logging, retention, and alerting have production evidence.
 - [ ] Dashboards and alerts are tested end to end.
 - [ ] Capacity, rate limits, latency, cost budgets, and abuse controls are configured.
 - [ ] Dependency failure and degraded-mode behavior are understood.
+- [ ] Administrative access to user content is limited to named roles in production, and its audit is reviewable by someone independent of the reader (`SEC-07`).
 
 ## Data security and governance
 
@@ -83,3 +84,5 @@ Each section lists the [control objectives](../governance/control-framework/cont
 
 - [ ] Accountable business, technical, risk, security, privacy, and compliance approvals are complete as required by tier.
 - [ ] Release scope, cohort, date, conditions, monitoring period, and next review are recorded.
+- [ ] Every [before-launch](../assessments/readiness-assessment/launch-readiness-categories.md) finding is resolved with evidence — a fix that is claimed but not verified does not count — or formally accepted at the authority its tier requires.
+- [ ] Every launch condition has its interim measure in place, an owner, an agreed fix date, and an expiry, as conditional approval at G5 requires.

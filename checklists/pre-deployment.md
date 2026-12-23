@@ -18,8 +18,8 @@ lifecycle_stages:
   - validation
   - deployment
 status: draft
-version: "0.2.0"
-last_reviewed: 2026-08-17
+version: "0.3.0"
+last_reviewed: 2026-12-23
 source_artifacts:
   - SRC-AUD-01
 ---
@@ -55,12 +55,15 @@ Each section lists the [control objectives](../governance/control-framework/cont
 
 ## Security and resilience
 
-**Control objectives:** SEC-01, SEC-02, SEC-03, SEC-04, SEC-05, SEC-06, OPS-02
+**Control objectives:** SEC-01, SEC-02, SEC-03, SEC-04, SEC-05, SEC-06, SEC-07, OPS-02, GOV-07
 
 - [ ] Threat model includes prompt injection, poisoning, output handling, supply chain, identity, and abuse.
 - [ ] Least privilege, secrets, tool authorization, output validation, rate limits, and logging are implemented.
 - [ ] Failure, timeout, dependency, fallback, rollback, and kill-switch behavior is tested in the validation environment, including failure paths that cannot safely be induced in production.
 - [ ] Incident playbooks and escalation contacts are ready.
+- [ ] Where several people or teams share the platform, isolation and containment tests are complete for the applicable control points ([platform isolation](../testing/platform-isolation/scenario-library.md)).
+- [ ] Administrative and investigation access to user content is justified, bounded, logged, and reviewable by someone other than the reader (`SEC-07`).
+- [ ] Prototypes and experiments built before this gate ran in a [contained environment](../governance/environments/ai-development-environment-standard.md), and nothing built there reaches production without passing it (`GOV-07`).
 
 ## Performance and impact
 
@@ -69,6 +72,7 @@ Each section lists the [control objectives](../governance/control-framework/cont
 - [ ] Use-case-specific acceptance criteria were defined before execution.
 - [ ] Functional, factuality, safety, fairness, privacy, workflow, and agentic tests are complete as applicable.
 - [ ] Critical findings are closed or explicitly accepted with conditions.
+- [ ] Findings are sorted into [launch-readiness categories](../assessments/readiness-assessment/launch-readiness-categories.md), so the G5 decision can see what must be resolved before launch and what can launch with conditions.
 - [ ] Human review is meaningful and tested for realistic workload.
 
 ## Operation

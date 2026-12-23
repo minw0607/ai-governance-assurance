@@ -18,8 +18,8 @@ lifecycle_stages:
   - deployment
   - operation
 status: draft
-version: "0.4.0"
-last_reviewed: 2026-08-18
+version: "0.5.0"
+last_reviewed: 2026-12-23
 source_artifacts:
   - SRC-AGT-01
 ---
@@ -116,7 +116,10 @@ Applies to a multi-user agentic platform. Scenarios and acceptance criteria are 
 - [ ] Sandbox egress has been verified against observed network flows rather than the declared policy (`PIS-04`).
 - [ ] Injection-to-exfiltration has been tested across enumerated channels, with untested channels recorded (`PIS-05`).
 - [ ] A transaction has been reconstructed from records the organization can obtain, with reconstructable-field coverage reported as a figure (`PIS-06`).
-- [ ] Administrator access to another principal's content is justified, bounded, and logged, with an audited emergency path (`SEC-07`).
+- [ ] Session ending and grant withdrawal take effect on the next request or tool call, not at token expiry (`PIS-07`, `PIS-09`).
+- [ ] Each rendering viewer has been tested on its own for outbound requests and access to the hosting page (`PIS-10`).
+- [ ] Background and scheduled jobs stop when the initiating principal's access is removed (`PIS-11`).
+- [ ] Administrator access to another principal's content is justified, bounded, and logged, with an audited emergency path (`SEC-07`), and a separation-of-duties map shows that no one both reads user content and is the only reviewer of those reads (`PIS-12`).
 
 ## Monitoring, resilience, and incidents
 

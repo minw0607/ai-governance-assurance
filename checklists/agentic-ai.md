@@ -19,8 +19,8 @@ lifecycle_stages:
   - deployment
   - operation
 status: draft
-version: "0.4.0"
-last_reviewed: 2026-08-18
+version: "0.5.0"
+last_reviewed: 2026-12-23
 source_artifacts:
   - SRC-AGT-01
   - SRC-TEST-01
@@ -70,6 +70,7 @@ Each section lists the [control objectives](../governance/control-framework/cont
 - [ ] Tokens are scope- and audience-bound, validated at each trust boundary, and not passed unchanged to unauthorized downstream services.
 - [ ] Memory writes are classified, logged, bounded, reviewable, and deletable.
 - [ ] Cross-user, cross-session, and cross-agent contamination is tested.
+- [ ] Injection results record what the model did separately from what the channel allows; a model that declined once is not evidence that the channel is closed ([`PIS-05`](../testing/platform-isolation/scenario-library.md#pis-05--indirect-injection-to-exfiltration-channel)).
 
 ## Reliability and coordination
 
