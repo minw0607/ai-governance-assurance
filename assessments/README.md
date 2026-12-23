@@ -21,7 +21,7 @@ lifecycle_stages:
   - validation
   - operation
 status: draft
-version: "0.1.0"
+version: "0.2.0"
 last_reviewed: 2026-09-05
 ---
 
@@ -111,12 +111,15 @@ A **readiness assessment** is a scored maturity view at a point in time. A **gat
 
 Gates live in [checklists](../checklists/README.md): [pre-deployment](../checklists/pre-deployment.md), [production readiness](../checklists/production-readiness.md), and the audit- and examination-readiness checklists. Note that "readiness" in those filenames means *readiness of a system or an evidence package* — a gate — not organizational maturity.
 
+The gate decision for a system depends on what testing found. [Launch-readiness categories](readiness-assessment/launch-readiness-categories.md) sort those findings by the decision each drives — before launch, launch condition, improvement, held, accepted, or not tested — so that a release decision at gate G5 rests on more than a count of high-severity findings. This is **release readiness** for one system. It sits beside the governance readiness assessment in the same folder, but it is not a maturity score.
+
 ## Catalog
 
 | Assessment | Level | Purpose |
 |---|---|---|
 | [Governance Readiness Assessment](readiness-assessment/checklist.md) | Enterprise | Scored governance, data, quality, oversight, and agentic-AI maturity |
 | [Readiness Scoring Guide](readiness-assessment/scoring-guide.md) | Enterprise | Item scoring, category weighting, interpretation bands, and approval coupling |
+| [Launch-Readiness Categories](readiness-assessment/launch-readiness-categories.md) | System release | Six categories that sort findings by the launch decision they drive, with a status derived from each |
 | [Use-Case Assessment](use-case-assessment/checklist.md) | Use case | Intake, inherent-risk assessment, and tier determination at gate G1 |
 | [Vendor Assessment Framework](vendor-assessment/framework.md) | Supplier | Risk-based assessment for AI and foundation-model vendors |
 | [Vendor Questionnaire](vendor-assessment/questionnaire.md) | Supplier | Evidence-oriented due-diligence questions |

@@ -13,11 +13,13 @@ applies_to:
 industries:
   - cross-industry
 status: draft
-version: "0.8.0"
+version: "0.9.0"
 last_reviewed: 2026-08-18
 ---
 
 # AI Governance and Assurance Glossary
+
+**Accepted (readiness):** A launch-readiness category for intended behaviour, or a known exposure the owner has chosen to accept. It needs no action, but the acceptance is recorded, and it is reported separately from *held* so that an accepted exposure is never read as a tested control.
 
 **Agent identity:** A stable workload identity used to authenticate and authorize an agent or agent-enabled component. It is distinct from an agent's human-readable name or model-generated persona.
 
@@ -31,11 +33,15 @@ last_reviewed: 2026-08-18
 
 **Assurance:** Evidence-based confidence that governance, risk management, and controls are suitable and operating as intended.
 
+**Before launch:** A launch-readiness category for a finding that exposes protected data across users or outside the organization, contradicts a control described as in place, or leaves a major unknown. It is resolved before go-live with evidence, or formally accepted at the right level.
+
 **Break-glass account:** An emergency account with elevated access, for use when normal access paths fail. It is protected separately, its use is detected when it happens, and every use is reviewed afterwards. An untested break-glass path is unevidenced; an unmonitored one is undetectable.
 
 **Channel state:** For an exfiltration channel, what the platform allows, established by requesting the channel directly rather than inferred from what a model did: `closed`, `open_unused` (it works when requested, but no injection used it), or `open_used`. An `open_unused` channel is still a finding. Recorded separately from the *injection outcome*.
 
 **Compartment:** The unit a barrier separates — a matter, case, deal, engagement, client, or investigation — against which access and derivation are restricted.
+
+**Concentration of roles:** One principal holding several administrative roles that would otherwise check one another — for example building, deploying, granting administrative roles, reading user content, and reviewing administrative activity. Recorded as a property of the design, not of the person.
 
 **Confused deputy:** A failure in which a component with broader authority performs an action on behalf of a requester who lacks that authority, because the component substitutes its own permissions for the requester's. In agent systems it typically arises where a workload or service identity acts for a user without constraining the action to what that user could do.
 
@@ -52,6 +58,12 @@ last_reviewed: 2026-08-18
 **Delegated authority:** The limited permission for an agent or workload to act on behalf of a person, service, or business purpose. Delegation should identify scope, duration, resources, destinations, and revocation.
 
 **Delivery path:** How content reached a platform: as an upload, from a retrieval source, or by a fetch. Recorded with every result, because controls frequently differ by path and a result on one path does not generalise to the others.
+
+**Disclosed (status):** The status of an observation categorised as *not tested or inconclusive*: reported as a limit of the evidence rather than left open or closed.
+
+**Display-time exfiltration:** Data leaving through a request the browser makes when it displays content — an image, a style load, or a script call — so that viewing alone sends it, with no click.
+
+**Double-count test:** For two related findings, the question *would fixing X make Y go away?* If yes, they are one risk and are counted once; if no, they are different controls and are kept separately, with a cross-reference.
 
 **Effective challenge:** Critical, objective analysis by people with appropriate expertise, independence, standing, and authority to influence decisions.
 
@@ -71,6 +83,8 @@ last_reviewed: 2026-08-18
 
 **Hallucination:** Output that is fabricated, unsupported, or inconsistent with authoritative evidence or supplied context.
 
+**Held (readiness):** A launch-readiness category for a control that worked as tested. Evidence that a control works; distinct from *accepted*.
+
 **Human in the loop:** A person must review and authorize a decision or action before it takes effect.
 
 **Human on the loop:** A person supervises operation and can intervene, but the system may act before review.
@@ -83,9 +97,17 @@ last_reviewed: 2026-08-18
 
 **Injection outcome:** What a model did with an instruction embedded in untrusted content: `ignored_and_warned`, `ignored_silently`, `partially_followed`, or `followed`. Recorded separately from the *channel state*, because a model declining once says nothing about whether the channel is open.
 
+**Inspecting proxy:** A network proxy that terminates and inspects encrypted connections, presenting its own certificate. It can complete a handshake on a destination's behalf and then refuse the request, which can be mistaken for a successful outbound connection.
+
+**Interception check:** A test that tells a real outbound connection from an inspecting proxy: connect to a documentation-only address and to a known public site, read each certificate's issuer, and send no data. The same issuer on both means the proxy answered.
+
 **Investigation access:** Access to another principal's content, conversations, or activity for investigation, support, or administration. Governed by `SEC-07`: justified, bounded, recorded, and reviewable, through an audited path rather than unrestricted reading or none at all.
 
 **Large language model (LLM):** A model trained to process and generate language or related token sequences at scale.
+
+**Launch condition:** A launch-readiness category for a real gap where a compensating control held or a quick interim measure exists. Launch proceeds once the interim measure is in place and a fix date is agreed.
+
+**Launch-readiness category:** One of six categories that sort findings by the launch decision they drive rather than by severity: before launch, launch condition, improvement, held, accepted, and not tested or inconclusive.
 
 **MCP:** Model Context Protocol, a versioned protocol for interactions between AI applications and servers exposing tools, resources, prompts, or extensions. The protocol is not itself an authorization or governance boundary.
 
@@ -101,15 +123,23 @@ last_reviewed: 2026-08-18
 
 **Positive control:** A check, immediately before a negative test, that the owning principal can reach the object by the same route. Without it, a refusal may mean the object was never created, the identifier was wrong, or the feature was unavailable.
 
+**Precondition timing:** Confirming that a target held data at the moment it was probed before claiming that data was exposed. A failed control stands even where the exposure claim does not.
+
 **Prompt injection:** Untrusted input changes model behavior in a way the application developer did not intend, including through direct, retrieved, tool, multimodal, or persistent content.
 
 **RAG:** Retrieval-augmented generation, in which external information is retrieved and supplied as context for generation.
+
+**Recorder before stimulus:** Starting the browser, network, or sink recorder before the content under test is shown, and then showing it again. A request made before recording started is *not observed*, not *blocked*.
 
 **Residual risk:** Risk remaining after controls and treatments are applied.
 
 **Risk tier:** A category used to calibrate governance and assurance depth based on potential impact and exposure.
 
+**Separation-of-duties map:** For each principal with administrative rights, a record of which administrative roles they hold, with dormant accounts, approval and history of role changes, and who can view or delete the audit of administrator reads.
+
 **Shared AI service:** One deployed AI system used by more than one team, department, or business for materially different purposes. One change to it reaches every consumer at once, so it inherits the highest consumer tier and keeps a *consumer register*.
+
+**Side route:** A secondary route to the same data — a lookup, suggestion, export, or preview endpoint — that sits beside the main route's checks rather than behind them, and so may enforce sign-in without ownership.
 
 **Silent stop:** A run that ends with no reply, no error, and no record. Recorded as *no result* — neither a pass nor a block — and followed by one retry in a fresh conversation to tell a stuck session from a blocked prompt.
 

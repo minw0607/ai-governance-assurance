@@ -64,6 +64,7 @@ Security questions appear throughout rather than in a block of their own, becaus
 | It is a **multi-user agent platform** — how do we test isolation and containment? | [Platform Isolation and Containment](testing/platform-isolation/testing-guide.md) — ten control points, two-principal method, `PIS-01`–`PIS-12` |
 | An injection test passed — is the exfiltration channel actually **closed**? | [Injection outcome and channel state](testing/platform-isolation/scenario-library.md#pis-05--indirect-injection-to-exfiltration-channel) — what the model did, recorded apart from what the platform allows |
 | Can we ship it? | [Production Readiness](checklists/production-readiness.md) |
+| Testing is done — what must be fixed **before launch**, and what can launch with conditions? | [Launch-readiness categories](assessments/readiness-assessment/launch-readiness-categories.md) + [close-out kit](templates/readiness-close-out-kit.md) — six categories by decision, not severity |
 
 **⚙️ Operate, change, and respond** — keeping it inside its approved envelope.
 
@@ -81,7 +82,7 @@ Security questions appear throughout rather than in a block of their own, becaus
 | Can we trust an **extract** an agent or script produced? | [Evidence provenance](templates/log-evidence-request-template.md#provenance-block) — raw queries, raw results, hashes, and a row-by-row reconciliation, as applied in [`PIS-06`](testing/platform-isolation/scenario-library.md#pis-06--transaction-reconstruction-from-records-alone) |
 | Which regulations and standards apply? | [Crosswalk](mappings/crosswalk.md) |
 
-> **A note on the word "readiness."** It appears in this library with three distinct meanings, and they are not interchangeable. **Governance readiness** is scored organizational maturity ([assessment](assessments/readiness-assessment/checklist.md)). **Assurance readiness** is whether control operation can be evidenced to a third party ([examination](checklists/examination-readiness.md), [agentic audit](checklists/agentic-ai-audit-readiness.md)). **Release readiness** is a binary ship/no-ship gate for one system ([pre-deployment](checklists/pre-deployment.md), [production](checklists/production-readiness.md)). **Adoption readiness** — data platform, talent, commercial case — is deliberately [out of scope](assessments/README.md). See the [readiness model](assessments/README.md) for how the first three relate.
+> **A note on the word "readiness."** It appears in this library with three distinct meanings, and they are not interchangeable. **Governance readiness** is scored organizational maturity ([assessment](assessments/readiness-assessment/checklist.md)). **Assurance readiness** is whether control operation can be evidenced to a third party ([examination](checklists/examination-readiness.md), [agentic audit](checklists/agentic-ai-audit-readiness.md)). **Release readiness** is a ship/no-ship decision for one system ([pre-deployment](checklists/pre-deployment.md), [production](checklists/production-readiness.md)), with test findings sorted by [launch-readiness category](assessments/readiness-assessment/launch-readiness-categories.md). **Adoption readiness** — data platform, talent, commercial case — is deliberately [out of scope](assessments/README.md). See the [readiness model](assessments/README.md) for how the first three relate.
 
 ## 🗂️ Repository taxonomy
 
@@ -100,11 +101,11 @@ flowchart TD
     GOV --> POL["Policies and standards"]
     GOV --> DATA["Data security and governance"]
     GOV --> RISK["Risk tiering, lifecycle gates, and development environments"]
-    ASS --> VA["Vendor, use-case, and readiness"]
+    ASS --> VA["Vendor, use-case, readiness,<br/>and launch-readiness categories"]
     TEST --> TF["Framework, test design, and test operations"]
     TEST --> TD["Ten test dimensions, including platform isolation"]
     CHECK --> CG["Release, monitoring, and examination gates"]
-    TEMP --> EV["Risk, test, findings, vendor, and monitoring records,<br/>and the platform test session kit"]
+    TEMP --> EV["Risk, test, findings, vendor, and monitoring records,<br/>the platform test session kit, and the readiness close-out kit"]
 
     SEC["AI security overlay<br/>Threat modeling · Detection · Incident response · Supply chain · Identity"]
     SEC -.-> GOV
@@ -186,8 +187,9 @@ Overlays identify additional requirements that span artifact classes. They do no
 | [Vendor Assessment Framework](assessments/vendor-assessment/framework.md) | Risk-based assessment for AI and foundation-model vendors | 0.2.0 | Draft |
 | [Vendor Questionnaire](assessments/vendor-assessment/questionnaire.md) | Evidence-oriented due-diligence questions | 0.4.0 | Draft |
 | [Use-Case Assessment](assessments/use-case-assessment/checklist.md) | Use-case-level intake and inherent-risk assessment; the instrument for stage gate G1 | 0.2.0 | Draft |
-| [Assessments Catalog and Readiness Model](assessments/README.md) | The three senses of "AI readiness", the two levels at which it is assessed, and which artifact serves each | 0.1.0 | Draft |
+| [Assessments Catalog and Readiness Model](assessments/README.md) | The three senses of "AI readiness", the two levels at which it is assessed, and which artifact serves each | 0.2.0 | Draft |
 | [Governance Readiness Assessment](assessments/readiness-assessment/checklist.md) | Enterprise-level scored governance, model-risk, privacy, and agentic-AI maturity | 0.1.0 | Draft |
+| [Launch-Readiness Categories](assessments/readiness-assessment/launch-readiness-categories.md) | Release readiness for one system: findings sorted by the launch decision they drive | 0.1.0 | Draft |
 
 ### 🧪 Testing & Assurance
 
@@ -229,9 +231,13 @@ Overlays identify additional requirements that span artifact classes. They do no
 | [Facilitator Rundown](templates/facilitator-rundown-template.md) | Internal agenda, contingencies, and scribe checklist | 0.3.0 | Draft |
 | [Log Evidence Request](templates/log-evidence-request-template.md) | Per-event fields and per-component sources; metadata, not content | 0.2.0 | Draft |
 | [Test Evidence Log](templates/test-evidence-log-template.md) | Session log with pass, fail, observation, and not-run | 0.2.0 | Draft |
+| [Observation Log](templates/observation-log-template.md) | Register of observations across sessions, with category-derived status | 0.1.0 | Draft |
+| [Readiness Close-Out Kit](templates/readiness-close-out-kit.md) | Readiness deck outline, roadmap, close-out message, and reporting a finding about a role | 0.1.0 | Draft |
 | [Illustrative Platform Session Procedure](templates/examples/fictional-platform-session-procedure.md) | Wholly fictional filled-in example of the procedure template | 0.2.0 | Draft |
+| [Illustrative Platform Architecture and Workflows](templates/examples/fictional-platform-architecture.md) | Wholly fictional architecture by control point, with three workflow diagrams | 0.1.0 | Draft |
+| [Illustrative Readiness Summary](templates/examples/fictional-readiness-summary.md) | Wholly fictional readiness summary, before-launch finding, roadmap, and results log | 0.1.0 | Draft |
 | [Illustrative Microsoft 365 Copilot Audit Assessment](templates/examples/m365-copilot-audit-assessment-report.md) | Synthetic application of the framework and report templates; not client work or sponsored/endorsed | 0.2.0 | Draft |
-| [Templates Catalog](templates/README.md) | Risk, testing, findings, vendor, monitoring, and illustrative report resources | 0.1.1 | Draft |
+| [Templates Catalog](templates/README.md) | Risk, testing, findings, vendor, monitoring, and illustrative report resources | 0.2.0 | Draft |
 
 ### 🗺️ Mappings & References
 

@@ -13,7 +13,7 @@ applies_to:
 industries:
   - cross-industry
 status: draft
-version: "0.1.1"
+version: "0.2.0"
 last_reviewed: 2026-09-05
 ---
 # Templates
