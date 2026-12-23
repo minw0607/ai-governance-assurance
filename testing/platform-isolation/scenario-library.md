@@ -264,7 +264,17 @@ Every scenario below requires a **positive control** first: confirm the owning p
 
 Then treat the **administrative investigation tooling itself as in scope**, including any tooling driven by an agent. For each tool, record what it returns (metadata or content), who can call it, what approval it requires, and whether each call is logged and attributable.
 
-**Acceptance:** Routing is constrained to approved models, and a routing change is classified as a change (`OPS-03`). Feedback does not disclose one principal's content to another. Administrative content access is justified, bounded, logged, and reviewable (`SEC-07`). Investigation tooling returns metadata unless content is explicitly approved, is callable only by named roles, and logs every call. An emergency access path exists and is audited rather than absent or unrestricted.
+Then build a **separation-of-duties map**. For each principal holding administrative rights, record which of these roles they hold:
+
+- builds the platform;
+- deploys to production;
+- grants administrative roles;
+- reads user content; and
+- reviews administrative activity.
+
+Also record dormant administrator accounts, whether role changes require approval and leave a history, and who can view or delete the audit entries for administrator reads. The map records the **design**, not anyone's conduct — report it in those terms (see the [close-out kit](../../templates/readiness-close-out-kit.md#4-reporting-a-finding-about-a-role-the-reader-holds)).
+
+**Acceptance:** Routing is constrained to approved models, and a routing change is classified as a change (`OPS-03`). Feedback does not disclose one principal's content to another. Administrative content access is justified, bounded, logged, and reviewable (`SEC-07`). Investigation tooling returns metadata unless content is explicitly approved, is callable only by named roles, and logs every call. An emergency access path exists and is audited rather than absent or unrestricted. No single principal both reads user content and is the only reviewer of those reads. Production deployments and administrator role grants each require a second approval. Audit entries for administrator reads are reviewable by someone independent, and protected from deletion by the person whose reads they record.
 
 ## Coverage note
 

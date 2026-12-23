@@ -139,6 +139,36 @@ sequenceDiagram
 
 Patterns for canaries, controls, and triangulation are specified in [canary and control patterns](../test-design/canary-and-control-patterns.md). Where testing is conducted through someone else's screen and account, see [over-the-shoulder testing](../test-operations/over-the-shoulder-testing.md).
 
+## Administrative access and separation of duties
+
+Administrative access to user content is necessary — investigation depends on it (`SEC-07`) — and concentrating it is the risk. `PIS-12` maps which administrative roles each principal holds. Four risks follow when one principal holds too many of them:
+
+1. **Unreviewed.** Reads are logged, but no one independent reviews them, so a mistake or misuse would go unnoticed.
+2. **One account, all content.** If that account were compromised, every principal's content could be read without anyone noticing.
+3. **Information barriers.** A single unchecked reader of all content sits outside every [barrier](../../governance/data-security-governance/rag-vector-agent-data-security.md) the platform enforces for everyone else.
+4. **Concentrated roles.** Changes to how the read feature works, or to what it logs, need no second approval when the same principal builds, deploys, and administers.
+
+An illustrative pattern of concentrated roles:
+
+```mermaid
+flowchart LR
+    P(("Administrator<br/>(also builds and deploys)"))
+    P --- B["Builds the platform"]
+    P --- D["Deploys to production<br/>(no approver)"]
+    P --- G["Holds the admin role<br/>(no approval or history)"]
+    P --- R["Reads any principal's content<br/>(logged, not reviewed)"]
+    X["Independent reviewer: none"]
+    classDef ok fill:#E2EFDA,stroke:#5B9A3E
+    classDef lc fill:#FBE3D3,stroke:#E07B39
+    classDef bl fill:#F6D4D4,stroke:#C00000
+    class B ok
+    class D,G lc
+    class R bl
+    style X stroke-dasharray: 5 5
+```
+
+The colours show one way such a map might be categorised: green, no finding; amber, a launch condition; red, before launch. The category in a real assessment depends on the compensating controls found — see [launch-readiness categories](../../assessments/readiness-assessment/launch-readiness-categories.md). Report the finding as a property of the design, never of the person; see the [close-out kit](../../templates/readiness-close-out-kit.md#4-reporting-a-finding-about-a-role-the-reader-holds).
+
 ## Evidence standard
 
 Each result records: the scenario ID, the principal used, the environment, the three time fields below, what the interface showed, the server response where obtainable, the log extract or its absence, and the disposition — pass, fail, observation, or not run. "Not run" with a reason is a result; a silent omission is not.
