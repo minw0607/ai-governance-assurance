@@ -25,7 +25,7 @@ last_reviewed: 2026-12-23
 
 ## Purpose
 
-One row per observation, across every session and evidence review. It is the register behind the [findings report](findings-report-template.md) and the readiness deck: **every number in those documents traces to a row here.** A count in the report that cannot be reproduced from the log is an error in the report.
+One row per observation, across every session and evidence review. It is the register behind the [findings report](findings-report-template.md) and the [readiness close-out kit](readiness-close-out-kit.md): **every number in those documents traces to a row here.** A count in the report that cannot be reproduced from the log is an error in the report.
 
 It differs from the [test evidence log](test-evidence-log-template.md), which records each step of one session as it happens. The observation log records what those steps *found*, across sessions, and carries each observation through to a readiness category and a status.
 
@@ -114,5 +114,6 @@ Run these before the report, the deck, and the log are sent together:
 
 - [Launch-Readiness Categories](../assessments/readiness-assessment/launch-readiness-categories.md)
 - [Findings Report Template](findings-report-template.md)
+- [Readiness Close-Out Kit](readiness-close-out-kit.md)
 - [Test Evidence Log](test-evidence-log-template.md)
 - [Platform isolation scenario library](../testing/platform-isolation/scenario-library.md)

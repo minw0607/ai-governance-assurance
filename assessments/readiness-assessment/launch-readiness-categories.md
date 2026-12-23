@@ -116,6 +116,7 @@ A status that disagrees with its category is an error in the record, not a judge
 
 - [Findings Report Template](../../templates/findings-report-template.md)
 - [Observation Log](../../templates/observation-log-template.md) — where each observation's category and status are recorded
+- [Readiness Close-Out Kit](../../templates/readiness-close-out-kit.md) — the deck, roadmap, and close-out message
 - [Platform Isolation and Containment Testing Guide](../../testing/platform-isolation/testing-guide.md)
 - [AI Lifecycle Stage Gates](../../governance/lifecycle/stage-gates.md) — gate G5
 - [Assessments catalog and readiness model](../README.md)
