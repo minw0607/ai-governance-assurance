@@ -184,11 +184,11 @@ Overlays identify additional requirements that span artifact classes. They do no
 
 | Resource | Description | Version | Status |
 |---|---|---:|---|
-| [Vendor Assessment Framework](assessments/vendor-assessment/framework.md) | Risk-based assessment for AI and foundation-model vendors | 0.2.0 | Draft |
-| [Vendor Questionnaire](assessments/vendor-assessment/questionnaire.md) | Evidence-oriented due-diligence questions | 0.4.0 | Draft |
-| [Use-Case Assessment](assessments/use-case-assessment/checklist.md) | Use-case-level intake and inherent-risk assessment; the instrument for stage gate G1 | 0.2.0 | Draft |
+| [Vendor Assessment Framework](assessments/vendor-assessment/framework.md) | Risk-based assessment for AI and foundation-model vendors | 0.3.0 | Draft |
+| [Vendor Questionnaire](assessments/vendor-assessment/questionnaire.md) | Evidence-oriented due-diligence questions | 0.5.0 | Draft |
+| [Use-Case Assessment](assessments/use-case-assessment/checklist.md) | Use-case-level intake and inherent-risk assessment; the instrument for stage gate G1 | 0.3.0 | Draft |
 | [Assessments Catalog and Readiness Model](assessments/README.md) | The three senses of "AI readiness", the two levels at which it is assessed, and which artifact serves each | 0.2.0 | Draft |
-| [Governance Readiness Assessment](assessments/readiness-assessment/checklist.md) | Enterprise-level scored governance, model-risk, privacy, and agentic-AI maturity | 0.1.0 | Draft |
+| [Governance Readiness Assessment](assessments/readiness-assessment/checklist.md) | Enterprise-level scored governance, model-risk, privacy, and agentic-AI maturity | 0.2.0 | Draft |
 | [Launch-Readiness Categories](assessments/readiness-assessment/launch-readiness-categories.md) | Release readiness for one system: findings sorted by the launch decision they drive | 0.1.0 | Draft |
 
 ### 🧪 Testing & Assurance

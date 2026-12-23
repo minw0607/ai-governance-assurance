@@ -26,8 +26,8 @@ lifecycle_stages:
   - operation
   - retirement
 status: draft
-version: "0.2.0"
-last_reviewed: 2026-08-17
+version: "0.3.0"
+last_reviewed: 2026-12-23
 source_artifacts:
   - SRC-VEND-01
 ---
@@ -37,6 +37,8 @@ source_artifacts:
 ## Purpose
 
 This framework evaluates whether an AI vendor and the proposed service can support the organization's intended use within defined risk tolerances. The assessment covers the service actually configured and deployed—not only the provider's general control environment.
+
+Control objectives: `TPRM-01` (AI-specific due diligence), `TPRM-02` (contractual control and notification), and `TPRM-03` (ongoing provider monitoring and exit).
 
 ## Assessment process
 
@@ -118,8 +120,19 @@ Removing a licence is not containment: sessions, integrations, and credentials m
 
 An independent assurance report over a provider's conventional application is not assurance over its AI or agentic surface. Request the scope explicitly, and for the agentic capability specifically: prompt-injection and indirect-injection testing, tool and connector abuse testing, data-exposure and cross-tenant testing, and the remediation status of findings rather than their existence. Where the provider will not supply this, the gap is recorded against the capability — it does not become acceptable by being unobtainable.
 
+A certification of the provider's AI management system, such as ISO/IEC 42001, shows that a management system exists and was audited for its certified scope. It is useful evidence of governance, but it is not evidence that the specific service's controls operate. Check that the offered service is inside the certified scope, and test its controls as for any other service.
+
 ## Decision rules
 
 A numeric score supports consistency but cannot override disqualifying conditions. Potential blockers include unauthorized training use, inability to meet mandatory data restrictions, insufficient tenant or identity controls, unbounded high-impact autonomy, lack of material incident notification, or no feasible exit/containment capability.
 
-Use the [questionnaire](questionnaire.md) and [scoring guide](scoring-guide.md). Retain cited evidence and record uncertainty explicitly.
+Use the [questionnaire](questionnaire.md) and [scoring guide](scoring-guide.md), whose bands map to the decisions in step 6 of the process. Retain cited evidence and record uncertainty explicitly.
+
+## Related artifacts
+
+- [Vendor Questionnaire](questionnaire.md)
+- [Vendor Scoring Guide](scoring-guide.md)
+- [Third-Party Risk Policy](../../governance/policies/third-party-risk.md)
+- [Model and software supply chain](../../governance/ai-security/model-supply-chain.md)
+- [Identity and access for AI systems](../../governance/ai-security/identity-and-access.md)
+- [ISO/IEC 42001 mapping](../../mappings/iso-iec-42001.md)

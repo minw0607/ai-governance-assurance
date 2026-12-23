@@ -23,8 +23,8 @@ lifecycle_stages:
   - validation
   - operation
 status: draft
-version: "0.4.0"
-last_reviewed: 2026-08-18
+version: "0.5.0"
+last_reviewed: 2026-12-23
 source_artifacts:
   - SRC-AGT-01
   - SRC-VEND-01
@@ -69,7 +69,7 @@ For each response, record the vendor answer, evidence reference, assessor conclu
 ## 5. Security
 
 21. Describe SSO, MFA, RBAC, service identities, API authentication, key management, and privileged access.
-22. Provide current independent assurance reports and the scope/limitations of those reports.
+22. Provide current independent assurance reports and the scope/limitations of those reports, including any AI management-system certification such as ISO/IEC 42001 and whether the offered service is inside its certified scope.
 23. Describe testing for prompt injection, data exfiltration, insecure output handling, poisoning, excessive agency, and supply-chain compromise.
 24. What customer-visible logs exist for prompts, retrieval, tool calls, administrative changes, policy events, and data access?
 25. Describe vulnerability disclosure, incident severity, notification timelines, investigation support, and evidence preservation.

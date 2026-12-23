@@ -17,8 +17,8 @@ lifecycle_stages:
   - procurement
   - validation
 status: draft
-version: "0.1.0"
-last_reviewed: 2026-08-17
+version: "0.2.0"
+last_reviewed: 2026-12-23
 source_artifacts:
   - SRC-VEND-01
 ---
@@ -54,13 +54,15 @@ Calculate the weighted average only after blockers and evidence confidence are r
 
 ## Decision bands
 
-| Weighted score | Indicative conclusion |
-|---:|---|
-| 3.50–4.00 | Strong control posture; proceed subject to use-case testing and standard conditions |
-| 3.00–3.49 | Generally adequate; close material gaps and confirm conditions |
-| 2.50–2.99 | Conditional; compensating controls, restricted scope, and enhanced monitoring required |
-| 2.00–2.49 | Weak; pilot or low-risk use only with explicit risk acceptance |
-| Below 2.00 | Unacceptable absent fundamental remediation |
+| Weighted score | Indicative conclusion | Typical decision ([framework](framework.md#assessment-process), step 6) |
+|---:|---|---|
+| 3.50–4.00 | Strong control posture; proceed subject to use-case testing and standard conditions | Approve |
+| 3.00–3.49 | Generally adequate; close material gaps and confirm conditions | Approve with conditions |
+| 2.50–2.99 | Conditional; compensating controls, restricted scope, and enhanced monitoring required | Approve with conditions, or pilot only |
+| 2.00–2.49 | Weak; pilot or low-risk use only with explicit risk acceptance | Pilot only |
+| Below 2.00 | Unacceptable absent fundamental remediation | Defer or reject |
+
+A [blocker](framework.md#decision-rules) decides the outcome whatever the score.
 
 The decision owner may be more conservative based on tier, blockers, low evidence confidence, or concentration risk.
 

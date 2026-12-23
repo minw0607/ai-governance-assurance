@@ -4,6 +4,15 @@ All notable library-level changes are recorded here. Individual artifacts retain
 
 ## [Unreleased]
 
+### Changed
+
+- **Review pass, `assessments/`** (six artifacts re-read in full and found current, with these corrections; `last_reviewed` advanced to 2026-12-23):
+  - The governance readiness checklist's ten sections now map explicitly to the scoring guide's six weighted categories. Two sections, risk classification and AI used within assurance, previously carried no weight. A category with no applicable items is excluded and the remaining weights rescaled.
+  - The checklist adds AI-security and containment items the library now covers — non-human identities, agent revocation, supply chain, AI-specific detection and incident containment, contained experimentation, and shared-service tier inheritance — within the existing sections, so the categories and weights are unchanged. It also states that it measures governance readiness, not launch readiness.
+  - The use-case assessment adds shared-service consumer registration, threat modeling by the library's method, contained prototyping, and isolation testing for shared systems.
+  - The vendor framework cites `TPRM-01`–`TPRM-03`, and explains that an AI management-system certification such as ISO/IEC 42001 evidences governance for its certified scope, not the service's controls; the questionnaire asks for that scope. The vendor scoring bands now map to the framework's decision outcomes, and a blocker overrides the score.
+  - Related-artifact lists were added where missing.
+
 ## [0.7.0] - 2026-12-23
 
 ### Added

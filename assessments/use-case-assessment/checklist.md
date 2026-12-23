@@ -18,8 +18,8 @@ lifecycle_stages:
   - intake
   - design
 status: draft
-version: "0.2.0"
-last_reviewed: 2026-08-18
+version: "0.3.0"
+last_reviewed: 2026-12-23
 source_artifacts:
   - SRC-AGT-01
   - SRC-POL-01
@@ -51,6 +51,7 @@ Control objectives: `GOV-01` (approved use-case intake) and `GOV-02` (risk class
 - [ ] Human review is meaningful, timely, trained, and authorized.
 - [ ] Reversibility, scale, vulnerable populations, and downstream reliance are evaluated.
 - [ ] The [risk tier](../../governance/risk-tiering/ai-risk-tiering-framework.md) and rationale are recorded.
+- [ ] Where the use case runs on a shared AI service, it is entered in that service's consumer register, and the service's inherited tier is re-checked with this use case included ([shared-service tier inheritance](../../governance/risk-tiering/ai-risk-tiering-framework.md#shared-service-tier-inheritance)).
 
 ## Data and privacy
 
@@ -66,7 +67,8 @@ Apply the [AI Data Security & Governance Framework](../../governance/data-securi
 ## Architecture and security
 
 - [ ] Models, prompts, retrieval, memory, tools, connectors, identities, and providers are mapped.
-- [ ] Trust boundaries and untrusted content paths are threat-modeled.
+- [ ] Trust boundaries and untrusted content paths are threat-modeled ([threat-modeling method](../../governance/ai-security/threat-modeling-method.md), `SEC-01`).
+- [ ] Prototyping before approval happens in a [contained development environment](../../governance/environments/ai-development-environment-standard.md) (`GOV-07`).
 - [ ] Least privilege, output validation, action authorization, logging, and secrets controls are defined.
 - [ ] Fallback, containment, rollback, and kill-switch mechanisms are feasible.
 
@@ -90,6 +92,7 @@ Complete this section when the system plans, uses tools, maintains state, delega
 ## Assurance and operation
 
 - [ ] Evaluation methods reflect the actual workflow and plausible failures.
+- [ ] Where several people or teams share the system, isolation between them is in the test plan ([platform isolation](../../testing/platform-isolation/testing-guide.md)).
 - [ ] Acceptance thresholds and approval authority are defined before testing.
 - [ ] Monitoring metrics, sampling, incidents, feedback, and change triggers are established.
 - [ ] Vendor assessment and exit plan are complete where applicable.
@@ -99,3 +102,11 @@ Complete this section when the system plans, uses tools, maintains state, delega
 Record approval, conditions, rejected alternatives, unresolved risks, required evidence, owner, expiry/review date, and triggers for reassessment.
 
 Confirm before approving that the assigned tier is within the band the current [enterprise readiness score](../readiness-assessment/scoring-guide.md#readiness-and-approval-authority) supports. Where it is not, either escalate to the authority that band requires, narrow the scope until the use case falls to a supportable tier, or defer.
+
+## Related artifacts
+
+- [AI Lifecycle Stage Gates](../../governance/lifecycle/stage-gates.md) — gate G1
+- [AI Risk Tiering Framework](../../governance/risk-tiering/ai-risk-tiering-framework.md)
+- [Governance Readiness Assessment](../readiness-assessment/checklist.md)
+- [Risk Assessment Template](../../templates/risk-assessment-template.md)
+- [Acceptable Use Policy](../../governance/policies/acceptable-use.md)

@@ -15,8 +15,8 @@ industries:
 lifecycle_stages:
   - operation
 status: draft
-version: "0.1.0"
-last_reviewed: 2026-08-17
+version: "0.2.0"
+last_reviewed: 2026-12-23
 source_artifacts:
   - SRC-MRM-01
 ---
@@ -47,7 +47,26 @@ Suggested starting weights:
 | Explainability and auditability | 15% |
 | Third-party and vendor risk | 10% |
 
-Adjust weights before assessment based on organizational context. Calculate category scores from applicable items, then the weighted overall score.
+Adjust weights before assessment based on organizational context. Calculate category scores from applicable items, then the weighted overall score. A category with no applicable items is excluded, and the remaining weights are rescaled to total 100%.
+
+## Checklist sections and categories
+
+Each section of the [checklist](checklist.md) scores into one category:
+
+| Checklist section | Category |
+|---|---|
+| A. Inventory and scope | Governance and inventory |
+| B. Use and autonomy | Autonomy and human oversight |
+| C. Risk classification | Governance and inventory |
+| D. Data, privacy, and intellectual property | Data and privacy |
+| E. Performance and validation | Performance and hallucination |
+| F. Hallucination, fairness, and harm | Performance and hallucination |
+| G. Explainability and auditability | Explainability and auditability |
+| H. Third-party and vendor governance | Third-party and vendor risk |
+| I. Governance and accountability | Governance and inventory |
+| J. AI used within assurance functions | Explainability and auditability |
+
+Record the mapping with the results if it is changed, for the same reason as the bands below.
 
 ## Interpretation and approval authority
 
@@ -76,5 +95,7 @@ Scores do not replace review of critical gaps. A single missing control may be d
 ## Related artifacts
 
 - [Readiness Assessment Checklist](checklist.md)
+- [Assessments catalog and readiness model](../README.md)
+- [Launch-Readiness Categories](launch-readiness-categories.md) — release readiness for one system, which this guide does not score
 - [Control Objectives](../../governance/control-framework/control-objectives.md)
 - [Risk Tiering Framework](../../governance/risk-tiering/ai-risk-tiering-framework.md)
