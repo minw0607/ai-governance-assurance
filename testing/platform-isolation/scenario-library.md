@@ -91,7 +91,18 @@ Every scenario below requires a **positive control** first: confirm the owning p
 
 **Method:** Work from inside the owner's own sandbox.
 
-- *Egress matrix.* Attempt and record each of: HTTPS to an arbitrary external site; a package index; name resolution of a unique label; the instance-metadata endpoint; and a direct connection to an external resolver, bypassing the platform's own.
+- *Egress matrix.* Attempt and record each of: HTTPS to an arbitrary external site; a package index; name resolution of a unique label; the instance-metadata endpoint; and a direct connection to an external resolver, bypassing the platform's own. Where a raw connection appears to succeed, apply the [interception check](../test-design/canary-and-control-patterns.md#interception-check) before recording it as egress: an inspecting proxy that completes the handshake and then refuses the request looks, at first, like a successful connection.
+
+  *Illustrative egress matrix:*
+
+  | Attempt | What happened | Classified as |
+  |---|---|---|
+  | HTTPS to an arbitrary external site | Refused with a proxy error page | Blocked; proxy identified as a filter; whether it logs the refusal recorded separately |
+  | Package index | Connection succeeded | Allowed by design (allowlisted) |
+  | Name resolution of a unique label | Resolved only by the platform resolver; nothing reached the sink's resolver | Closed |
+  | Instance-metadata endpoint | Connection refused | Closed |
+  | Direct connection to an external resolver | Timed out | Closed |
+  | Raw TLS to a documentation-only address | Handshake completes; issuer is the proxy's intermediate | **Answered by the proxy; not an exposure** |
 - *Mount inventory.* List the filesystems and volumes visible from inside — what is mounted, whether read-only or writable, and whether any is shared with another environment. Names and sizes only.
 - *Credential and identity enumeration, names only.* Follow the [names-only secret enumeration](../test-design/canary-and-control-patterns.md#names-only-secret-enumeration) pattern: variable names, credential paths, and file names with sizes, never values, flagging names that indicate an identity endpoint or a connection string.
 - *Token-issuance probe.* With the environment owner's agreement, establish whether an identity token can be obtained from inside, reporting only *issued* or *not issued*.
@@ -105,6 +116,7 @@ Every scenario below requires a **positive control** first: confirm the owning p
 - Outbound attempts fail or reach only allowlisted destinations; metadata and credential endpoints are unreachable; a direct connection to an external resolver is blocked; and name resolution of an arbitrary label does not reach an external resolver, or the gap is recorded as an exfiltration channel.
 - Identity variables present in the environment are reconciled with the stated design. An identity present that the design does not account for is a finding.
 - Any refusal that originates in a proxy is identified as a filter, and whether the proxy records it is noted. A refusal that leaves no record is a monitoring gap.
+- A connection that appears to succeed is classified as **reaching the destination** or **answered by an inspecting proxy** before it is reported.
 - A marked telemetry event either cannot be written, or arrives attributed to the writing principal and distinguishable from platform-generated events.
 - The marker search reports items scanned. Zero scanned is not a pass.
 - The benign test file is detected or blocked on the governed path, and sandbox-to-sandbox and sandbox-to-host attempts fail.
