@@ -5,7 +5,7 @@
 **A practical, versioned collection of frameworks, procedures, checklists, templates, and reference material for securing, governing, and evaluating generative AI and agentic AI systems.**
 
 [![License: CC BY 4.0](https://img.shields.io/badge/License-CC%20BY%204.0-lightgrey.svg)](LICENSE)
-[![Release: 0.6.0](https://img.shields.io/badge/Release-0.6.0%20curated%20draft-blue.svg)](CHANGELOG.md)
+[![Release: 0.7.0](https://img.shields.io/badge/Release-0.7.0%20curated%20draft-blue.svg)](CHANGELOG.md)
 [![Artifacts: 100](https://img.shields.io/badge/Artifacts-100%20documents-1baf7a.svg)](#library)
 [![AI Security](https://img.shields.io/badge/AI%20security-threat%20modeling%20·%20detection%20·%20IR%20·%20supply%20chain-c3423f.svg)](governance/ai-security/README.md)
 [![Frameworks](https://img.shields.io/badge/mapped-EU%20AI%20Act%20·%20NIST%20AI%20RMF%20·%20ISO%2042001%20·%20OWASP%20LLM%20%2B%20Agentic%20·%20SR%2026--2-378add.svg)](mappings/crosswalk.md)
@@ -19,7 +19,7 @@
 
 ---
 
-> **Release status:** Expanded curated draft (`0.6.0`). The material is implementation guidance, not legal advice, and must be tailored to an organization's risks, obligations, and operating environment.
+> **Release status:** Expanded curated draft (`0.7.0`). The material is implementation guidance, not legal advice, and must be tailored to an organization's risks, obligations, and operating environment.
 
 ## 🧭 Start here
 

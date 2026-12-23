@@ -4,6 +4,8 @@ All notable library-level changes are recorded here. Individual artifacts retain
 
 ## [Unreleased]
 
+## [0.7.0] - 2026-12-23
+
 ### Added
 
 - **Launch-readiness categories** (`ASSESS-READY-003`). Six categories that sort findings by the launch decision they drive rather than by severity: before launch, launch condition, improvement, held, accepted, and not tested or inconclusive. Includes four sorting questions, a decision flow, justifying the boundary rather than the category, the double-count test, wording that separates what was proved from what was not seen, and a status derived from the category. Positioned as release readiness and aligned with gate G5.
