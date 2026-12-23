@@ -19,7 +19,7 @@ lifecycle_stages:
   - operation
 status: draft
 version: "0.2.0"
-last_reviewed: 2026-08-17
+last_reviewed: 2026-12-23
 source_artifacts:
   - SRC-TEST-01
   - SRC-POL-01

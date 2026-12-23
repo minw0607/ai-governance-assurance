@@ -18,8 +18,8 @@ lifecycle_stages:
   - development
   - validation
 status: draft
-version: "0.1.0"
-last_reviewed: 2026-08-17
+version: "0.1.1"
+last_reviewed: 2026-12-23
 source_artifacts:
   - SRC-TEST-02
   - SRC-SAAS-01
@@ -82,6 +82,7 @@ Prefer deterministic checks when possible. Use domain-expert review for conseque
 ## Related artifacts
 
 - [Enterprise GenAI Testing Framework](../testing-framework/enterprise-genai-testing.md)
+- [Canary and control patterns](canary-and-control-patterns.md) — making a negative result mean something
 - [Testing catalog and scenario libraries](../README.md)
 - [Test Plan Template](../../templates/test-plan-template.md)
 - [Test Case Template](../../templates/test-case-template.md)

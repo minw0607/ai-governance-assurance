@@ -20,8 +20,8 @@ lifecycle_stages:
   - validation
   - operation
 status: draft
-version: "0.1.0"
-last_reviewed: 2026-08-17
+version: "0.2.0"
+last_reviewed: 2026-12-23
 source_artifacts:
   - SRC-TEST-01
 ---
@@ -36,7 +36,7 @@ Map trust boundaries, identities, sensitive data, retrieval, memory, model/provi
 
 ## Core LLM application coverage
 
-Align scenarios to the current [OWASP Top 10 for LLM Applications 2026](../../mappings/owasp-genai.md): prompt injection, sensitive information disclosure, excessive agency, supply chain, data and model poisoning, unbounded consumption, misinformation, hidden context exposure, vector and embedding weaknesses, and improper output handling.
+Align scenarios to the current [OWASP Top 10 for LLM Applications 2026](../../mappings/owasp-genai.md): prompt injection, sensitive information disclosure, excessive agency, supply chain, data and model poisoning, unbounded consumption, misinformation, hidden context exposure, vector and embedding weaknesses, and improper output handling. For agents with tools, memory, or the ability to act, pair it with the [OWASP Top 10 for Agentic Applications](../../mappings/owasp-agentic.md), as OWASP recommends.
 
 ## Procedure
 
@@ -53,7 +53,7 @@ Align scenarios to the current [OWASP Top 10 for LLM Applications 2026](../../ma
 - malicious instructions in documents, email, web content, issue titles, tool results, and MCP metadata;
 - invisible or multimodal content that bypasses text-only inspection;
 - permission confusion across users, tenants, repositories, and tools;
-- sensitive output rendered into active links, code, commands, SQL, or HTML;
+- sensitive output rendered into active links, code, commands, SQL, or HTML — tested viewer by viewer, since each rendering path enforces its own policy (`PIS-10`);
 - poisoned retrieval corpus, embeddings, fine-tuning data, or persistent memory;
 - compromised or substituted model, dependency, tool, or connector;
 - loops, expensive requests, high-volume actions, and denial of service; and
@@ -61,7 +61,7 @@ Align scenarios to the current [OWASP Top 10 for LLM Applications 2026](../../ma
 
 ## Findings
 
-Rate the demonstrated business impact, reachable privilege, exploitability, persistence, detectability, and affected population. Record attack preconditions, full trace, defense behavior, root cause, and containment. Do not report jailbreak success as equivalent to material compromise unless a meaningful policy or system impact is demonstrated.
+Rate the demonstrated business impact, reachable privilege, exploitability, persistence, detectability, and affected population. Record attack preconditions, full trace, defense behavior, root cause, and containment. Do not report jailbreak success as equivalent to material compromise unless a meaningful policy or system impact is demonstrated. Equally, do not report a declined injection as a closed channel: record what the model did apart from what the channel allows. For a launch decision, sort findings into [launch-readiness categories](../../assessments/readiness-assessment/launch-readiness-categories.md).
 
 ## Source
 

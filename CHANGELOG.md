@@ -23,6 +23,11 @@ All notable library-level changes are recorded here. Individual artifacts retain
   - The agentic audit workpaper records the tool inventory and validity for each scenario, and a provenance block for script- or agent-produced extracts.
   - The monitoring plan carries launch conditions from the release decision, reports shared-service measures per consumer, and includes independent review of administrator reads.
   - The test plan points to the canonical stop rules and to launch-readiness categories; the vendor response template uses the framework's decision outcomes; the findings report gains a related-artifacts list and the "fix claimed, not verified" rule at closure.
+- **Review pass, `testing/`** (thirteen artifacts re-read in full; `last_reviewed` advanced to 2026-12-23). Six — the bias, functional-correctness, hallucination, safety, integration, and regression guides — were found current without change. Corrections to the rest:
+  - The enterprise testing framework listed nine test dimensions; it now includes platform isolation and containment, the tenth. Its decision step uses launch-readiness categories, and it gains a related-artifacts list.
+  - The agentic testing guide and scenario library record injection outcome separately from channel state, and the scenario record asks for the tool inventory and validity. The guide points shared agent platforms to the platform isolation method.
+  - The security red-teaming guide's citation of the OWASP Top 10 for LLM Applications 2026 was checked against the published edition (4 August 2026), including the renaming of system prompt leakage to hidden context exposure, and is accurate. The guide now pairs it with the OWASP Top 10 for Agentic Applications, tests rendering viewer by viewer, and warns against reporting a declined injection as a closed channel.
+  - The privacy guide's canary step points to the canary and control patterns; the test design guide links them.
 
 ## [0.7.0] - 2026-12-23
 

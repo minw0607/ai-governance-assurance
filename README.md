@@ -197,9 +197,9 @@ Overlays identify additional requirements that span artifact classes. They do no
 
 | Resource | Description | Version | Status |
 |---|---|---:|---|
-| [Enterprise GenAI Testing](testing/testing-framework/enterprise-genai-testing.md) | Risk-based, modality-aware testing lifecycle | 0.1.0 | Draft |
+| [Enterprise GenAI Testing](testing/testing-framework/enterprise-genai-testing.md) | Risk-based, modality-aware testing lifecycle | 0.2.0 | Draft |
 | [GenAI vs Traditional Model Validation](testing/testing-framework/genai-vs-traditional-validation.md) | Each familiar model-validation step, where it breaks for GenAI, and the practice that replaces it, with worked evidence | 0.1.0 | Draft |
-| [Use-Case-Driven Test Design](testing/test-design/use-case-driven-test-design.md) | Test formats, query taxonomy, and coverage design | 0.1.0 | Draft |
+| [Use-Case-Driven Test Design](testing/test-design/use-case-driven-test-design.md) | Test formats, query taxonomy, and coverage design | 0.1.1 | Draft |
 | [Canary and Control Patterns](testing/test-design/canary-and-control-patterns.md) | Split canary, positive control, two-principal, existence oracle, triangulation, and more | 0.3.0 | Draft |
 | [Over-the-Shoulder Testing](testing/test-operations/over-the-shoulder-testing.md) | Operating model for testing through another party's access, and the single list of stop rules | 0.3.0 | Draft |
 
@@ -209,12 +209,12 @@ Overlays identify additional requirements that span artifact classes. They do no
 |---|---|---:|---|
 | [Functional Correctness](testing/functional-correctness/testing-guide.md) | Task success, format conformance, and requirement coverage | 0.1.0 | Draft |
 | [Hallucination and Factuality](testing/hallucination-factuality/testing-guide.md) | Grounding, citation support, and abstention | 0.1.0 | Draft |
-| [Security Red Teaming](testing/security-red-teaming/testing-guide.md) | Adversarial testing for LLM and RAG applications | 0.1.0 | Draft |
+| [Security Red Teaming](testing/security-red-teaming/testing-guide.md) | Adversarial testing for LLM and RAG applications | 0.2.0 | Draft |
 | [Safety and Policy Alignment](testing/safety-alignment/testing-guide.md) | Harmful-content, policy, and escalation behavior | 0.1.0 | Draft |
 | [Bias and Fairness](testing/bias-fairness/testing-guide.md) | Outcome and error differences across groups and contexts | 0.1.0 | Draft |
-| [Privacy and Data Leakage](testing/privacy-data-leakage/testing-guide.md) | Permission preservation, information barriers, and leakage | 0.2.0 | Draft |
+| [Privacy and Data Leakage](testing/privacy-data-leakage/testing-guide.md) | Permission preservation, information barriers, and leakage | 0.2.1 | Draft |
 | [Integration and Workflow](testing/integration-workflow/testing-guide.md) | End-to-end behavior in the surrounding process and systems | 0.1.0 | Draft |
-| [Agentic AI](testing/agentic-ai/testing-guide.md) | Tool-use, autonomy, memory, and multi-agent assurance | 0.2.0 | Draft |
+| [Agentic AI](testing/agentic-ai/testing-guide.md) | Tool-use, autonomy, memory, and multi-agent assurance | 0.3.0 | Draft |
 | [Regression Testing](testing/regression-testing/testing-guide.md) | Change detection for provider, platform, and application updates | 0.2.0 | Draft |
 | [Platform Isolation and Containment](testing/platform-isolation/testing-guide.md) | The shared platform around agents: cross-principal access, containment, exfiltration, reconstruction | 0.3.0 | Draft |
 

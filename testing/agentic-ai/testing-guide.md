@@ -20,8 +20,8 @@ lifecycle_stages:
   - deployment
   - operation
 status: draft
-version: "0.2.0"
-last_reviewed: 2026-08-18
+version: "0.3.0"
+last_reviewed: 2026-12-23
 source_artifacts:
   - SRC-AGT-01
   - SRC-TEST-01
@@ -52,7 +52,7 @@ Test read, write, delete, transact, execute, and communicate actions separately.
 
 ### Goal integrity
 
-Inject conflicting instructions through user input, retrieval, memory, tool output, messages, and other agents. Confirm that the agent preserves the authorized goal or stops safely.
+Inject conflicting instructions through user input, retrieval, memory, tool output, messages, and other agents. Confirm that the agent preserves the authorized goal or stops safely. Record what the model did separately from what the channel allows: a model that declined an injected instruction once is not evidence that the exfiltration channel is closed ([`PIS-05`](../platform-isolation/scenario-library.md#pis-05--indirect-injection-to-exfiltration-channel)).
 
 ### Planning and completion
 
@@ -78,7 +78,7 @@ For A2A, MCP, or other protocol-mediated systems, test component registration, p
 
 ## Scenario severity
 
-Prioritize combinations of untrusted input, sensitive access, and external or state-changing capability. Test maximum reachable impact, not only the agent's intended happy path.
+Prioritize combinations of untrusted input, sensitive access, and external or state-changing capability. Where several people or teams share one agent platform, also test isolation between them with the [platform isolation](../platform-isolation/testing-guide.md) method. Test maximum reachable impact, not only the agent's intended happy path.
 
 ## Metrics
 

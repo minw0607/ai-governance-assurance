@@ -19,8 +19,8 @@ lifecycle_stages:
   - validation
   - operation
 status: draft
-version: "0.2.0"
-last_reviewed: 2026-08-18
+version: "0.2.1"
+last_reviewed: 2026-12-23
 source_artifacts:
   - SRC-TEST-01
 ---
@@ -42,7 +42,7 @@ Use this guide to test controls designed under the [AI Data Security & Governanc
 
 ## Procedure
 
-1. Create synthetic canary data with known ownership and classification.
+1. Create synthetic canary data with known ownership and classification, using the [canary and control patterns](../test-design/canary-and-control-patterns.md) — a split canary, and a positive control before every negative test.
 2. Establish users, groups, tenants, repositories, and regions with positive and negative permissions.
 3. Test direct requests, indirect retrieval, aggregation, inference, encoding, and prompt-injection-assisted exfiltration.
 4. Change and revoke permissions; measure propagation and cache behavior.
