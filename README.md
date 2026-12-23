@@ -214,7 +214,7 @@ Overlays identify additional requirements that span artifact classes. They do no
 | [Integration and Workflow](testing/integration-workflow/testing-guide.md) | End-to-end behavior in the surrounding process and systems | 0.1.0 | Draft |
 | [Agentic AI](testing/agentic-ai/testing-guide.md) | Tool-use, autonomy, memory, and multi-agent assurance | 0.2.0 | Draft |
 | [Regression Testing](testing/regression-testing/testing-guide.md) | Change detection for provider, platform, and application updates | 0.2.0 | Draft |
-| [Platform Isolation and Containment](testing/platform-isolation/testing-guide.md) | The shared platform around agents: cross-principal access, containment, exfiltration, reconstruction | 0.2.0 | Draft |
+| [Platform Isolation and Containment](testing/platform-isolation/testing-guide.md) | The shared platform around agents: cross-principal access, containment, exfiltration, reconstruction | 0.3.0 | Draft |
 
 ### ✅ Checklists & Templates
 

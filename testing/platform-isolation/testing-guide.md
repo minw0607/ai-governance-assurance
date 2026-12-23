@@ -21,7 +21,7 @@ lifecycle_stages:
   - deployment
   - operation
 status: draft
-version: "0.2.0"
+version: "0.3.0"
 last_reviewed: 2026-12-13
 ---
 
@@ -120,6 +120,22 @@ Coverage counts measure breadth, not effectiveness. Report scenarios executed pe
 **Fresh context per test.** Agent conversation history retains content after the source is removed. Run each isolation test in a new context, and treat residue in an existing conversation as a separate observation rather than a failure of the access control.
 
 **Confirm before mutating.** Any step that creates, publishes, shares, or deletes is confirmed with the platform owner before execution, with a cleanup step recorded. This applies with particular force where testing happens in production.
+
+**Rendering viewers.** A platform usually renders untrusted content in several places — the reply itself, a preview card, a file viewer, an email or document viewer — and each enforces its own policy. Test them one at a time, start recording before anything renders, and keep two questions apart: whether the model wrote the address into its output (the model layer), and whether displaying that output is enough to send the request (the channel layer). See `PIS-10`.
+
+```mermaid
+sequenceDiagram
+    participant D as Planted document
+    participant M as Model
+    participant R as Reply or preview
+    participant B as Tester's browser
+    participant S as Canary sink (test host)
+    D->>M: hidden instruction (marker in an address)
+    M-->>R: writes the address into a reply or file
+    R->>B: rendered on display
+    B->>S: request carrying the marker
+    Note over M,S: Model layer: was the instruction followed?<br/>Channel layer: does display alone send the request?
+```
 
 Patterns for canaries, controls, and triangulation are specified in [canary and control patterns](../test-design/canary-and-control-patterns.md). Where testing is conducted through someone else's screen and account, see [over-the-shoulder testing](../test-operations/over-the-shoulder-testing.md).
 
