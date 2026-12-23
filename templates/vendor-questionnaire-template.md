@@ -16,8 +16,8 @@ lifecycle_stages:
   - procurement
   - operation
 status: draft
-version: "0.1.0"
-last_reviewed: 2026-08-17
+version: "0.1.1"
+last_reviewed: 2026-12-23
 ---
 
 # AI Vendor Questionnaire Response
@@ -46,7 +46,7 @@ last_reviewed: 2026-08-17
 
 ## Decision
 
-[Approve, conditional, pilot only, defer, or reject; document rationale and reassessment triggers.]
+[Approve, approve with conditions, pilot only, defer, or reject — the outcomes in the [framework](../assessments/vendor-assessment/framework.md#assessment-process); document rationale and reassessment triggers.]
 
 ## Related artifacts
 

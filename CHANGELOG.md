@@ -17,6 +17,12 @@ All notable library-level changes are recorded here. Individual artifacts retain
   - **Governed investigation access (`SEC-07`).** Added at pre-deployment, production readiness, monitoring, and examination, with independent review of administrator reads.
   - **Platform isolation.** Pre-deployment requires isolation tests for shared platforms. The agentic audit checklist extends its isolation section from `PIS-01`–`PIS-06` to session and grant revocation, rendering viewers, background jobs, and the separation-of-duties map. The agentic control checklist records injection outcome separately from channel state.
   - Examination readiness also reconciles shared-service consumer registers and asks for a provenance block on any script- or agent-produced extract; pre-deployment confirms prototypes came from a contained environment (`GOV-07`).
+- **Review pass, `templates/`** (seven artifacts re-read in full and found current, with these corrections; `last_reviewed` advanced to 2026-12-23):
+  - The risk assessment template's impact table had six column headings but five cells per row, so every row rendered misaligned. Fixed. It also records whether the system runs on a shared AI service.
+  - The test case template now asks for what the evidence standard requires: a timestamp with time zone, a conversation or run ID, the tool inventory at the start, the observed result, and validity. Its dispositions match the test evidence log's.
+  - The agentic audit workpaper records the tool inventory and validity for each scenario, and a provenance block for script- or agent-produced extracts.
+  - The monitoring plan carries launch conditions from the release decision, reports shared-service measures per consumer, and includes independent review of administrator reads.
+  - The test plan points to the canonical stop rules and to launch-readiness categories; the vendor response template uses the framework's decision outcomes; the findings report gains a related-artifacts list and the "fix claimed, not verified" rule at closure.
 
 ## [0.7.0] - 2026-12-23
 

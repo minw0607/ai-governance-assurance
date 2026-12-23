@@ -18,8 +18,8 @@ lifecycle_stages:
   - deployment
   - operation
 status: draft
-version: "0.2.0"
-last_reviewed: 2026-08-17
+version: "0.3.0"
+last_reviewed: 2026-12-23
 ---
 
 # AI Monitoring Plan
@@ -30,6 +30,8 @@ last_reviewed: 2026-08-17
 - Production owner / risk reviewer:
 - Validated baseline and release version:
 - Monitoring start / review cadence:
+- Launch conditions carried from the release decision, with interim measures and fix dates:
+- Shared service? If so, the consumer register reference:
 
 ## Measures and actions
 
@@ -48,7 +50,7 @@ Cover each of the five measure categories as applicable, so a gap is visible as 
 | Operational | Availability, latency, error and retry rates, usage trends, cost and resource consumption, per-agent attribution |
 | Human oversight | Escalation, override and abstention rates, complaint and appeal volume with outcomes, reviewer feedback and reported difficulty |
 
-Also include identity, provider change, and documentation completeness where applicable. Set the cadence per measure from the system's risk tier — see [minimum assurance by tier](../governance/risk-tiering/ai-risk-tiering-framework.md) — rather than applying one frequency across the portfolio.
+Also include identity, provider change, and documentation completeness where applicable. Set the cadence per measure from the system's risk tier — see [minimum assurance by tier](../governance/risk-tiering/ai-risk-tiering-framework.md#minimum-assurance-by-tier) — rather than applying one frequency across the portfolio. For a shared service, report measures **per consuming use case** as well as in aggregate (`OPS-05`). Where administrators can read user content, include independent review of those reads (`SEC-07`).
 
 ## Sampling and evaluation
 

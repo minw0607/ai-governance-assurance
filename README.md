@@ -226,7 +226,7 @@ Overlays identify additional requirements that span artifact classes. They do no
 | [Production Readiness](checklists/production-readiness.md) | Release gate for production AI systems | 0.2.0 | Draft |
 | [Ongoing Monitoring](checklists/ongoing-monitoring.md) | Recurring quality, security, risk, and vendor checks | 0.5.0 | Draft |
 | [Agentic AI Audit Readiness](checklists/agentic-ai-audit-readiness.md) | Scope, control, evidence, testing, resilience, and reporting readiness | 0.5.0 | Draft |
-| [Agentic AI Audit Workpaper](templates/agentic-ai-audit-workpaper-template.md) | Reusable control-design, testing, evidence, finding, and retest record | 0.2.0 | Draft |
+| [Agentic AI Audit Workpaper](templates/agentic-ai-audit-workpaper-template.md) | Reusable control-design, testing, evidence, finding, and retest record | 0.3.0 | Draft |
 | [Platform Test Procedure](templates/platform-test-procedure-template.md) | Client-facing session procedure with set-up block and step tables | 0.3.0 | Draft |
 | [Facilitator Rundown](templates/facilitator-rundown-template.md) | Internal agenda, contingencies, and scribe checklist | 0.3.0 | Draft |
 | [Log Evidence Request](templates/log-evidence-request-template.md) | Per-event fields and per-component sources; metadata, not content | 0.2.0 | Draft |

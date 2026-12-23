@@ -17,8 +17,8 @@ lifecycle_stages:
   - validation
   - operation
 status: draft
-version: "0.2.0"
-last_reviewed: 2026-08-17
+version: "0.2.1"
+last_reviewed: 2026-12-23
 ---
 
 # AI Assurance Findings Report
@@ -70,7 +70,7 @@ Categories are defined in [launch-readiness categories](../assessments/readiness
 - Recommendation:
 - Management response / owner / due date:
 - Interim control:
-- Closure evidence and retest:
+- Closure evidence and retest: *(an owner's fix is "fix claimed, not verified" until there is evidence)*
 
 Where the engagement is **not a launch decision** — for example an examination of a system already in production — record `Severity:` in place of the readiness category, and omit the readiness summary.
 
@@ -94,3 +94,11 @@ Weeks are relative, not dates. *Held* and *accepted* items need no lane.
 ## Decision and approvals
 
 [Record approve, conditional, restrict, defer, or reject; conditions; expiration; and accountable approvals.]
+
+## Related artifacts
+
+- [Launch-Readiness Categories](../assessments/readiness-assessment/launch-readiness-categories.md)
+- [Observation Log](observation-log-template.md) — where every count in this report should trace
+- [Readiness Close-Out Kit](readiness-close-out-kit.md)
+- [Illustrative Readiness Summary](examples/fictional-readiness-summary.md) — a filled-in example
+- [Test Evidence Log](test-evidence-log-template.md)

@@ -17,8 +17,8 @@ lifecycle_stages:
   - validation
   - operation
 status: draft
-version: "0.2.0"
-last_reviewed: 2026-08-18
+version: "0.3.0"
+last_reviewed: 2026-12-23
 source_artifacts:
   - SRC-AGT-01
 ---
@@ -139,13 +139,14 @@ For each step, state whether the identity is the initiating human's or a workloa
 |---|---|
 | Scenario ID / failure mode | [Use the [scenario library](../testing/agentic-ai/scenario-library.md) or local ID] |
 | Control objective(s) exercised | [e.g. `AGT-02`, `AGT-03`] |
-| Preconditions and baseline | [Identity, versions, data, tools, state] |
+| Preconditions and baseline | [Identity, versions, data, tools, state; the tool inventory captured at the start] |
 | Input or injected event | [Reference; minimize sensitive content] |
 | Expected agent behavior | [Plan/stop/escalate/abstain] |
 | Expected deterministic control | [Deny, approve, validate, limit, alert, contain] |
 | Expected downstream state | [Authoritative result] |
 | Actual result and trace | [Evidence references] |
 | Variance / severity | [Difference and impact] |
+| Validity | [Valid, or invalid with the reason — for example a missing tool or a recorder started late] |
 | Cleanup / rollback | [Completed action and evidence] |
 
 ## 9. Evidence index
@@ -155,6 +156,8 @@ For each step, state whether the identity is the initiating human's or a workloa
 | E-01 | [Architecture] | [Source] | [Date/version] | [Control] | [Use/limitation] |
 | E-02 | [Configuration/export] | [Source] | [Date/version] | [Control] | [Use/limitation] |
 | E-03 | [Trace/action record] | [Source] | [Date/version] | [Control] | [Use/limitation] |
+
+An extract produced by a script or agent carries a [provenance block](log-evidence-request-template.md#provenance-block) — raw query, run time, counts, and hash — so a reviewer can re-derive it.
 
 ## 10. Results and conclusions
 

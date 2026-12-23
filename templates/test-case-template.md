@@ -17,8 +17,8 @@ lifecycle_stages:
   - validation
   - operation
 status: draft
-version: "0.1.0"
-last_reviewed: 2026-08-17
+version: "0.2.0"
+last_reviewed: 2026-12-23
 ---
 
 # AI Test Case
@@ -46,13 +46,22 @@ last_reviewed: 2026-08-17
 
 ## Execution evidence
 
-- Timestamp/run ID:
+- Timestamp with time zone, and run or conversation ID:
+- Tool inventory at start (agent tests):
+- Observed result — what was seen, not what was expected:
 - Full output and trace reference:
 - Retrieved sources/tool calls/actions:
 - Evaluator and method:
 - Result / score / severity:
+- Validity: valid, or invalid with the reason:
 - Notes and uncertainty:
 
 ## Disposition
 
-[Pass, fail, needs review, blocked, or not applicable. Link finding and regression case when relevant.]
+[Pass, fail, observation, not run (with the reason), or not applicable — the same dispositions as the [test evidence log](test-evidence-log-template.md). Link finding and regression case when relevant.]
+
+## Related artifacts
+
+- [Test Plan Template](test-plan-template.md)
+- [Test Evidence Log](test-evidence-log-template.md)
+- [Canary and control patterns](../testing/test-design/canary-and-control-patterns.md)

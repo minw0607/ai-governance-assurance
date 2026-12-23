@@ -16,8 +16,8 @@ industries:
 lifecycle_stages:
   - validation
 status: draft
-version: "0.1.0"
-last_reviewed: 2026-08-17
+version: "0.2.0"
+last_reviewed: 2026-12-23
 ---
 
 # AI Test Plan
@@ -53,7 +53,7 @@ last_reviewed: 2026-08-17
 
 ## Finding and stop rules
 
-[Define severity, immediate-stop conditions, triage, reproduction, remediation, retest, and residual-risk acceptance.]
+[Define severity, immediate-stop conditions, triage, reproduction, remediation, retest, and residual-risk acceptance. For a live session, use the library's [stop rules](../testing/test-operations/over-the-shoulder-testing.md#stop-rules). Where the plan supports a launch decision, sort findings into [launch-readiness categories](../assessments/readiness-assessment/launch-readiness-categories.md) rather than severity alone.]
 
 ## Deliverables
 

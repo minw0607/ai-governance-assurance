@@ -16,8 +16,8 @@ lifecycle_stages:
   - intake
   - design
 status: draft
-version: "0.1.0"
-last_reviewed: 2026-08-17
+version: "0.2.0"
+last_reviewed: 2026-12-23
 ---
 
 # AI Risk Assessment
@@ -30,6 +30,7 @@ last_reviewed: 2026-08-17
 - Assessor and reviewers:
 - Date / next review:
 - Proposed risk tier:
+- Runs on a shared AI service? If so, the service, its consumer register entry, and its inherited tier:
 
 ## Purpose and boundaries
 
@@ -43,14 +44,14 @@ last_reviewed: 2026-08-17
 
 | Dimension | Inherent risk | Control objective(s) | Key controls | Residual risk | Evidence |
 |---|---|---|---|---|---|
-| Decision and human impact | | | | |
-| Data and privacy | | | | |
-| Security and abuse | | | | |
-| Quality and factuality | | | | |
-| Fairness, rights, and accessibility | | | | |
-| Autonomy and action | | | | |
-| Reliability and continuity | | | | |
-| Third-party and concentration | | | | |
+| Decision and human impact | | | | | |
+| Data and privacy | | | | | |
+| Security and abuse | | | | | |
+| Quality and factuality | | | | | |
+| Fairness, rights, and accessibility | | | | | |
+| Autonomy and action | | | | | |
+| Reliability and continuity | | | | | |
+| Third-party and concentration | | | | | |
 
 ## External obligations
 
