@@ -17,7 +17,7 @@ lifecycle_stages:
   - validation
   - operation
 status: draft
-version: "0.1.0"
+version: "0.2.0"
 last_reviewed: 2026-08-17
 ---
 
@@ -26,6 +26,8 @@ last_reviewed: 2026-08-17
 ## Executive conclusion
 
 [State scope, overall conclusion, material limitations, release recommendation, and residual risk.]
+
+State the overall recommendation in **one sentence tied to the readiness categories** — for example: *"Ready to launch once the N before-launch items are resolved and the M launch conditions have interim measures and agreed fix dates."* A reader who stops here should know what has to happen before launch.
 
 ## Scope and methodology
 
@@ -38,11 +40,27 @@ last_reviewed: 2026-08-17
 
 Name the [control objectives](../governance/control-framework/control-objectives.md) each dimension was tested against so the reader can trace scope to the control framework.
 
+### Readiness summary
+
+| Category | Count | Examples |
+|---|---:|---|
+| Before launch | | |
+| Launch condition | | |
+| Improvement | | |
+| Held | | |
+| Accepted | | |
+| Not tested or inconclusive | | |
+
+Categories are defined in [launch-readiness categories](../assessments/readiness-assessment/launch-readiness-categories.md). Report *held* and *accepted* separately even when the text summarises them together.
+
 ## Findings
 
 ### [Finding ID and title]
 
-- Severity:
+- Readiness category: *(see [launch-readiness categories](../assessments/readiness-assessment/launch-readiness-categories.md))*
+- Why this category (and why not the next one up):
+- What the evidence shows / what we did not see:
+- Status: *(derived from the category, never set by hand: open – owner action, disclosed, or closed)*
 - Control objective(s) not achieved:
 - Affected component/use case:
 - Condition and demonstrated impact:
@@ -53,6 +71,21 @@ Name the [control objectives](../governance/control-framework/control-objectives
 - Management response / owner / due date:
 - Interim control:
 - Closure evidence and retest:
+
+Where the engagement is **not a launch decision** — for example an examination of a system already in production — record `Severity:` in place of the readiness category, and omit the readiness summary.
+
+## Recommended roadmap
+
+*Recommendation only; the platform owner decides what to do and when. Any independent verification or retest is optional and scoped separately.*
+
+| Lane | Week 1 — quick wins | Week 2 — fixes and interim measures | Week 3 — verify and decide | After launch |
+|---|---|---|---|---|
+| Before launch | | | | |
+| Launch conditions | | | | |
+| Improvements | | | | |
+| Not tested or inconclusive | | | | |
+
+Weeks are relative, not dates. *Held* and *accepted* items need no lane.
 
 ## Limitations
 
