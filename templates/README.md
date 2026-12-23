@@ -44,4 +44,6 @@ Replace bracketed instructions and remove sections that are not applicable with 
 ## Illustrative examples
 
 - [Illustrative Platform Session Procedure](examples/fictional-platform-session-procedure.md) — a wholly fictional procedure for an invented platform, with an illustrative results log showing an invalid test, an `open_unused` channel, and a provenance reconciliation.
+- [Illustrative Platform Architecture and Workflows](examples/fictional-platform-architecture.md) — the same invented platform's architecture labelled by control point, three workflow diagrams, and a control-point coverage table.
+- [Illustrative Readiness Summary](examples/fictional-readiness-summary.md) — launch-readiness categories, a before-launch finding, launch conditions, a roadmap, and a results log with a late-recorder re-run and console-only evidence.
 - [Microsoft 365 Copilot Audit Assessment Report](examples/m365-copilot-audit-assessment-report.md) — a synthetic example showing how the governance framework, control objectives, testing scenarios, and findings template can be combined in a product-oriented report. It is not client work and is not sponsored, endorsed, or approved by Microsoft or any other organization.
