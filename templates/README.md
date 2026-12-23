@@ -36,6 +36,7 @@ Used together for a hands-on or over-the-shoulder session against a multi-user a
 - [Facilitator Rundown](facilitator-rundown-template.md) — internal agenda, how-to-read, stop rules, and log walkthrough checklist
 - [Log Evidence Request](log-evidence-request-template.md) — availability first, owners, scope rule, and provenance block
 - [Test Evidence Log](test-evidence-log-template.md) — observed results, three time fields, tool inventory, and validity
+- [Observation Log](observation-log-template.md) — the register behind the findings report and deck, with category-derived status
 
 Replace bracketed instructions and remove sections that are not applicable with a documented rationale.
 

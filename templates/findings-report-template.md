@@ -60,7 +60,7 @@ Categories are defined in [launch-readiness categories](../assessments/readiness
 - Readiness category: *(see [launch-readiness categories](../assessments/readiness-assessment/launch-readiness-categories.md))*
 - Why this category (and why not the next one up):
 - What the evidence shows / what we did not see:
-- Status: *(derived from the category, never set by hand: open – owner action, disclosed, or closed)*
+- Status: *(derived from the category, never set by hand — see the [observation log](observation-log-template.md#derivation-rules))*
 - Control objective(s) not achieved:
 - Affected component/use case:
 - Condition and demonstrated impact:
