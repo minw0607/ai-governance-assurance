@@ -13,8 +13,8 @@ applies_to:
 industries:
   - cross-industry
 status: draft
-version: "0.9.0"
-last_reviewed: 2026-08-18
+version: "0.10.0"
+last_reviewed: 2026-12-24
 ---
 
 # AI Governance and Assurance Glossary
@@ -32,6 +32,8 @@ last_reviewed: 2026-08-18
 **AI system:** A machine-based system that infers from inputs how to generate outputs such as predictions, content, recommendations, or decisions that can influence environments.
 
 **Assurance:** Evidence-based confidence that governance, risk management, and controls are suitable and operating as intended.
+
+**Autonomy level:** How much an agent may do without a person, recorded as one of five levels defined in the agentic profile: A0 assist, A1 propose, A2 gated act, A3 bounded autonomy, and A4 extended autonomy. At A1 and A2 a human is in the loop; at A3 and A4, on the loop. The level does not replace the risk tier.
 
 **Before launch:** A launch-readiness category for a finding that exposes protected data across users or outside the organization, contradicts a control described as in place, or leaves a major unknown. It is resolved before go-live with evidence, or formally accepted at the right level.
 
@@ -85,9 +87,13 @@ last_reviewed: 2026-08-18
 
 **Held (readiness):** A launch-readiness category for a control that worked as tested. Evidence that a control works; distinct from *accepted*.
 
+**Hidden context:** Context a model uses that the user does not see — system instructions, retrieval schemas, hidden policy logic. Assume it can be discovered, and place nothing in it whose disclosure would matter.
+
 **Human in the loop:** A person must review and authorize a decision or action before it takes effect.
 
 **Human on the loop:** A person supervises operation and can intervene, but the system may act before review.
+
+**Improvement (readiness):** A launch-readiness category for a finding that strengthens governance, monitoring, or user experience where no direct exposure was found. It goes on the roadmap with no launch dependency.
 
 **Information barrier:** A mandatory restriction that prevents specified people from accessing specified information, overriding an otherwise-valid permission or role grant. Known in different sectors as an ethical wall, a Chinese wall, a conflicts screen, or a compartment. Unlike ordinary access control it is imposed rather than granted, commonly applies retroactively to content that already exists in derived stores, and constrains aggregation and summarization across compartments as well as direct retrieval.
 
@@ -101,7 +107,7 @@ last_reviewed: 2026-08-18
 
 **Interception check:** A test that tells a real outbound connection from an inspecting proxy: connect to a documentation-only address and to a known public site, read each certificate's issuer, and send no data. The same issuer on both means the proxy answered.
 
-**Investigation access:** Access to another principal's content, conversations, or activity for investigation, support, or administration. Governed by `SEC-07`: justified, bounded, recorded, and reviewable, through an audited path rather than unrestricted reading or none at all.
+**Investigation access:** Access to another principal's content, conversations, or activity for investigation, support, or administration. Governed by `SEC-07`: justified, bounded, recorded, and reviewed by someone independent of the reader, through an audited path rather than unrestricted reading or none at all.
 
 **Large language model (LLM):** A model trained to process and generate language or related token sequences at scale.
 
@@ -118,6 +124,8 @@ last_reviewed: 2026-08-18
 **Model-assisted evaluation:** Use of one model to judge another system's output; it requires calibration and human oversight for consequential conclusions.
 
 **Non-human identity:** An identity used by an agent, service, application, or workload rather than a person — service accounts, application registrations, managed identities, and agent identities. Each needs a named human sponsor, scoped access, a review date, and a retirement path.
+
+**Not tested or inconclusive (readiness):** A launch-readiness category for an area not tested, a check that could not be completed, or a limit on the evidence. Its status is *disclosed*: reported as a limitation, never as a pass.
 
 **Over-the-shoulder testing:** Testing conducted by directing someone who holds the access while observing, used where tester accounts cannot be provisioned. Results carry stated limits: the operator is often privileged, and the effective identity must be confirmed at each step.
 

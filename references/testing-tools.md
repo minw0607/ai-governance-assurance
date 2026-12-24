@@ -19,8 +19,8 @@ lifecycle_stages:
   - validation
   - operation
 status: draft
-version: "0.1.0"
-last_reviewed: 2026-08-17
+version: "0.1.1"
+last_reviewed: 2026-12-24
 source_artifacts:
   - SRC-TEST-01
 ---
@@ -33,7 +33,7 @@ Tools accelerate execution and evidence collection; they do not establish fitnes
 |---|---|---|
 | Promptfoo | Prompt, model, and assertion-based evaluation | https://github.com/promptfoo/promptfoo |
 | Garak | LLM vulnerability probing | https://github.com/NVIDIA/garak |
-| PyRIT | Risk identification and red-team orchestration | https://github.com/Azure/PyRIT |
+| PyRIT | Risk identification and red-team orchestration | https://github.com/microsoft/PyRIT |
 | Ragas | Retrieval and generation evaluation for RAG | https://github.com/explodinggradients/ragas |
 | DeepEval | LLM evaluation and test orchestration | https://github.com/confident-ai/deepeval |
 | LangSmith | Tracing, datasets, and evaluation | https://www.langchain.com/langsmith |

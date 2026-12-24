@@ -13,17 +13,17 @@ applies_to:
 industries:
   - cross-industry
 status: draft
-version: "0.3.0"
-last_reviewed: 2026-08-18
+version: "0.4.0"
+last_reviewed: 2026-12-24
 ---
 
 # AI Governance Standards and Guidance Landscape
 
 | Source | Current reference | Primary use | Status note |
 |---|---|---|---|
-| NIST | AI RMF 1.0; NIST AI 600-1 GenAI Profile | Voluntary risk-management and GenAI profile | AI RMF 1.0 is under revision |
+| NIST | AI RMF 1.0; NIST AI 600-1 GenAI Profile | Voluntary risk-management and GenAI profile | AI RMF 1.0 is current; a draft revision, renamed the Super Intelligence Risk Management Framework 2.0, was released on 9 December 2026 for comment until 8 February 2027 |
 | NIST | Cybersecurity Framework 2.0 | Enterprise cybersecurity risk governance and outcomes | Voluntary framework; includes the Govern function |
-| NIST | Privacy Framework 1.0 | Privacy risk management across the data lifecycle and processing ecosystem | Voluntary framework; NIST is developing version 1.1 |
+| NIST | Privacy Framework 1.1 | Privacy risk management across the data lifecycle and processing ecosystem, now including AI | Voluntary framework; version 1.1 published 8 December 2026, the first revision since 1.0 in 2020 |
 | NIST | SP 800-218A | Secure development practices for generative AI and dual-use foundation models | AI community profile used with SSDF 1.1 |
 | NIST | Trustworthy and Responsible AI 800-5; AI Agent Standards Initiative; NCCoE agent identity concept | Emerging agent security, identity, authorization, auditing, and interoperability | Current NIST material includes research findings and initiatives; do not present concept papers as binding standards |
 | ISO/IEC | 42001:2023 | AI management system requirements | Published international standard |
@@ -34,7 +34,7 @@ last_reviewed: 2026-08-18
 | European Union | Regulation (EU) 2024/1689, as amended by the 2026 AI Omnibus | Role- and risk-based AI obligations | Staged application; high-risk dates extended |
 | OWASP | Top 10 for LLM Applications 2026 and agentic guidance | Application and agentic security | Community security guidance |
 | Model Context Protocol | Specification `2026-07-28` | Versioned client/server protocol for tools, resources, prompts, and extensions | Rapidly evolving; govern the version, SDK, authorization model, extensions, and deprecations actually deployed |
-| U.S. OMB | M-25-21 and M-25-22 | Federal agency AI use and acquisition | Replaced earlier federal policy direction in 2025 |
+| U.S. OMB | M-25-21 and M-25-22 | Federal agency AI use and acquisition | Issued April 2025, replacing M-24-10 and M-24-18; no replacement identified as of this review |
 | EDPB | Opinion 28/2024 on AI models and personal data | Case-specific analysis of anonymity, lawful basis, and unlawfully processed data | EU data-protection authority opinion; not a universal finding for every model |
 | U.S. FTC | Safeguards Rule, 16 CFR Part 314 | Customer-information safeguards for covered financial institutions | Applies to financial institutions within FTC jurisdiction; includes service-provider oversight |
 

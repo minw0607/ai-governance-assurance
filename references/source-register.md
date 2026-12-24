@@ -12,8 +12,8 @@ applies_to:
 industries:
   - cross-industry
 status: draft
-version: "0.5.0"
-last_reviewed: 2026-08-19
+version: "0.5.1"
+last_reviewed: 2026-12-24
 ---
 
 # Source Register and Migration Decisions
@@ -42,7 +42,7 @@ The corrections recorded below are the substantive part of this register. They d
 - SR 26-2 replaced SR 11-7 in April 2026 and explicitly excludes generative and agentic AI.
 - OWASP's 2026 LLM Top 10 replaced the 2025 list in August 2026.
 - EU AI Act dates were updated for the AI Omnibus that entered into force in July 2026.
-- NIST AI RMF 1.0 is identified as under revision; NIST AI 600-1 remains the GenAI companion profile.
+- NIST AI RMF 1.0 is identified as under revision; NIST AI 600-1 remains the GenAI companion profile. In December 2026 NIST released a draft revision, renamed the Super Intelligence Risk Management Framework 2.0, and published Privacy Framework 1.1; both are recorded in the [standards landscape](standards-landscape.md).
 
 ## Data security and governance corrections
 

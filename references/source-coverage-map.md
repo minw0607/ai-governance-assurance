@@ -13,8 +13,8 @@ applies_to:
 industries:
   - cross-industry
 status: draft
-version: "0.4.0"
-last_reviewed: 2026-08-19
+version: "0.4.1"
+last_reviewed: 2026-12-24
 ---
 
 # Source-to-Library Coverage Map
@@ -41,7 +41,7 @@ This map records how the topics in each of the author's earlier working drafts (
 | Third-party assessment, contracts, monitoring | Vendor assessment framework/questionnaire/scoring; [Third-Party Risk Policy](../governance/policies/third-party-risk.md) | Detailed |
 | Prompt security, effectiveness, versioning, grounding | [Prompt Management](../governance/policies/prompt-management.md); security and factuality testing guides | Detailed |
 | Technical security standards | [AI Data Security & Governance](../governance/data-security-governance/README.md); [Control Objectives](../governance/control-framework/control-objectives.md); security, privacy, and agentic testing guides | Detailed; identity, segregation, data paths, provider settings, monitoring, deletion, and assurance integrated; fixed cryptographic versions, rotation periods, and numeric alert examples treated as tailoring inputs rather than universal requirements |
-| Testing and validation standards | Enterprise testing framework and nine testing guides | Detailed; brittle universal pass rates excluded |
+| Testing and validation standards | Enterprise testing framework and the per-dimension testing guides | Detailed; brittle universal pass rates excluded |
 | Monitoring, incident response, continuous improvement | [AI Governance Framework](../governance/ai-governance-framework.md); ongoing monitoring and examination checklists | Detailed; fixed notification timelines not generalized |
 | Prohibited and restricted uses | [Acceptable Use](../governance/policies/acceptable-use.md); [Risk Tiering](../governance/risk-tiering/ai-risk-tiering-framework.md) | Baseline; organizations must map current law and risk appetite |
 | Governance structure and RACI | [Roles and Decision Rights](../governance/operating-model/roles-and-decision-rights.md) | Detailed |
@@ -156,7 +156,7 @@ This map records how the topics in each of the author's earlier working drafts (
 - Add sector-specific overlays without changing the cross-industry core.
 - Develop product/version-specific automation playbooks in a clearly time-stamped implementation area.
 - Add machine-readable control-to-framework mappings at the individual control-objective level.
-- Add example completed evidence packages and case studies using synthetic organizations and data.
+- Add further completed evidence packages and case studies using synthetic organizations and data. The fictional platform examples cover a test session procedure, an architecture, and a readiness summary.
 - Convert selected checklists and assessment models into reusable spreadsheets while retaining the Markdown source of truth.
 
 ## Curation corrections applied to data-security material

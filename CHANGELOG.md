@@ -47,6 +47,11 @@ All notable library-level changes are recorded here. Individual artifacts retain
   - **EU AI Act.** The timeline was checked and is accurate. It now names the AI Omnibus, Regulation (EU) 2026/1744 in force since 27 July 2026, and adds the Article 50(2) marking dates: 2 August 2026 for generative systems placed on the market from then, 2 December 2026 for those already on the market.
   - **SR 26-2.** The issue date, supersession of SR 11-7 and SR 21-8, the $30 billion relevance presumption, and the generative and agentic AI exclusion were checked and are accurate. OCC Bulletin 2026-13 is added as the OCC's issuance.
   - **OWASP and crosswalk.** The crosswalk's runtime-security row now runs to `SEC-07`, and its platform isolation paragraph covers `PIS-07`–`PIS-12`. The OWASP mapping links sandbox egress and display-time exfiltration to prompt injection, and administrative access to disclosure; its release date reads "August 2026", since sources give both 3 and 4 August.
+- **Review pass, `references/`** (five artifacts re-read in full, standards statuses and links checked; `last_reviewed` advanced to 2026-12-24):
+  - The standards landscape records the NIST AI RMF draft revision (9 December 2026) and NIST Privacy Framework 1.1, published as final on 8 December 2026 and now covering AI; the landscape had said 1.1 was still in development. The OMB memoranda were checked and no replacement was found; their note now says what they replaced. The source register's NIST line is brought up to date.
+  - The testing tools reference points PyRIT to its current repository, `microsoft/PyRIT`; the `Azure/PyRIT` repository was archived in March 2026.
+  - The glossary's *investigation access* entry now requires independent review of reads, matching `SEC-07`. It adds the two launch-readiness categories it lacked, *improvement* and *not tested or inconclusive*, and two terms the library now uses widely, *autonomy level* (A0–A4) and *hidden context*.
+  - The coverage map no longer counts the testing guides, and records the fictional platform examples against its open item on synthetic worked examples.
 
 ## [0.7.0] - 2026-12-23
 
