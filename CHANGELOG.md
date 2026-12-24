@@ -52,6 +52,9 @@ All notable library-level changes are recorded here. Individual artifacts retain
   - The testing tools reference points PyRIT to its current repository, `microsoft/PyRIT`; the `Azure/PyRIT` repository was archived in March 2026.
   - The glossary's *investigation access* entry now requires independent review of reads, matching `SEC-07`. It adds the two launch-readiness categories it lacked, *improvement* and *not tested or inconclusive*, and two terms the library now uses widely, *autonomy level* (A0–A4) and *hidden context*.
   - The coverage map no longer counts the testing guides, and records the fictional platform examples against its open item on synthetic worked examples.
+- **Review pass, `schema/` and the Microsoft 365 Copilot example** (two artifacts re-read in full; `last_reviewed` advanced to 2026-12-24). This completes the review pass: no artifact is past the review window.
+  - The metadata standard lists the allowed `status` values and adds `procurement` to the lifecycle stages; five artifacts already used it.
+  - The Microsoft 365 Copilot example explains why its findings carry severity rather than a launch-readiness category, adds a positive control to its boundary test, and asks for evidence on who can read users' Copilot interactions through administrative search (`SEC-07`). Its Microsoft product statements were not re-verified in this review and remain dated 2026-08-19, as the example states; they must be revalidated before the example is tailored.
 
 ## [0.7.0] - 2026-12-23
 

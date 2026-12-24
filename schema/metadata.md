@@ -11,7 +11,7 @@ Substantive Markdown artifacts begin with YAML front matter. The metadata suppor
 | `title` | Human-readable title | `Security Red Teaming Guide` |
 | `artifact_class` | Primary purpose | `testing` |
 | `artifact_type` | Document form | `testing-guide` |
-| `status` | Lifecycle state | `draft` |
+| `status` | Lifecycle state: `draft`, `active`, `deprecated`, or `archived` | `draft` |
 | `version` | Independent artifact version | `"0.1.0"` |
 | `last_reviewed` | Most recent substantive review | `2026-08-17` |
 
@@ -29,7 +29,7 @@ Substantive Markdown artifacts begin with YAML front matter. The metadata suppor
 - `applies_to`: technologies such as `generative-ai`, `llm`, `rag`, and `agentic-ai`.
 - `industries`: sector-specific applicability; use `cross-industry` when general.
 - `deployment_models`: `api`, `managed-api`, `saas`, `on-premises`, or `hybrid`.
-- `lifecycle_stages`: `intake`, `design`, `development`, `validation`, `deployment`, `operation`, or `retirement`.
+- `lifecycle_stages`: `intake`, `design`, `procurement`, `development`, `validation`, `deployment`, `operation`, or `retirement`. Use `procurement` for artifacts that govern acquiring a third-party AI service.
 - `source_artifacts`: `SRC-*` labels identifying which earlier working draft an artifact was consolidated from, for editorial traceability. Not a citation — authority is the primary source cited in the artifact. Do not record filenames or paths here. See the [register](../references/source-register.md).
 
 ## Controlled artifact classes
@@ -54,7 +54,7 @@ applies_to:
 industries:
   - financial-services
 status: draft
-version: "0.1.0"
-last_reviewed: 2026-08-17
+version: "0.2.0"
+last_reviewed: 2026-12-24
 ---
 ```

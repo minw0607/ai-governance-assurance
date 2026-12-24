@@ -236,7 +236,7 @@ Overlays identify additional requirements that span artifact classes. They do no
 | [Illustrative Platform Session Procedure](templates/examples/fictional-platform-session-procedure.md) | Wholly fictional filled-in example of the procedure template | 0.2.0 | Draft |
 | [Illustrative Platform Architecture and Workflows](templates/examples/fictional-platform-architecture.md) | Wholly fictional architecture by control point, with three workflow diagrams | 0.1.0 | Draft |
 | [Illustrative Readiness Summary](templates/examples/fictional-readiness-summary.md) | Wholly fictional readiness summary, before-launch finding, roadmap, and results log | 0.1.0 | Draft |
-| [Illustrative Microsoft 365 Copilot Audit Assessment](templates/examples/m365-copilot-audit-assessment-report.md) | Synthetic application of the framework and report templates; not client work or sponsored/endorsed | 0.2.0 | Draft |
+| [Illustrative Microsoft 365 Copilot Audit Assessment](templates/examples/m365-copilot-audit-assessment-report.md) | Synthetic application of the framework and report templates; not client work or sponsored/endorsed | 0.3.0 | Draft |
 | [Templates Catalog](templates/README.md) | Risk, testing, findings, vendor, monitoring, and illustrative report resources | 0.2.0 | Draft |
 
 ### 🗺️ Mappings & References
