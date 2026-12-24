@@ -21,8 +21,8 @@ lifecycle_stages:
   - operation
   - retirement
 status: draft
-version: "0.4.0"
-last_reviewed: 2026-08-18
+version: "0.5.0"
+last_reviewed: 2026-12-24
 source_artifacts:
   - SRC-AGT-01
   - SRC-POL-01
@@ -70,6 +70,7 @@ An organization may maintain separate linked records for a use case, system, mod
 | Affected parties | Employees, customers, applicants, public, vulnerable groups, or other stakeholders |
 | Decision influence | Informational, drafting, recommendation, ranking, decision support, or decision execution |
 | Human oversight | Advisory, human-in-the-loop, human-on-the-loop, or autonomous |
+| Autonomy level | A0–A4, as defined in the [agentic profile](../agentic-ai/governance-and-assurance-profile.md#autonomy-and-authority-classification), for any system with tools or actions |
 | Action authority | None, read, write, execute, communicate, transact, delete, or administer |
 | Impact and reversibility | Credible harm, scale, detectability, correction, appeal, and rollback |
 
@@ -80,7 +81,7 @@ An organization may maintain separate linked records for a use case, system, mod
 | Lifecycle status | Proposed, experiment, development, validation, approved, production, restricted, suspended, retired, or rejected |
 | Risk tier | Current tier and rationale reference |
 | Applicable requirements | Legal classification, policy/control set, and applicability decisions |
-| Approval | Decision, authority, date, conditions, and expiry/review date |
+| Approval | Decision, authority, date, conditions, and expiry/review date; for each launch condition, its interim measure, owner, fix date, and expiry |
 | Exceptions | Open exceptions, compensating controls, owner, due date, and expiry |
 | Independent review | Required status, reviewer, scope, date, result, and next due date |
 
@@ -117,7 +118,7 @@ An organization may maintain separate linked records for a use case, system, mod
 | Agent/orchestrator | Agent identifier, objective, planner pattern, and parent/child relationship |
 | Tool and protocol registry link | Tools, MCP/A2A clients/servers, endpoints, extensions, operations, owner, purpose, scope, environment, and risk |
 | Version and schema baseline | Agent graph, protocol, SDK, server/tool, schema, extension, and deprecation status |
-| Service identity | Credentials, authorization server, role, scopes/audiences, privileges, expiry/rotation, exchange pattern, and revocation owner |
+| Service identity | Human sponsor, credentials, authorization server, role, scopes/audiences, privileges, expiry/rotation, exchange pattern, and revocation owner |
 | Delegated authority | Initiating human/workload, allowed delegation targets, maximum depth/duration, propagated authority, and termination |
 | Action controls | Approval steps, limits, budgets, allowlists, circuit breakers, and rollback |
 | Memory/state | Data stored, provenance, access, retention, correction, deletion, and checkpointing |
@@ -136,6 +137,7 @@ An organization may maintain separate linked records for a use case, system, mod
 | Inherited tier (shared services) | Highest registered consumer tier, the consumer it derives from, and the date it was last recomputed |
 | Monitoring | Metrics, thresholds, frequency, owner, alerts, and review cadence |
 | Incident routing | Runbook, on-call owner, containment authority, and evidence location |
+| Investigation access (shared platforms) | Roles able to read another principal's content, the justification required, and the independent reviewer of those reads (`SEC-07`) |
 | Resilience | Dependencies, degraded mode, RTO/RPO where applicable, rollback, and recovery |
 | Change history | Material changes, classification, tests, approval, and deployment date |
 
@@ -175,7 +177,7 @@ Discrepancies must be assigned, risk assessed, and resolved. Material unapproved
 ## Data-quality rules
 
 - Required fields cannot be satisfied by placeholders such as “TBD” after production approval.
-- Owners must be active named roles or groups, not departed individuals.
+- Owners must be active named roles with the current holder recorded — not departed individuals, and not a team or committee, which cannot be accountable ([control ownership principles](../operating-model/roles-and-decision-rights.md#control-ownership-principles)).
 - Enumerated fields must use controlled values.
 - Dates and versions must be machine-readable.
 - Links must resolve to current evidence or explicitly archived records.

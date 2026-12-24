@@ -22,8 +22,8 @@ lifecycle_stages:
   - deployment
   - operation
 status: draft
-version: "0.4.0"
-last_reviewed: 2026-08-17
+version: "0.5.0"
+last_reviewed: 2026-12-24
 source_artifacts:
   - SRC-POL-01
   - SRC-AUD-01
@@ -191,6 +191,7 @@ These are observable conditions, each of which should be searched for rather tha
 | Produce pre-release test evidence | I | A | R | C | C | C | I |
 | Re-test after a material change | I | A | R | I | C | C | I |
 | Own a vendor-provided AI capability internally | I | A | R | C | C | I | I |
+| Authorize and independently review administrative reads of user content | I | I | R | C | A | C | I |
 | Design and execute testing | I | A | R | C | C | C or R if independent | I |
 | Accept validation findings | A by tier | A/R | R | C | C | R | I |
 | Accept residual risk | A by tier | R | C | C | C | I | I |
@@ -212,6 +213,7 @@ These are observable conditions, each of which should be searched for rather tha
 - The person granting an exception should have authority at least equal to the original requirement owner.
 - The owner of a shared AI service must not accept a change on behalf of a consuming business owner, and must not classify a change below the tier of its highest registered consumer.
 - The AI approval does not substitute for the data asset owner's approval; an agent reaching a governed asset requires both, and the asset owner's approval must name the permitted data and actions rather than the agent alone.
+- No one who reads user content administratively may be the only reviewer of those reads, and the read audit must be protected from deletion by the person it records (`SEC-07`). The [separation-of-duties map](../../testing/platform-isolation/scenario-library.md) in `PIS-12` tests this, along with the other administrative role combinations above.
 - Internal audit must not own the inventory, tiering, validation, monitoring, or exception process it later audits.
 
 ## Escalation triggers
@@ -225,6 +227,7 @@ Escalate outside normal cadence when:
 - sensitive data exposure, discriminatory impact, or material misinformation occurs;
 - a provider change invalidates the approval basis;
 - a critical control is unavailable or repeatedly overridden;
+- user content is read administratively outside an approved investigation, or administrator reads go unreviewed;
 - an exception, validation finding, or incident remediation becomes overdue; or
 - ownership is disputed or the system is operating without a current approval.
 

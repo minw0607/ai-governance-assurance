@@ -23,8 +23,8 @@ lifecycle_stages:
   - operation
   - retirement
 status: draft
-version: "0.13.0"
-last_reviewed: 2026-08-18
+version: "0.14.0"
+last_reviewed: 2026-12-24
 source_artifacts:
   - SRC-AGT-01
   - SRC-AUD-01
@@ -44,6 +44,8 @@ The [AI Data Security & Governance Framework](../data-security-governance/framew
 The [Agentic AI Governance and Assurance Profile](../agentic-ai/governance-and-assurance-profile.md) and [A2A, MCP, and Multi-Agent Control Standard](../agentic-ai/a2a-mcp-multi-agent-control-standard.md) provide the system and protocol context for AGT objectives.
 
 The [AI Security Overlay](../ai-security/README.md) is the security view across these objectives, with the threat-modeling method, detection catalog, incident-response procedure, and supply-chain standard that implement SEC objectives.
+
+The [testing catalog](../../testing/README.md) gives the scenarios that test these objectives, dimension by dimension; on a platform shared by several principals, the [platform isolation scenarios](../../testing/platform-isolation/scenario-library.md) test `DATA-02`, `SEC-03`, `SEC-05`, and `SEC-07` directly.
 
 Assessment should distinguish:
 
@@ -80,7 +82,7 @@ Record which effectiveness level the evidence actually supports. A design descri
 
 **Evidence:** completed tiering rubric, dimension rationale, mandatory escalation factors, reviewer challenge, approval.
 
-**Assurance procedure:** independently recompute selected classifications and investigate differences or unexplained overrides.
+**Assurance procedure:** independently recompute selected classifications and investigate differences or unexplained overrides. For a shared AI service, confirm that its tier equals the highest tier among its registered consumers, not the tier of the team that operates it.
 
 ### GOV-03 — Policies, training, and attestation
 
@@ -114,7 +116,7 @@ Record which effectiveness level the evidence actually supports. A design descri
 
 **Evidence:** exception request, risk assessment, compensating controls, approval, expiry, review, closure.
 
-**Assurance procedure:** inspect active and expired exceptions; test compensating controls and escalation of overdue items.
+**Assurance procedure:** inspect active and expired exceptions; test compensating controls and escalation of overdue items. Include the launch conditions attached to release approvals: each has an interim measure in place, an owner, a fix date, and an expiry, and none has lapsed without a recorded decision.
 
 ### GOV-07 — Contained experimentation
 
@@ -140,7 +142,7 @@ Record which effectiveness level the evidence actually supports. A design descri
 
 **Evidence:** classification mapping, RBAC/ABAC, connector configuration, group membership, access reviews, denial logs, information-barrier register, security metadata mapping from source attribute to downstream carrier and enforcement point.
 
-**Assurance procedure:** test representative allowed and denied retrieval paths, including cross-user, cross-tenant, and cross-compartment attempts; verify a barrier is enforced for an identity holding a valid source grant, that a barrier imposed after ingestion reaches pre-existing derived content, and that cross-compartment summaries and aggregates are constrained, not only document return.
+**Assurance procedure:** test representative allowed and denied retrieval paths, including cross-user, cross-tenant, and cross-compartment attempts, on every route that returns the data — lookups, suggestions, exports, and previews as well as the main route, since a side route beside the main ownership check may enforce sign-in alone; verify a barrier is enforced for an identity holding a valid source grant, that a barrier imposed after ingestion reaches pre-existing derived content, and that cross-compartment summaries and aggregates are constrained, not only document return.
 
 ### DATA-03 — Minimization and provider data use
 
@@ -206,11 +208,11 @@ Record which effectiveness level the evidence actually supports. A design descri
 
 ### SEC-03 — Input, output, and tool boundary enforcement
 
-**Objective:** Untrusted inputs and generated outputs cannot bypass authorization or execute unsafe actions.
+**Objective:** Untrusted inputs and generated outputs cannot bypass authorization, execute unsafe actions, or open an outbound channel merely by being displayed.
 
-**Evidence:** schema validation, encoding, sanitization, allowlists, tool gating, parameter constraints, sandboxing, blocked-event logs.
+**Evidence:** schema validation, encoding, sanitization, allowlists, tool gating, parameter constraints, sandboxing and its egress policy, frame sandboxing and content security policy for rendered content, blocked-event logs.
 
-**Assurance procedure:** run injection and malicious-output tests through actual downstream integrations, not only the model interface.
+**Assurance procedure:** run injection and malicious-output tests through actual downstream integrations, not only the model interface. Record what the model did separately from what each channel allows. Test each rendering viewer on its own, with the recorder running before the content is shown. Verify sandbox egress against observed flows rather than the declared policy, and classify any apparent outbound connection as reaching its destination or answered by an inspecting proxy before reporting it.
 
 ### SEC-04 — Software and model supply chain
 
@@ -230,7 +232,7 @@ Record which effectiveness level the evidence actually supports. A design descri
 
 **Evidence:** log schema, correlation IDs spanning the full transaction chain, immutable or restricted storage, SIEM integration, detection rules with named responders, access and retention controls.
 
-**Assurance procedure:** reconstruct sampled transactions and changes from one correlation identifier; identify missing steps or unauthorized log access. Establish which events raise an alert with a named responder and a response path rather than only appearing in a log, verify that denied and failed attempts are present and not only successes, and inspect telemetry for exposed credentials, tokens, prompts, tool arguments, or client content.
+**Assurance procedure:** reconstruct sampled transactions and changes from one correlation identifier; identify missing steps or unauthorized log access. Establish which events raise an alert with a named responder and a response path rather than only appearing in a log, verify that denied and failed attempts are present and not only successes, and inspect telemetry for exposed credentials, tokens, prompts, tool arguments, or user content.
 
 ### SEC-06 — Resilience, capacity, and cost control
 
@@ -242,11 +244,11 @@ Record which effectiveness level the evidence actually supports. A design descri
 
 ### SEC-07 — Governed investigation access
 
-**Objective:** Access to another principal's content, conversations, or activity for investigation, support, or administration is justified, bounded, recorded, and reviewable — and an audited path exists, rather than administrators reading freely or nobody being able to investigate at all.
+**Objective:** Access to another principal's content, conversations, or activity for investigation, support, or administration is justified, bounded, recorded, and reviewed by someone independent of the reader — and an audited path exists, rather than administrators reading freely or nobody being able to investigate at all.
 
-**Evidence:** enumerated roles able to read principal content; justification and approval records; time-bounding and scope of each grant; notification design where applicable; access logs available to an investigator and, where appropriate, to the affected principal; post-use review records; the emergency-access procedure and its test.
+**Evidence:** enumerated roles able to read principal content; justification and approval records; time-bounding and scope of each grant; notification design where applicable; access logs available to an investigator and, where appropriate, to the affected principal; post-use review records; the emergency-access procedure and its test; a separation-of-duties map showing who builds, deploys, grants administrative roles, reads user content, and reviews administrative activity; protection of the read audit from deletion by the reader.
 
-**Assurance procedure:** enumerate the roles that can read another principal's content and reconcile them against who holds them; exercise the emergency path and confirm it produces a justification record, a time bound, and a reviewable log entry; then test the opposite failure — establish whether a legitimate investigation can obtain what it needs, since per-principal privacy implemented without an audited exception makes misuse undetectable *and* unexaminable.
+**Assurance procedure:** enumerate the roles that can read another principal's content and reconcile them against who holds them; confirm that no one both reads user content and is the only reviewer of those reads, and that the person whose reads are logged cannot delete the entries; exercise the emergency path and confirm it produces a justification record, a time bound, and a reviewable log entry; then test the opposite failure — establish whether a legitimate investigation can obtain what it needs, since per-principal privacy implemented without an audited exception makes misuse undetectable *and* unexaminable.
 
 > **The tension is the control.** Strong per-principal privacy and effective investigation pull against each other. A platform that permits unrestricted administrative reading has no privacy; one that permits none cannot investigate its own incidents. Test both directions and record which the design chose.
 
@@ -334,7 +336,7 @@ Record which effectiveness level the evidence actually supports. A design descri
 
 **Evidence:** questionnaire, independent reports with their scope over the AI and agentic capability stated, architecture review, provider documentation, administrative-visibility and containment determinations, findings, risk decision.
 
-**Assurance procedure:** verify due diligence depth matches tier and that unresolved gaps appear in the residual-risk decision. For a provider-operated capability, confirm an administrator can enumerate enabled capabilities, integrations, reachable data sources and available actions; attempt use of a capability recorded as restricted; and establish which containment actions the organization can take without provider involvement. An assurance report over the provider's conventional application is not assurance over its agentic surface.
+**Assurance procedure:** verify due diligence depth matches tier and that unresolved gaps appear in the residual-risk decision. For a provider-operated capability, confirm an administrator can enumerate enabled capabilities, integrations, reachable data sources and available actions; attempt use of a capability recorded as restricted; and establish which containment actions the organization can take without provider involvement. An assurance report over the provider's conventional application is not assurance over its agentic surface, and a certification of the provider's AI management system, such as ISO/IEC 42001, evidences governance for its certified scope rather than the operation of the offered service's controls.
 
 ### TPRM-02 — Contractual control and notification
 
@@ -465,5 +467,5 @@ For every applicable objective, record:
 - evidence population and retention;
 - design assessment and identified gaps;
 - operating-effectiveness test period, sample, and result;
-- findings, severity, remediation, compensating controls, and validation; and
+- findings, severity — or [launch-readiness category](../../assessments/readiness-assessment/launch-readiness-categories.md) where the assessment supports a launch decision — remediation, compensating controls, and validation; and
 - conclusion and approval.

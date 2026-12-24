@@ -23,8 +23,8 @@ lifecycle_stages:
   - operation
   - retirement
 status: draft
-version: "0.4.0"
-last_reviewed: 2026-08-18
+version: "0.5.0"
+last_reviewed: 2026-12-24
 source_artifacts:
   - SRC-AGT-01
   - SRC-POL-01
@@ -93,7 +93,7 @@ The governed object is the **AI system and use case**, not only the underlying m
 |---|---|---|
 | Principles and risk appetite | Defines acceptable outcomes and prohibited exposure | This framework; acceptable-use policy; risk-tiering framework |
 | Policies | States mandatory organizational rules | Data handling, model risk, third-party risk, prompt, and change policies |
-| Standards and control objectives | Defines the minimum control condition | [AI control objectives](control-framework/control-objectives.md); [AI Data Security & Governance](data-security-governance/README.md) |
+| Standards and control objectives | Defines the minimum control condition | [AI control objectives](control-framework/control-objectives.md); [AI Data Security & Governance](data-security-governance/README.md); [AI security overlay](ai-security/README.md); [development environments](environments/ai-development-environment-standard.md) |
 | Procedures and methods | Explains how assessments, testing, monitoring, and escalation are performed | Assessment and testing libraries; [lifecycle stage gates](lifecycle/stage-gates.md) |
 | Evidence and records | Demonstrates design and operating effectiveness | Checklists, templates, inventories, approvals, logs, test results, and findings |
 
@@ -184,10 +184,10 @@ Field definitions, record ownership, reconciliation checks, and completeness mea
 | Governance and accountability | Establish ownership, decision rights, risk appetite, and oversight | Charters, RACI, committee decisions, training, exceptions |
 | Inventory and use-case management | Maintain complete visibility and approved scope | Inventory, intake record, discovery reconciliation, prohibited-use check |
 | Data, privacy, and intellectual property | Authorize and protect data throughout the system | [AI data security and governance](data-security-governance/framework.md), data flows, lineage, classification, privacy assessment, deletion tests |
-| Architecture and secure development | Build a controlled, resilient, and observable system | Threat model, architecture review, secure-development evidence, baseline |
+| Architecture and secure development | Build a controlled, resilient, and observable system, and experiment only in contained environments | Threat model, architecture review, secure-development evidence, baseline, environment register and isolation tests (`GOV-07`) |
 | Model and system quality | Demonstrate fitness for the intended task and limits | Requirements, benchmarks, datasets, evaluation results, limitations |
 | Safety, fairness, and rights impact | Identify and mitigate harmful or inequitable outcomes | Impact assessment, subgroup and safety tests, review and appeal evidence |
-| Security and adversarial resilience | Prevent misuse, injection, leakage, poisoning, and unsafe output handling | Red-team results, access/tool controls, DLP tests, attack monitoring |
+| Security and adversarial resilience | Prevent misuse, injection, leakage, poisoning, and unsafe output handling; govern administrative access to user content | Red-team results, access/tool controls, DLP tests, attack monitoring, platform isolation results, investigation-access records (`SEC-07`) |
 | Third-party and supply chain | Control provider, component, and concentration risk | Due diligence, contracts, SBOM, dependency monitoring, exit plan |
 | Human oversight and transparency | Make review effective and interactions appropriately transparent | Review procedures, notices, explanations, override analysis, training |
 | Agentic action and autonomy | Bound delegated authority and preserve intervention | Tool registry, permission matrix, limits, kill switch, execution trace |
@@ -236,14 +236,9 @@ The [Agentic AI Governance and Assurance Profile](agentic-ai/governance-and-assu
 
 ### 11.1 Autonomy classification
 
-Record the highest permitted mode:
+Record the highest permitted autonomy level, using the five levels defined in the [agentic profile](agentic-ai/governance-and-assurance-profile.md#autonomy-and-authority-classification): **A0** assist, **A1** propose, **A2** gated act, **A3** bounded autonomy, and **A4** extended autonomy.
 
-1. advisory only;
-2. human-in-the-loop approval before action;
-3. human-on-the-loop monitoring with intervention capability; or
-4. fully autonomous execution under explicit limits and exception handling.
-
-Higher autonomy increases required control strength and approval authority.
+The human-oversight mode follows from the level. At A1 and A2 a human is *in the loop*, approving before action; at A3 and A4 a human is *on the loop*, monitoring with the ability to intervene. Higher autonomy increases required control strength and approval authority. The level does not replace risk tiering.
 
 ### 11.2 Tool and action governance
 
@@ -283,7 +278,7 @@ Production approval must identify:
 
 - approved use, users, data, environments, models/providers, tools, and autonomy;
 - risk tier and residual-risk statement;
-- unresolved findings, compensating controls, and remediation dates;
+- unresolved findings, compensating controls, and remediation dates — where findings are sorted into [launch-readiness categories](../assessments/readiness-assessment/launch-readiness-categories.md), every before-launch item resolved with evidence or formally accepted, and every launch condition with its interim measure, owner, fix date, and expiry;
 - measurable acceptance criteria and monitoring thresholds;
 - conditions, geographic or volume limits, and prohibited extensions;
 - accountable approver and consulted control functions;
@@ -320,7 +315,7 @@ Each threshold must specify the action it triggers: investigation, increased sam
 
 ## 15. Incident, issue, and escalation management
 
-AI incidents must be integrated into enterprise incident management and tagged for aggregate analysis. Scenarios should include:
+AI incidents must be integrated into enterprise incident management and tagged for aggregate analysis; the [AI Security Incident Response](ai-security/incident-response.md) procedure covers the AI-specific steps. Scenarios should include:
 
 - sensitive-data leakage or unauthorized retrieval;
 - harmful, discriminatory, deceptive, or materially inaccurate output;

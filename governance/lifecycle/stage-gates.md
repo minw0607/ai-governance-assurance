@@ -23,8 +23,8 @@ lifecycle_stages:
   - operation
   - retirement
 status: draft
-version: "0.4.0"
-last_reviewed: 2026-08-17
+version: "0.5.0"
+last_reviewed: 2026-12-24
 source_artifacts:
   - SRC-POL-01
   - SRC-AUD-01
@@ -109,6 +109,8 @@ This procedure defines the decisions and evidence required to move an AI system 
 - Map control objectives to implementation, owner, evidence, and planned test.
 - Identify every governed data asset the system will reach and route each to its own owner for approval, separately from the AI approval (`AGT-01`).
 - Record, for each security attribute that restricts access at the source, the field that carries it downstream and the component that enforces it.
+- Where several people or teams will share the platform, map its [control points](../../testing/platform-isolation/testing-guide.md#control-point-model) and plan the isolation tests that will show each principal's data, tools, and sandbox stay their own.
+- Design investigation access: which roles may read another principal's content, on what justification, and who independent of the reader reviews those reads (`SEC-07`).
 - Resolve design-blocking findings before build or acquisition commitment.
 
 ### Exit evidence
@@ -163,7 +165,8 @@ This procedure defines the decisions and evidence required to move an AI system 
 - datasets, tools, configurations, raw outputs, and reproducible results;
 - findings and remediation evidence;
 - limitation and residual-risk statement;
-- independent review report where required; and
+- independent review report where required;
+- findings sorted into [launch-readiness categories](../../assessments/readiness-assessment/launch-readiness-categories.md); and
 - recommendation to approve, condition, restrict, or reject.
 
 ## G5 — Approve and deploy
@@ -175,7 +178,7 @@ This procedure defines the decisions and evidence required to move an AI system 
 - Complete the [production-readiness checklist](../../checklists/production-readiness.md).
 - Verify that production matches the validated baseline.
 - Confirm monitoring thresholds, alert routes, incident and rollback readiness, support ownership, and recovery.
-- Resolve critical findings and document any accepted residual findings.
+- Resolve every before-launch finding with evidence — a fix claimed but not verified does not count — or accept it formally at the authority its tier requires. Approve each launch condition only with its interim measure in place, an owner, an agreed fix date, and an expiry (gate rule 4).
 - Define progressive rollout, user groups, volume, geography, action limits, and approval expiry.
 - Train users and human reviewers; issue required notices and instructions.
 
@@ -211,7 +214,8 @@ This procedure defines the decisions and evidence required to move an AI system 
 - incidents, overrides, complaints, and findings;
 - changes and provider notices, including deprecation and end-of-life dates;
 - for a shared service: registered consumers, inherited tier, and any version divergence between them;
-- exceptions and overdue actions;
+- exceptions and overdue actions, including launch conditions past their fix date;
+- independent review of administrator reads of user content, where such access exists;
 - monitoring and control-effectiveness conclusion; and
 - decision to continue, condition, reassess, suspend, or retire.
 
@@ -261,7 +265,7 @@ For a **shared service**, the gate is determined by the highest-tier registered 
 
 - Intake-to-tier and tier-to-decision cycle time.
 - Percentage of gates returned for incomplete evidence.
-- Conditional approvals and overdue conditions by tier.
+- Conditional approvals and overdue conditions by tier, including launch conditions past their fix date.
 - Production releases that differ from validated baselines.
 - Material changes deployed without prior classification.
 - Shared-service changes released without notice to, or acceptance from, every registered consumer.

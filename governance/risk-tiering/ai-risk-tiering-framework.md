@@ -19,8 +19,8 @@ lifecycle_stages:
   - design
   - validation
 status: draft
-version: "0.4.0"
-last_reviewed: 2026-08-18
+version: "0.5.0"
+last_reviewed: 2026-12-24
 source_artifacts:
   - SRC-AGT-01
   - SRC-VEND-01
@@ -55,7 +55,7 @@ Assess each dimension using the highest credible impact under intended use and r
 | Tier 1 — Critical | Failure could cause severe legal, financial, safety, rights, or systemic harm; or the system can take consequential autonomous action | High-impact decisions, autonomous financial transactions, safety-critical control, privileged agents with irreversible actions |
 | Tier 2 — High | Material decisions or sensitive operations with meaningful human oversight and containment | Decision support, customer-facing advice, production code generation, agents with bounded write access |
 | Tier 3 — Moderate | Limited impact, reversible outcomes, and effective review | Internal summarization, analysis support, controlled knowledge assistants |
-| Tier 4 — Low | Minimal exposure, no sensitive data, no consequential action | Isolated experimentation with synthetic/public data, low-impact drafting |
+| Tier 4 — Low | Minimal exposure, no sensitive data, no consequential action | Isolated experimentation with synthetic/public data in a [contained environment](../environments/ai-development-environment-standard.md), low-impact drafting |
 
 ## Mandatory escalation factors
 
@@ -81,7 +81,7 @@ Tier 1 indicators for agentic systems include open-ended or recursive delegation
 
 For an agentic use case, record separately:
 
-- highest autonomy mode and maximum duration without human intervention;
+- highest autonomy level (A0–A4, as defined in the [agentic profile](../agentic-ai/governance-and-assurance-profile.md#autonomy-and-authority-classification)) and maximum duration without human intervention;
 - reachable read, write, execute, communicate, transact, delete, identity, and administrative authority;
 - credential and delegated-authority model, including parent/child propagation;
 - tool, MCP/A2A, data, memory, network, destination, tenant, and environment reach;
@@ -98,6 +98,7 @@ For an agentic use case, record separately:
 | Independent challenge | Independent validation | Independent review | Peer or second-line review | Owner approval |
 | Adversarial and misuse testing | Comprehensive | Required | Targeted | As needed |
 | Fairness and rights-impact testing | Required when relevant | Required when relevant | Risk-based | Normally not applicable |
+| [Isolation testing](../../testing/platform-isolation/testing-guide.md) where several principals share the platform | Required | Required | Targeted | Normally not applicable |
 | Production monitoring | Continuous or near-real-time for critical controls | Defined metrics and alerts | Periodic sampling | Basic incident monitoring |
 | Change-triggered reassessment | Required | Required | Material changes | Scope changes |
 | Approval authority | Executive/risk committee | Senior accountable owner plus risk | Business and technical owners | Designated owner |
