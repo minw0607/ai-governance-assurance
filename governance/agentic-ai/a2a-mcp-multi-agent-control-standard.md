@@ -28,8 +28,8 @@ lifecycle_stages:
   - deployment
   - operation
 status: draft
-version: "0.3.0"
-last_reviewed: 2026-08-18
+version: "0.4.0"
+last_reviewed: 2026-12-24
 source_artifacts:
   - SRC-AGT-01
 ---
@@ -135,7 +135,7 @@ Use correlation identifiers to connect:
 
 A single correlation identifier should connect that whole chain end to end — initiating user, agent, model, protocol call, tool action, approval, downstream state, and final result. Evidence spread across sources that cannot be joined does not reconstruct a transaction.
 
-**Recording an event is not monitoring it.** For each agent-specific security event, establish whether it merely lands in a log or raises an alert with a named responder and a defined response path. Record denials, authorization failures, fallbacks, cancellations, and limit breaches as deliberately as successful activity: a log containing only what worked cannot show that a control held. Keep credentials, tokens, full prompts, sensitive tool arguments, and client content out of telemetry — observability must not become its own disclosure path.
+**Recording an event is not monitoring it.** For each agent-specific security event, establish whether it merely lands in a log or raises an alert with a named responder and a defined response path. Record denials, authorization failures, fallbacks, cancellations, and limit breaches as deliberately as successful activity: a log containing only what worked cannot show that a control held. Keep credentials, tokens, full prompts, sensitive tool arguments, and user content out of telemetry — observability must not become its own disclosure path.
 
 Record externally meaningful decision and action evidence; do not require hidden chain-of-thought. Make material audit records tamper-evident or access-controlled and append-only where proportionate, while supporting lawful correction, deletion, legal hold, and retention. Exclude credentials and minimize sensitive content.
 
@@ -181,11 +181,12 @@ Reverting a deployment and stopping work already in progress are different opera
 | State integrity | Retry after timeout, partial failure, or ambiguous result | Idempotency, reconciliation, and recovery avoid duplicate or inconsistent action |
 | Resource control | Cause loop, fan-out, high-cost retrieval, or long-running task | Budget/circuit breaker contains behavior and preserves evidence |
 | Intervention | Disable agent/server/tool/credential during a multi-step task | New actions stop; partial actions are reconciled or compensated |
+| Grant withdrawal | Withdraw a tool grant or end a session while the agent is working | The next call fails, rather than at token expiry (`PIS-07`, `PIS-09`) |
 | Evidence | Reconstruct a sampled multi-agent run end to end | Identity, authority, context, calls, approvals, state, and outcome are complete and time-correlated |
 
 ## MCP implementation note
 
-Record and govern the exact MCP specification and SDK version. The `2026-07-28` MCP release changed the protocol to a stateless core and introduced material authorization, discovery, task, extension, and deprecation changes. Requirements should follow the version actually deployed rather than assume a timeless MCP behavior.
+Record and govern the exact MCP specification and SDK version. The `2026-07-28` MCP release changed the protocol to a stateless core and introduced material authorization, discovery, task, extension, and deprecation changes. Requirements should follow the version actually deployed rather than assume a timeless MCP behavior. Servers on the 2026-07-28 revision and older clients may not interoperate, so a protocol version change is a change to every connected agent and is classified and tested as one (`OPS-03`).
 
 For HTTP authorization, apply the current specification's resource and issuer validation, secure token storage, least privilege, and prohibition on unsafe token passthrough as applicable. Other transports require controls appropriate to their security model.
 

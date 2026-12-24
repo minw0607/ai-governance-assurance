@@ -26,8 +26,8 @@ lifecycle_stages:
   - operation
   - retirement
 status: draft
-version: "0.2.0"
-last_reviewed: 2026-08-18
+version: "0.2.1"
+last_reviewed: 2026-12-24
 source_artifacts:
   - SRC-POL-01
   - SRC-AUD-01
@@ -206,7 +206,7 @@ At deployment and on a risk-based cadence:
 1. trace representative source records into transformations, prompts/retrieval, outputs, logs, and downstream stores;
 2. compare approved sources with actual connected and indexed sources;
 3. test recently granted and revoked permissions;
-4. test cross-user, cross-session, cross-tenant, and cross-region boundaries;
+4. test cross-user, cross-session, cross-tenant, and cross-region boundaries on every route that returns the data, not only the main one;
 5. inspect samples for classification, sensitive data, rights, quality, and freshness;
 6. execute synthetic sensitive-data detection and exfiltration scenarios;
 7. execute correction and deletion end to end;

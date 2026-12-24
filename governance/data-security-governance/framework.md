@@ -33,8 +33,8 @@ lifecycle_stages:
   - operation
   - retirement
 status: draft
-version: "0.2.0"
-last_reviewed: 2026-08-18
+version: "0.3.0"
+last_reviewed: 2026-12-24
 source_artifacts:
   - SRC-POL-01
   - SRC-AUD-01
@@ -180,7 +180,7 @@ This supplements the [AI inventory minimum data standard](../ai-inventory/minimu
 - Apply current organizational cryptographic and key-management standards rather than hardcoding an algorithm or protocol in this framework.
 - Protect secrets and service identities in managed stores; prohibit credentials in prompts, training corpora, source code, or persistent agent memory.
 - Control input, output, retrieval, tool, export, and logging paths with validation, DLP, segmentation, and monitoring appropriate to exposure.
-- Test prompt injection, data exfiltration, cross-session/tenant leakage, poisoning, model extraction, and insecure downstream handling.
+- Test prompt injection, data exfiltration — including through content that makes an outbound request when displayed — cross-session/tenant leakage, poisoning, model extraction, and insecure downstream handling.
 
 ### 6.6 Provider and subprocessor governance
 
@@ -232,7 +232,7 @@ Representative procedures include:
 
 - trace an output to its source, transformations, permissions, model/index version, and approval;
 - sample indexed content for approved source, classification, label, owner, and freshness;
-- test allowed and denied retrieval using different users, tenants, regions, and recently changed permissions;
+- test allowed and denied retrieval using different users, tenants, regions, and recently changed permissions, on every route that returns the data, including lookups, suggestions, exports, and previews; on a platform shared by several principals, use the [platform isolation](../../testing/platform-isolation/testing-guide.md) method;
 - inject synthetic canaries and verify prevention, detection, containment, and deletion;
 - reconcile configured provider retention and training settings to contracts and observed behavior;
 - execute correction/deletion through all active and recoverable stores;

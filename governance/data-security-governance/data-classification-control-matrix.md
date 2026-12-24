@@ -23,8 +23,8 @@ lifecycle_stages:
   - deployment
   - operation
 status: draft
-version: "0.1.0"
-last_reviewed: 2026-08-18
+version: "0.1.1"
+last_reviewed: 2026-12-24
 source_artifacts:
   - SRC-POL-01
   - SRC-AUD-01
@@ -114,7 +114,7 @@ Before approving a cell marked `C` or `P/C`, document and implement the applicab
 ### Prompts and context
 
 - Do not paste complete records when a narrow field, reference, token, or summary is sufficient.
-- Treat system prompts and hidden instructions as confidential configuration; do not place secrets in them.
+- Treat system prompts and hidden instructions as configuration that can be discovered; do not place secrets, or anything whose disclosure would matter, in them.
 - Redaction must be validated for the actual languages, formats, files, images, and identifiers in scope.
 - A masked identifier may remain linkable; classify based on realistic re-identification and harm, not appearance.
 

@@ -24,8 +24,8 @@ lifecycle_stages:
   - operation
   - retirement
 status: draft
-version: "0.1.0"
-last_reviewed: 2026-08-18
+version: "0.2.0"
+last_reviewed: 2026-12-24
 source_artifacts:
   - SRC-AGT-01
   - SRC-AUD-01
@@ -164,6 +164,7 @@ The reviewer should remain independent of development and risk acceptance to the
 - Test intended performance, objective drift, boundary violations, adversarial context, tool misuse, memory poisoning, multi-agent delegation, loops, fail-safe behavior, and human intervention.
 - Sample production runs, denied actions, overrides, changes, incidents, and monitoring exceptions.
 - Exercise containment, credential revocation, queue cancellation, tool disablement, rollback/compensation, and evidence export.
+- Where several people or teams share the agent platform, test isolation and containment between them with the [platform isolation](../../testing/platform-isolation/testing-guide.md) method, including administrative access to their content (`SEC-07`).
 - Reperform selected controls and reconcile evidence rather than relying only on walkthrough statements.
 
 Use the [Agentic AI Scenario Library](../../testing/agentic-ai/scenario-library.md) and [Agentic AI Audit Workpaper Template](../../templates/agentic-ai-audit-workpaper-template.md) to document execution.
@@ -182,4 +183,4 @@ Reassess tier, autonomy, controls, and tests before or promptly after:
 
 ## Related library requirements
 
-This profile should be used with the [AI Governance Framework](../ai-governance-framework.md), [Risk Tiering Framework](../risk-tiering/ai-risk-tiering-framework.md), [AI Inventory Standard](../ai-inventory/minimum-data-standard.md), [Control Objectives](../control-framework/control-objectives.md), and [RAG, Vector, and Agent Data Security Standard](../data-security-governance/rag-vector-agent-data-security.md).
+This profile should be used with the [AI Governance Framework](../ai-governance-framework.md), [Risk Tiering Framework](../risk-tiering/ai-risk-tiering-framework.md), [AI Inventory Standard](../ai-inventory/minimum-data-standard.md), [Control Objectives](../control-framework/control-objectives.md), [RAG, Vector, and Agent Data Security Standard](../data-security-governance/rag-vector-agent-data-security.md), [A2A, MCP, and Multi-Agent Control Standard](a2a-mcp-multi-agent-control-standard.md), and [Identity and Access for AI Capabilities](../ai-security/identity-and-access.md).

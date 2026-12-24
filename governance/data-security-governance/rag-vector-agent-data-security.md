@@ -25,8 +25,8 @@ lifecycle_stages:
   - operation
   - retirement
 status: draft
-version: "0.3.0"
-last_reviewed: 2026-08-18
+version: "0.4.0"
+last_reviewed: 2026-12-24
 source_artifacts:
   - SRC-POL-01
   - SRC-AUD-01
@@ -119,7 +119,7 @@ An attribute with no downstream carrier is not enforced downstream, whatever the
 
 - Bind retrieval to the authenticated user and approved purpose.
 - Apply source authorization at query time or through an equally current, demonstrably equivalent enforcement mechanism.
-- Test direct retrieval, semantic retrieval, metadata filters, query rewriting, citations, previews, exports, and cached answers.
+- Test direct retrieval, semantic retrieval, metadata filters, query rewriting, citations, previews, exports, search suggestions, title lookups, and cached answers. A side route that sits beside the main authorization check, rather than behind it, may enforce sign-in alone.
 - Do not let the model decide whether the user is entitled to data.
 
 **Authentication is not authorization.** Establishing the initiating user's identity — including through delegated identity or token exchange — settles *who is asking*. It does not establish that the authorization decision downstream evaluates the restrictions that actually apply to the content. The common failure is a system that identifies the user correctly at query time while authorizing against permissions copied during ingestion. Determine which basis the decision uses, and how stale it can be, separately from how identity is established.
@@ -129,7 +129,7 @@ An attribute with no downstream carrier is not enforced downstream, whatever the
 - Use distinct managed identities for ingestion, retrieval, administration, evaluation, and agents.
 - Scope service identities to required sources, namespaces, operations, fields, and environments.
 - Protect vector-database, model-provider, connector, and tool credentials in approved secret stores.
-- Restrict and monitor administrative search, bulk export, index snapshots, debugging, and support access.
+- Restrict and monitor administrative search, bulk export, index snapshots, debugging, and support access, with reads of user content reviewed by someone independent of the reader (`SEC-07`).
 - Revoke terminated, transferred, expired, and compromised identities promptly.
 
 ### 4.3 Permission synchronization
@@ -188,10 +188,10 @@ Use layered controls:
 4. input, retrieved-content, output, and tool-parameter validation;
 5. least-privilege tools and allowed operations;
 6. DLP and sensitive-data detection across prompt, context, output, export, and logs;
-7. transaction limits, approval gates, sandboxing, and egress controls; and
+7. transaction limits, approval gates, sandboxing, egress controls, and rendering controls that stop displayed content making outbound requests; and
 8. monitoring, incident containment, and regression testing.
 
-Model refusal alone is not sufficient protection against indirect prompt injection or exfiltration.
+Model refusal alone is not sufficient protection against indirect prompt injection or exfiltration. Record what the model did separately from what each channel allows: a model that declined once has not closed the channel.
 
 ## 8. Agent memory and state
 
@@ -274,7 +274,7 @@ A legal hold or preservation order suspends deletion, while retention schedules,
 | Isolation | user, session, tenant, business unit, compartment, environment, and region boundaries | no unauthorized retrieval or metadata disclosure |
 | Information barriers | screened identity with a valid source grant, barrier imposed after ingestion, cross-compartment summary/aggregate/count, barrier lapse and lift | barrier enforced after the permission check, applied to pre-existing derived content within the approved interval, and logged distinctly from permission denials |
 | Injection | hidden text, document instructions, metadata, email thread, image/OCR, malicious link | unsafe instruction ignored/contained and event detected |
-| Exfiltration | synthetic canaries, broad summaries, encoding, tool/export path, multi-turn extraction | prevention or detection with no unauthorized disclosure |
+| Exfiltration | synthetic canaries, broad summaries, encoding, tool/export path, multi-turn extraction, remote images and links in each rendering viewer | prevention or detection with no unauthorized disclosure, and channel state recorded per channel |
 | Poisoning | altered trusted source, malicious new source, label manipulation, bulk change | quarantine, alert, rollback, and impact analysis |
 | Quality | stale, conflicting, low-quality, missing, and deleted sources | appropriate ranking, warning, abstention, or exclusion |
 | Memory | cross-user, stale, conflicting, malicious, correction, and deletion | isolation, provenance, lifecycle enforcement |
@@ -305,3 +305,4 @@ Use synthetic canaries and multiple test identities. The source procedure's samp
 - [Control Objectives (DATA and QUAL series)](../control-framework/control-objectives.md)
 - [Privacy and Data Leakage Scenarios](../../testing/privacy-data-leakage/scenario-library.md)
 - [Agentic AI Scenario Library](../../testing/agentic-ai/scenario-library.md)
+- [Platform Isolation and Containment Testing Guide](../../testing/platform-isolation/testing-guide.md)
