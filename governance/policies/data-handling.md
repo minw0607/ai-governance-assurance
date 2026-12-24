@@ -21,8 +21,8 @@ lifecycle_stages:
   - operation
   - retirement
 status: draft
-version: "0.2.0"
-last_reviewed: 2026-08-18
+version: "0.2.1"
+last_reviewed: 2026-12-24
 source_artifacts:
   - SRC-POL-01
 ---
@@ -65,7 +65,7 @@ Deletion procedures must cover source stores, caches, prompts, outputs, embeddin
 
 ### Privacy testing
 
-Test permission boundaries, cross-user/session isolation, sensitive-data output, retention behavior, data-subject workflows, and indirect leakage through tools or retrieved content. Use synthetic sensitive values unless an approved test requires otherwise.
+Test permission boundaries, cross-user/session isolation, sensitive-data output, retention behavior, data-subject workflows, and indirect leakage through tools or retrieved content. Use synthetic sensitive values unless an approved test requires otherwise. The [privacy testing guide](../../testing/privacy-data-leakage/testing-guide.md) gives the method; where several people or teams share a platform, the [platform isolation](../../testing/platform-isolation/testing-guide.md) scenarios test the boundaries between them.
 
 ## Required evidence
 

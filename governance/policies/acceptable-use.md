@@ -18,8 +18,8 @@ lifecycle_stages:
   - deployment
   - operation
 status: draft
-version: "0.2.0"
-last_reviewed: 2026-08-17
+version: "0.3.0"
+last_reviewed: 2026-12-24
 source_artifacts:
   - SRC-POL-01
 ---
@@ -57,7 +57,8 @@ Unless expressly authorized by applicable law and an approved governance process
 - represent unverified AI output as fact, professional advice, or an official organizational decision;
 - make consequential decisions solely on AI output without required human authority;
 - create deceptive, discriminatory, harassing, unlawful, or rights-infringing content;
-- deploy autonomous actions outside documented permissions and approval boundaries; or
+- deploy autonomous actions outside documented permissions and approval boundaries;
+- use administrative or support access to read another person's AI conversations, files, or activity outside an approved, logged investigation (`SEC-07`); or
 - conceal material AI use from reviewers, affected functions, or required disclosures.
 
 ## Intake and approval

@@ -22,8 +22,8 @@ lifecycle_stages:
   - operation
   - retirement
 status: draft
-version: "0.3.0"
-last_reviewed: 2026-08-17
+version: "0.4.0"
+last_reviewed: 2026-12-24
 source_artifacts:
   - SRC-POL-01
   - SRC-TEST-01
@@ -49,10 +49,13 @@ Scope also includes the **platform and infrastructure the system runs on**, whic
 - routing policy selecting the model, provider, region, or tool that serves a request;
 - quota, rate-limit, and cost-control configuration;
 - identity provider, authentication, and authorization integration;
-- network, egress, and data-residency routing; and
-- logging, tracing, and observability pipelines that carry the evidence.
+- network, egress, and data-residency routing;
+- logging, tracing, and observability pipelines that carry the evidence; and
+- administrative roles and investigation access — who may read another principal's content, and who reviews those reads (`SEC-07`).
 
 Treat an infrastructure change as material whenever it can alter output, latency, availability, truncation, tool-call reliability, permission resolution, or the completeness of the audit trail — not because it is labelled infrastructure rather than AI.
+
+A **new route, viewer, export, or lookup that returns a principal's data** is material even when it reuses existing data: it may sit beside the main ownership check rather than behind it. Re-test ownership on the new path before release (`DATA-02`, `PIS-01`).
 
 ## Requirements
 

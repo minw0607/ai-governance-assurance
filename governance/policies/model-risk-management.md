@@ -21,8 +21,8 @@ lifecycle_stages:
   - validation
   - operation
 status: draft
-version: "0.1.0"
-last_reviewed: 2026-08-17
+version: "0.1.1"
+last_reviewed: 2026-12-24
 source_artifacts:
   - SRC-POL-01
   - SRC-MRM-01
@@ -63,4 +63,11 @@ Users and downstream systems must receive clear boundaries on appropriate use. M
 
 ### Findings and exceptions
 
-Findings must include severity, evidence, owner, due date, interim control, and closure criteria. Residual risk acceptance is time-bound and made by an authority with accountability for the affected business risk.
+Findings must include severity — or, where the assessment supports a launch decision, a [launch-readiness category](../../assessments/readiness-assessment/launch-readiness-categories.md) — evidence, owner, due date, interim control, and closure criteria. Residual risk acceptance is time-bound and made by an authority with accountability for the affected business risk.
+
+## Related artifacts
+
+- [SR 26-2 mapping](../../mappings/sr-26-2.md)
+- [AI Risk Tiering Framework](../risk-tiering/ai-risk-tiering-framework.md)
+- [GenAI versus traditional validation](../../testing/testing-framework/genai-vs-traditional-validation.md)
+- [Control Objectives](../control-framework/control-objectives.md) — `QUAL-01` to `QUAL-06`

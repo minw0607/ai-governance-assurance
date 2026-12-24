@@ -20,8 +20,8 @@ lifecycle_stages:
   - deployment
   - operation
 status: draft
-version: "0.1.0"
-last_reviewed: 2026-08-17
+version: "0.2.0"
+last_reviewed: 2026-12-24
 source_artifacts:
   - SRC-POL-01
 ---
@@ -37,12 +37,12 @@ System prompts, templates, tool descriptions, memory instructions, retrieval ins
 - Assign an owner and stable identifier to production prompt and instruction artifacts.
 - Store approved versions in controlled repositories with change history and rollback capability.
 - Separate trusted instructions from untrusted content as far as the architecture permits.
-- Do not place credentials, secrets, or unnecessary sensitive information in prompts.
+- Do not place credentials, secrets, or unnecessary sensitive information in prompts. Assume any hidden context — system instructions, retrieval schemas, hidden policy logic — can be discovered, and place nothing there whose disclosure would matter.
 - Define expected behavior, refusal/escalation rules, output schema, source-use requirements, and uncertainty handling.
 - Test robustness across paraphrase, ambiguity, conflicting context, multilingual input, long context, indirect injection, and tool output.
 - Treat tool descriptions, MCP server metadata, retrieved documents, and persistent memory as potential instruction channels.
 - Require review and regression testing before material changes.
-- Monitor for prompt leakage, injection, anomalous overrides, and unexpected output drift.
+- Monitor for exposure of hidden context, injection, anomalous overrides, and unexpected output drift.
 
 Prompt controls reduce risk but are not a substitute for least privilege, deterministic authorization, output validation, transaction controls, or human approval.
 
