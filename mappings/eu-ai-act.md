@@ -20,8 +20,8 @@ lifecycle_stages:
   - deployment
   - operation
 status: draft
-version: "0.1.0"
-last_reviewed: 2026-08-17
+version: "0.2.0"
+last_reviewed: 2026-12-24
 ---
 
 # EU AI Act Implementation Mapping
@@ -32,12 +32,13 @@ Determine the organization's role (provider, deployer, importer, distributor, pr
 
 ## Current timeline
 
-As of this review:
+As of this review (December 2026):
 
 - prohibited-practice and definition provisions began applying on **2 February 2025**;
 - governance and general-purpose AI obligations began applying on **2 August 2025**;
 - Commission enforcement of GPAI obligations and Article 50 transparency obligations began on **2 August 2026**;
-- following the AI Omnibus that entered into force in July 2026, rules for specified Annex III high-risk areas apply from **2 December 2027**; and
+- the marking of synthetic content under Article 50(2) applies from 2 August 2026 to generative systems placed on the market from that date, and from **2 December 2026** to those already on the market; the rest of Article 50 kept its original dates;
+- following the AI Omnibus — Regulation (EU) 2026/1744, in force since 27 July 2026 — rules for specified Annex III high-risk areas apply from **2 December 2027**; and
 - rules for high-risk AI embedded in regulated products apply from **2 August 2028**.
 
 Check transitional provisions for models or systems placed on the market before the relevant dates.

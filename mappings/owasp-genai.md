@@ -20,15 +20,15 @@ lifecycle_stages:
   - validation
   - operation
 status: draft
-version: "0.3.0"
-last_reviewed: 2026-08-18
+version: "0.3.1"
+last_reviewed: 2026-12-24
 ---
 
 # OWASP GenAI Security Mapping
 
 ## Current LLM application list
 
-OWASP published the Top 10 for LLM Applications 2026 on August 3, 2026:
+OWASP published the Top 10 for LLM Applications 2026 in August 2026:
 
 | ID | Risk | Library control objectives | Primary library coverage |
 |---|---|---|---|
@@ -49,8 +49,8 @@ Several of these risks are properties of the **platform around the model** rathe
 
 | ID | Platform-level scenarios |
 |---|---|
-| LLM01:2026 Prompt Injection | `PIS-05` — injection to exfiltration channel |
-| LLM02:2026 Sensitive Information Disclosure | `PIS-01`, `PIS-02`, `PIS-03` — cross-principal access, source partitioning, published-artifact reduction |
+| LLM01:2026 Prompt Injection | `PIS-05` — injection to exfiltration channel; `PIS-04`, `PIS-10` — sandbox egress and display-time exfiltration |
+| LLM02:2026 Sensitive Information Disclosure | `PIS-01`, `PIS-02`, `PIS-03` — cross-principal access, source partitioning, published-artifact reduction; `PIS-12` — administrative access to principal content |
 | LLM05:2026 Data and Model Poisoning | `PIS-02` — deletion removes access, with residual-context handling |
 | LLM06:2026 Unbounded Consumption | `PIS-09`, `PIS-11` — grant enforcement, background job limits |
 | LLM09:2026 Vector and Embedding Weaknesses | `PIS-02` — retrieval-source partitioning |

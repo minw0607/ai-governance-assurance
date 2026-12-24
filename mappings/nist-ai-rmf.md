@@ -21,15 +21,17 @@ lifecycle_stages:
   - validation
   - operation
 status: draft
-version: "0.1.0"
-last_reviewed: 2026-08-17
+version: "0.2.0"
+last_reviewed: 2026-12-24
 ---
 
 # NIST AI RMF Mapping
 
 ## Current status
 
-NIST AI RMF 1.0 remains a voluntary framework. NIST states that version 1.0 is being revised. NIST AI 600-1, the Generative AI Profile released in July 2024, remains a companion profile focused on GenAI risks and actions.
+NIST AI RMF 1.0 remains a voluntary framework and the current final version. On 9 December 2026 NIST released an initial public draft of its revision, renamed the *Super Intelligence Risk Management Framework 2.0*, for comment until 8 February 2027. NIST describes the draft as backwards compatible with 1.0, keeping the four functions. NIST AI 600-1, the Generative AI Profile released in July 2024, remains a companion profile focused on GenAI risks and actions.
+
+The category mapping below follows version 1.0. Re-check it against the final text of 2.0 when it is published, since category wording may change.
 
 ## Function mapping
 
@@ -88,3 +90,4 @@ AI RMF categories should be traced to concrete controls, owners, evidence, and d
 - [NIST AI Risk Management Framework](https://www.nist.gov/itl/ai-risk-management-framework)
 - [NIST AI 600-1: Generative Artificial Intelligence Profile](https://doi.org/10.6028/NIST.AI.600-1)
 - [NIST AI Resource Center](https://airc.nist.gov/)
+- [NIST: revision of the AI RMF](https://www.nist.gov/itl/ai-risk-management-framework)

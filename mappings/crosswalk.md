@@ -19,8 +19,8 @@ lifecycle_stages:
   - validation
   - operation
 status: draft
-version: "0.4.0"
-last_reviewed: 2026-08-18
+version: "0.5.0"
+last_reviewed: 2026-12-24
 ---
 
 # Cross-Framework AI Governance Themes
@@ -34,7 +34,7 @@ This crosswalk identifies common implementation themes; it does not claim requir
 | Inventory and documentation | `GOV-05` | Govern/Map | Cl. 7; A.4 | Technical documentation and records | Inventory and documentation | Asset/supply-chain awareness |
 | Risk measurement and testing | `QUAL-01`–`QUAL-06` | Measure | Cl. 8; A.6 | Accuracy, robustness, cybersecurity, conformity evidence | Development testing, validation, outcomes analysis | Adversarial testing (`LLM01`, `LLM07`) |
 | Data governance and privacy | `DATA-01`–`DATA-07` | Map/Measure/Manage | A.7 | Data governance and fundamental rights | Inputs and data limitations | `LLM02`, `LLM05`, `LLM09` |
-| Runtime security | `SEC-01`–`SEC-06` | Measure/Manage | Cl. 8; A.6 | Cybersecurity and robustness | Model implementation controls | `LLM01`, `LLM06`, `LLM08`, `LLM10` |
+| Runtime security | `SEC-01`–`SEC-07` | Measure/Manage | Cl. 8; A.6 | Cybersecurity and robustness | Model implementation controls | `LLM01`, `LLM06`, `LLM08`, `LLM10` |
 | Human oversight and action control | `HUM-01`–`HUM-03`, `AGT-02` | Govern/Manage | A.8, A.9 | Human oversight and transparency | Effective challenge and appropriate use | `LLM03` (Excessive Agency); `ASI01`, `ASI09` |
 | Agentic identity and coordination | `AGT-01`, `AGT-03`–`AGT-07` | Govern/Measure/Manage | A.6, A.9 | Substantial modification and oversight duties | Out of scope; internal governance choice | `ASI02`–`ASI08`, `ASI10` |
 | Monitoring and incident response | `OPS-01`, `OPS-02` | Manage | Cl. 9; A.6 | Post-market monitoring and incidents | Ongoing monitoring | Detection, response, resource abuse |
@@ -45,11 +45,11 @@ Control objective identifiers resolve in the [Enterprise AI Control Objectives](
 
 ## Platform isolation and investigability
 
-For multi-user agentic platforms, the cross-framework themes above are tested by the [platform isolation scenario library](../testing/platform-isolation/scenario-library.md): `PIS-01`–`PIS-03` for cross-principal isolation (`DATA-02`), `PIS-04`–`PIS-05` for containment and exfiltration (`SEC-03`), and `PIS-06` for reconstruction from obtainable records (`SEC-05`, `AGT-03`). Governed investigation access is `SEC-07`.
+For multi-user agentic platforms, the cross-framework themes above are tested by the [platform isolation scenario library](../testing/platform-isolation/scenario-library.md): `PIS-01`–`PIS-03` for cross-principal isolation (`DATA-02`), `PIS-04`–`PIS-05` for containment and exfiltration (`SEC-03`), `PIS-06` for reconstruction from obtainable records (`SEC-05`, `AGT-03`), and `PIS-07`–`PIS-11` for session, upload, tool-grant, rendering, and background-job controls. Governed investigation access is `SEC-07`, tested in `PIS-12`.
 
 ## Interpretation cautions
 
-- NIST AI RMF is voluntary and currently under revision.
+- NIST AI RMF is voluntary. Version 1.0 is current; a draft revision, renamed the Super Intelligence Risk Management Framework 2.0, was released for comment in December 2026.
 - EU AI Act applicability is legal- and role-specific.
 - SR 26-2 explicitly excludes generative and agentic AI, even though its principles may inform internal practices.
 - OWASP focuses on security risk and does not cover the full governance or legal landscape.
