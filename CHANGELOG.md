@@ -4,6 +4,8 @@ All notable library-level changes are recorded here. Individual artifacts retain
 
 ## [Unreleased]
 
+## [0.8.0] - 2026-12-25
+
 ### Changed
 
 - **Review pass, `assessments/`** (six artifacts re-read in full and found current, with these corrections; `last_reviewed` advanced to 2026-12-23):
